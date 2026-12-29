@@ -23,6 +23,8 @@ dev-gtm-claude-skills/
 │       ├── unlighthouse/        # Unlighthouse MCP (install.sh)
 │       └── banana/              # Image generation MCP (install.sh)
 │
+├── claude-roles/                # 480 role skills in 12 roles (copies live in .claude/skills/)
+│
 ├── writing-skills/              # Blog & content cluster (~35 skills)
 │   ├── blog/                    # Master blog orchestrator
 │   ├── blog-write/              # Full blog post writer

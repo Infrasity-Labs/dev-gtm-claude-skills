@@ -86,6 +86,18 @@ Every skill lives in its own folder with a `SKILL.md`. Counts below are read fro
 | **MCP extensions** | **8** | DataForSEO, Ahrefs, Firecrawl and more under [`seo-skills/extensions/`](seo-skills/extensions/) | |
 <!-- BROWSE:END -->
 
+## Claude roles skills
+
+**480 skills in 12 role packs** under [`claude-roles/`](claude-roles/): the Devtool CMO, AI Search Lead, Reddit Marketer, GitHub Marketer, Head of DevRel, Content Engineer, Docs Lead, Launch Lead, Creator Manager, Head of Growth, GTM Co-founder and Chief of Staff. Each role has 10 responsibilities and 40 skills, and every skill is a `SKILL.md` you run by name, for example `/cmo-prompt-tracker`. See the [role index](claude-roles/README.md) or [browse them on the website](https://www.infrasity.com/claude-skills/claude-roles).
+
+```bash
+npx skills add Infrasity-Labs/dev-gtm-claude-skills --skill cmo-prompt-tracker
+```
+
+All 480 were run once by a tester who did not write them and graded against their own checklist; see [how they were tested](claude-roles/README.md#how-they-were-tested) for what that does and does not show.
+
+---
+
 ## What Are Claude Code Skills & Agent Plugins?
 
 Claude Code skills (also called agent skills or coding-agent plugins) are modular instruction packages that give AI coding agents domain expertise they don't have out of the box. Each skill in this repo includes:
