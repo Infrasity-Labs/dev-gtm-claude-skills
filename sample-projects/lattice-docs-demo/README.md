@@ -1,6 +1,6 @@
 # Lattice docs demo (sample data)
 
-A small, made-up docs project to try the `docs-gap-finder` skill end to end. Lattice is an invented product. Everything in `docs/` and `data/` is invented, including every number. The three competitor sites in `competitors.md` are real, and the skill opens them live.
+A small, made-up docs project to try the Docs Lead skills end to end. Lattice is an invented product. Everything in `docs/` and `data/` is invented, including every number. The three competitor sites in `competitors.md` are real, and the skill opens them live.
 
 ## What is in here
 
