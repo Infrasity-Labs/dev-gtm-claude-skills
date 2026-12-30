@@ -94,7 +94,7 @@ Every skill lives in its own folder with a `SKILL.md`. Counts below are read fro
 npx skills add Infrasity-Labs/dev-gtm-claude-skills --skill cmo-prompt-tracker
 ```
 
-All 480 were run once by a tester who did not write them and graded against their own checklist; see [how they were tested](claude-roles/README.md#how-they-were-tested) for what that does and does not show.
+Every skill folder has a `SKILL.md` and an `EXAMPLE.md` with a full sample run; see [how to use a skill](claude-roles/README.md#how-to-use-a-skill).
 
 ---
 

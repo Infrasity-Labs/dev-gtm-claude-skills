@@ -1,6 +1,6 @@
 # Claude roles skills
 
-480 Claude skills for developer go-to-market, in 12 roles. Each role has 10 responsibilities and each responsibility has 4 skills. Every skill is a `SKILL.md` you run from Claude Code by name, for example `/cmo-prompt-tracker`.
+480 Claude skills for developer go-to-market, in 12 roles. Each role has 10 responsibilities and each responsibility has 4 skills. Every skill is a `SKILL.md` you run from Claude Code by name, for example `/cmo-prompt-tracker`, and every skill folder also has an `EXAMPLE.md`: a full sample run, so you can see the result before you start.
 
 Browse and read each skill on the website: https://www.infrasity.com/claude-skills/claude-roles
 
@@ -16,9 +16,17 @@ npx skills add Infrasity-Labs/dev-gtm-claude-skills --skill cmo-prompt-tracker
 
 Each skill folder here has the same file as `.claude/skills/<skill-name>/SKILL.md`, which is where the installer reads it.
 
-## How they were tested
+## How to use a skill
 
-Every skill was run once by a tester who did not write it, against a made-up developer tool and real public pages, and graded item by item against its own "Done when" checklist. All 480 passed after fixes. The tests do not show that results repeat from run to run, nothing was posted or sent, and ChatGPT and Perplexity were not queried live. Reddit blocked most automated reads, so steps that depend on Reddit say what to do when a page cannot be opened.
+1. Install it (above).
+2. Open Claude Code in the folder you want to work in and type the skill's name, for example `/cmo-developer-icp`.
+3. Say what you need in plain words. Each skill's `EXAMPLE.md` shows the exact request it was run with.
+4. Give it the inputs listed under "Inputs" in its `SKILL.md`. If one is missing, the skill says what it assumed or asks for it.
+5. Check the result against the "Done when" list in `SKILL.md`, then use it.
+
+## Example runs
+
+`<skill-name>/EXAMPLE.md` is a recorded run of that skill on a made-up developer tool, Lattice (a database migration CLI). It has the request and the complete result. Names and numbers in the examples are invented. Where a run did web research, it used real public pages.
 
 ## Roles
 
