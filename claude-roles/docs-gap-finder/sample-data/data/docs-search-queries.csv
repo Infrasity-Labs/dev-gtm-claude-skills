@@ -1,0 +1,26 @@
+query,searches,result_clicks,zero_results
+lattice install,412,380,0
+shadow run,188,40,0
+rollback,160,95,0
+lock risk,121,30,0
+mysql 8 support,97,12,0
+sqlite,90,41,0
+lattice.yaml reference,84,70,0
+github actions,77,0,77
+docker image,73,0,73
+ci,64,10,0
+dry run,61,0,61
+approval workflow,52,18,0
+audit log export,47,0,47
+baseline existing database,45,9,0
+flyway migrate,39,0,39
+error E1042,33,0,33
+timeout,31,5,0
+arm64 mac,28,0,28
+upgrade 0.9 to 1.0,24,0,24
+DATABASE_URL,22,15,0
+lattice.toml,19,4,0
+partial index rollback,14,0,14
+mysql rds,12,0,12
+soc 2 audit log,11,0,11
+approver notification,9,0,9
