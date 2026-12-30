@@ -1,0 +1,11 @@
+number,title,labels,state
+402,Quickstart uses a flag that does not exist,,open
+409,lattice.toml vs lattice.yaml confusion,docs,open
+417,MySQL 8.0 listed as unsupported in docs,docs,open
+421,Document apply.timeout,,open
+425,Error E1042 needs a docs page,docs,open
+430,arm64 Mac binary instructions,,open
+433,GitHub Actions setup step undocumented,enhancement,open
+441,Rollback leaves partial index (fixed in #505),bug,closed
+444,Add a Docker page,docs,open
+447,Approver notifications not documented,docs,open

@@ -4,106 +4,124 @@ A recorded run of `/docs-how-to-drafts` on a made-up developer tool, Lattice (a 
 
 ## The request
 
-> Turn these two support answers into docs pages.
+> Turn these two support answers into docs pages: tickets 4 and 8 in data/support-tickets.csv, with the engineer answers in release/engineer-answers.md. Existing pages are in docs/, release facts in release/commits.md.
 
 ## The result
 
-# How-to drafts: Lattice (guides/how-to-drafts-2026-12-29.md)
+# How-to drafts, 2026-12-30
 
-Based on sample data (FICTIONAL). Two source items: ticket 4 and ticket 8 with their engineer answers. Customer identifiers in the answer text were removed and are not reproduced. Nothing here was run; the product does not exist.
-
----
-
-# Draft 1: from ticket 4
-
-**Recommended location:** `/docs/how-to/change-the-apply-timeout`, plus one new row in `/docs/reference/config`.
-**Front matter**
-```yaml
-title: Change the apply timeout
-description: Set how long lattice apply may run before it times out.
-keywords: [timeout, apply timeout, migration timed out, apply.timeout]
-related: [/docs/reference/config, /docs/rollback, /docs/ci/github-actions]
-```
-**Title:** Change the apply timeout (users search "timeout", 31 searches, 5 clicks; ticket 4 reads "Migration timed out after 30s, where do I change the timeout?").
-
-**Description:** Raise or lower the time `lattice apply` waits for a migration to finish.
-
-**Prerequisites**
-- [ ] Lattice 1.0.0-rc1 or later (the default changed there; see Limits).
-- [ ] You can edit `lattice.yaml` in your project.
-
-**Steps**
-1. Open `lattice.yaml`. Expected: the file is in the folder where you ran `lattice init` (location not verified).
-2. Set the timeout under `apply`:
-```yaml
-apply:
-  timeout: 10m
-```
-Expected: the file saves with the new value. The value `10m` is an example from the engineer ("something like 10m"); the accepted duration format and the exact nesting are not confirmed.
-3. Run `lattice apply`. Expected: a migration that runs longer than 30 seconds but less than 10 minutes now finishes instead of timing out.
-
-**Verify**
-Run a migration that takes longer than your old limit. It should finish. How to print the effective timeout: not known (open question).
-
-**Troubleshooting**
-- "Migration timed out after 30s" (the message from ticket 4): you are on a version whose limit is 30 seconds. Upgrade to 1.0.0-rc1 or later, where the default is 5 minutes (commit #509). Whether 0.9.x lets you change it is not confirmed (the engineer: "hardcoded I think? not sure").
-
-**Why or limits:** the default was raised from 30 seconds to 5 minutes in 1.0.0-rc1 and became configurable as `apply.timeout` (commit #509).
-
-**Related:** `/docs/reference/config`, `/docs/rollback`, CI guide (to be written).
+Lattice and all data here are made up (sample project). Sources: tickets 4 and 8 in `data/support-tickets.csv`, `release/engineer-answers.md`, `release/commits.md`. Two sources, two separate pages. The private customer name and email in the ticket 8 answer are left out on purpose.
 
 ---
 
-# Draft 2: from ticket 8
+## Draft 1 (ticket 4)
 
-**Recommended location:** `/docs/install#docker` (new section) or `/docs/how-to/run-lattice-with-docker`.
-**Front matter**
-```yaml
-title: Run Lattice with the Docker image
-description: Use the official Lattice container image instead of installing the binary.
-keywords: [docker image, docker, container, ghcr.io, install]
-related: [/docs/install, /docs/ci/github-actions]
-```
-**Title:** Run Lattice with the Docker image (ticket 8 reads "Is there a docker image? Docs say download binary only."; 73 searches for "docker image", 73 with zero results).
+**Recommended location:** `docs/change-migration-timeout.md` (new page, URL `/docs/change-migration-timeout`), linked from `/docs/run` and from the `apply.timeout` row in `/docs/reference/config`.
 
-**Description:** Pull the official image and run Lattice against your migrations folder.
+---
+title: Change the migration timeout
+description: Raise the 30-second default so long migrations do not time out during lattice apply.
+keywords: migration timed out, apply timeout, lattice.yaml, timeout 30s, CI timeout
+related: /docs/run, /docs/reference/config, /docs/rollback
+---
 
-**Prerequisites**
-- [ ] Docker installed and running.
-- [ ] A `migrations/` folder in your project.
-- [ ] A database the container can reach (how to pass the connection string: open question).
+# Change the migration timeout
 
-**Steps**
-1. Pull the image.
-```bash
-docker pull ghcr.io/lattice-sample/lattice
-```
-Expected: the image downloads. The registry path is from the engineer and commit #515.
-2. Mount your migrations folder and run a Lattice command. The engineer said "mount your migrations dir"; the path inside the container is not given:
-```bash
-docker run --rm -v "$PWD/migrations":<MIGRATIONS_PATH_IN_CONTAINER> ghcr.io/lattice-sample/lattice <COMMAND>
-```
-Expected: the command output appears. Placeholders `<MIGRATIONS_PATH_IN_CONTAINER>` and `<COMMAND>` must be filled by the author.
+Use this when `lattice apply` stops with a timeout after 30 seconds. The default timeout is 30 seconds.
 
-**Verify**
-Not known: which command prints the version in the container (open question).
+### Prerequisites
+- [ ] Lattice 1.0.0-rc1 or later (the setting is honoured for every statement from rc1, #509). See limits below.
+- [ ] Write access to `lattice.yaml` in your project (in CI, to the file in the repository).
 
-**Troubleshooting**
-- The container fails on an Apple silicon Mac: whether an arm64 image exists is not confirmed (engineer: "not sure if that is done"). Ticket 11 reports a wrong-binary problem with the binary download on Apple silicon.
+### Steps
+1. Open `lattice.yaml`.
+2. Add or edit the `apply.timeout` setting with a duration, for example `10m`:
 
-**Why or limits:** the image is official as of commit #515.
+       apply:
+         timeout: 10m
 
-**Related:** `/docs/install`, CI guide (to be written).
+   Expected result: the file is saved with the new value. [Author: confirm the nested YAML layout; the source only says "apply.timeout", and the config reference lists the key as `apply.timeout`.]
+3. Run `lattice apply` again.
+   Expected result: statements that run longer than 30 seconds are no longer cut off; the run ends at the new limit at most.
+
+### Verify
+Run the migration that failed before. It completes without a timeout message. [Author: confirm a command to print the effective timeout, if one exists; none is in the sources.]
+
+### Troubleshooting
+- **"Migration timed out after 30s" still appears:** check which version you run with `lattice version`. Before 1.0.0-rc1, the setting was not applied to long statements (#509). Upgrade, then retry. [Author: the engineer was "not sure" about the pre-rc1 behaviour; the commit only says it is now honoured for every statement.]
+- **Still times out at your new value:** set a larger value or split the migration.
+- **In CI:** make sure the pipeline uses the repository's `lattice.yaml`, not a copy without the setting.
+
+### Limits
+- Default stays 30s.
+- Version-specific: behaviour differs before 1.0.0-rc1.
+
+### Related
+[Run](/docs/run), [Config reference](/docs/reference/config), [Rollback](/docs/rollback)
+
+**Duplicate check:** searched `docs/` for "timeout", "timed out". Only hit: `docs/reference/config.md` line 14, `apply.timeout | How long to wait` (no unit, default or example). No how-to exists. Recommendation: new page, and also expand that config row (default 30s, duration format such as `10m`) and link to the new page.
 
 ---
 
-## Duplicate check
-- Draft 1: `/docs/reference/config` exists; feedback on 2026-11-13 says "timeout not documented", so it has no answer. Recommendation: new how-to page plus a row in the config reference; no redirect. No existing page about the timeout found in the sample files' page list.
-- Draft 2: `/docs/install` exists with binary-only instructions (ticket 8). No Docker page in the page list. Recommendation: add a Docker section to `/docs/install` and, if it grows, split it into its own page.
-- Searches were run over the analytics page list, search export and ticket text only.
+## Draft 2 (ticket 8)
+
+**Recommended location:** `docs/install-with-docker.md` (new page, URL `/docs/install-with-docker`), linked from `/docs/install`.
+
+---
+title: Run Lattice with Docker
+description: Use the official Lattice container image to run migrations without installing the binary.
+keywords: docker, docker image, container, ghcr.io, install lattice docker, arm64
+related: /docs/install, /docs/run, /docs/reference/config
+---
+
+# Run Lattice with Docker
+
+Use this when you want to run Lattice from a container instead of downloading the binary. An official image exists: `ghcr.io/lattice-demo/lattice` (added in #515).
+
+### Prerequisites
+- [ ] Docker installed and able to pull from `ghcr.io`.
+- [ ] A project folder with a `migrations/` directory (see [Init](/docs/init)).
+- [ ] A database reachable from the container, and its `DATABASE_URL`.
+
+### Steps
+1. Pull the image:
+
+       docker pull ghcr.io/lattice-demo/lattice
+
+   Expected result: Docker reports the image downloaded. [Author: confirm the tag, e.g. `latest` or a version.]
+2. Run it with your migrations folder mounted. Placeholder command, **author must confirm** the in-container path and entrypoint:
+
+       docker run --rm -v "$PWD/migrations:/migrations" -e DATABASE_URL ghcr.io/lattice-demo/lattice version
+
+   The engineer said only "mount your migrations dir"; the mount target path, entrypoint and working directory are not in the sources.
+3. Replace `version` with the command you need, such as `apply`.
+
+### Verify
+Run `version` in the container. It prints a version, same as `lattice version` in [Install](/docs/install).
+
+### Troubleshooting
+- Image will not pull or start on an ARM machine (Apple silicon, ARM servers): an arm64 tag may not exist yet. [Open question; the engineer was "not sure if that is done".] Do not document arm64 support until confirmed.
+- Migrations not found: check the mount path.
+- Cannot reach the database: `localhost` inside a container is not your host. Use a host address reachable from the container. [Author: confirm advice.]
+
+### Limits
+Install page currently says "download binary only" and lists macOS (Intel), Linux x86_64, Windows. Update it with the Docker option once confirmed.
+
+### Related
+[Install](/docs/install), [Run](/docs/run), [Config reference](/docs/reference/config)
+
+**Duplicate check:** searched `docs/`, `README.md` for "docker", "ghcr", "container". None found. `docs/install.md` says to download the binary and does not mention Docker, which is what the user hit. Recommendation: new page plus a one-line link from Install.
+
+---
 
 ## Open questions for the author
-1. Draft 1: What is the exact YAML nesting and duration format for `apply.timeout`? Can 0.9.x change it? How do I print the effective value?
-2. Draft 2: What is the mount path in the container, how is the connection string passed, which command verifies the install, and is there an arm64 image or tag?
-3. Draft 2: Which version introduced the image beyond "official since #515"?
-4. The engineer said CI users hit the timeout "a lot": is that claim true? It is not used in the drafts.
+1. Timeout: exact YAML shape, accepted duration units, and a way to see the effective value?
+2. Timeout: what exactly was wrong before rc1 ("ignored for long statements I think")? Only #509 is confirmed; the pre-rc1 claim is unverified and written only as a version note.
+3. Docker: image tags available, mount path, entrypoint, how config and `DATABASE_URL` are passed.
+4. Docker: is an arm64 tag published? Unconfirmed.
+5. Docker: is the image listed in the supported platforms, and is Windows/macOS Intel covered?
+6. `docs/reference/env.md` still says `LATTICE_DB`, which was removed in favour of `DATABASE_URL` (#507); outside this task, but affects Docker examples.
+7. Is 1.0.0-rc1 released as the version these pages should name?
+
+## Not verified
+No command from either draft was run against a real image or Lattice build.

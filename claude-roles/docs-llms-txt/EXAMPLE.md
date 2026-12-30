@@ -4,110 +4,123 @@ A recorded run of `/docs-llms-txt` on a made-up developer tool, Lattice (a datab
 
 ## The request
 
-> Add an llms.txt to our docs so AI tools find the right pages. Include a plan for llms-full.txt and how to publish it.
+> Create llms.txt for our docs. The site base is https://docs.lattice-demo.example, pages are in docs/ with docs/_sidebar.md as the nav, and product-brief.md and docs-site.md describe the product and platform.
 
 ## The result
 
-# llms.txt for Lattice docs (draft: pages not opened; FICTIONAL product)
+# llms.txt for Lattice docs
 
-Date: 2026-12-29. Status: draft. The docs site lattice-sample.example is fictional, so no page was opened and no link was checked. The format was checked on real pages (below).
+**Status: draft: pages not opened on the live site.** `https://docs.lattice-demo.example` does not resolve (`getaddrinfo ENOTFOUND`), so the link check was **not run**. Notes were written from the source Markdown files in `docs/` and the brief, not from the live pages. Lattice and all its data are made up.
 
-## 1. Format confirmed from llmstxt.org
-URLs opened: https://llmstxt.org/ (v2.1) and https://llmstxt.org/changes.html.
-Rules found on the page:
-- The file is `llms.txt` at the site root or any subpath such as `/docs/llms.txt`; it covers URLs under its path.
-- Order: optional BOM; an H1 with the name (the only required part); a blockquote summary; an optional standalone `Base URL: https://.../` line; zero or more detail blocks (H1 and H2 reserved, H3 and below allowed); zero or more H2 sections, each with an optional short summary paragraph and a list of `[name](url)` links with optional `: notes`.
-- Relative links resolve against `Base URL:` if present, otherwise against the URL the file was fetched from.
-- The changes page says the special `Optional` section convention was dropped in v2.1, so this file uses ordinary headings (the last section is called Secondary).
-- The page recommends a clean Markdown version of pages (`page.md` or `page.html.md`), plus `rel="alternate" type="text/markdown"` and `rel="describedby"` links.
-- `llms-full.txt` is not defined on llmstxt.org (v2.1 page and changes page). Treat it as a local convention.
+## Format confirmed (llmstxt.org)
+Read https://llmstxt.org/ (v2.1) and https://llmstxt.org/changes.html. Rules applied:
+- Order: optional BOM, H1 (the only required part), blockquote summary, optional standalone `Base URL:` line, detail blocks (paragraphs, lists, H3+; H1/H2 reserved), then H2 sections with an optional short summary and a list of `[name](url)` links with an optional `: note`.
+- Relative links resolve against `Base URL:` (or the fetch URL); external links stay absolute.
+- v2.1 dropped the special `Optional` section (v2 kept it only as a convention without mechanical meaning), so the last section is called "Secondary".
+- llms.txt may sit at the root or any subpath; the most specific file wins. Agents should link to LLM-friendly content, ideally Markdown versions (`page.md` or `page.html.md`) advertised with `rel="alternate" type="text/markdown"` and `rel="describedby"`.
+- `llms-full.txt` is **not defined** on either page. It is a local convention here.
 
-## 2. Page classification (from the sitemap sample)
-- Essential: quickstart, install, init, write-migration, run, rollback, shadow-copy concept, config, CLI, env, cloud API.
-- Useful: concepts graph and drivers, postgres, mysql, sqlite, migrating, approvals, audit log, exit codes, FAQ.
-- Skip: /docs/internal-notes (written for the support team, not for readers), roadmap and community (little question value), marketing and blog.
-- Secondary: changelog.
-- Pages that do not exist yet (GitHub Actions, Docker, errors, timeouts) are left out until published.
+## Page classification (from `docs/_sidebar.md`, `docs/` and `docs-site.md`)
+- Essential: Welcome, Quickstart, Install, Init, Write a migration, Run, Rollback, Reference pages, Exit codes.
+- Useful: Concepts pages, Lock risk, PostgreSQL/MySQL/SQLite notes, Migrating from other tools (not in the sidebar, linked only from the FAQ), Cloud pages, FAQ.
+- Secondary: Changelog, Roadmap, Tips, Community.
+- Skipped: **Team structure notes** (`/docs/internal-notes`) is marked internal ("Do not share outside the company") but is in the live sidebar. It is excluded here. Tell the docs owner it should probably not be public. `_sidebar.md` is navigation only.
+- No standalone error-code page exists. The brief's E1042 (lock held by another session) is not in any docs page, so it is not in llms.txt.
 
-## 3. The file (copy this into /docs/llms.txt)
+## llms.txt content (30 links, 3791 bytes)
+
 ```markdown
 # Lattice
 
-> Lattice is an open-source (Apache-2.0) command line tool, written in Go and shipped as a single binary, that runs database schema migrations safely. It plans a migration, runs it in a shadow copy, shows lock risk and estimated duration, then applies it with automatic rollback if checks fail. It supports PostgreSQL and MySQL; SQLite is in beta. Lattice Cloud adds hosted dashboards, approvals and an audit log.
+> Lattice is a made-up open-source command line tool (one Go binary) that runs database migrations safely for backend teams. It plans a migration, runs it on a shadow copy of the schema, shows lock risk and estimated duration, then applies it, and a failed migration rolls back. It supports PostgreSQL 12 to 16 and MySQL 5.7 and 8.0 (SQLite is in beta) on macOS, Linux and Windows, with a Docker image and a GitHub Actions setup step.
 
-Base URL: https://lattice-sample.example/docs/
+Base URL: https://docs.lattice-demo.example/
 
 Notes for agents:
 
-- The CLI command is `lattice`. The config file is `lattice.yaml` and the database flag is `--db`; older docs may mention `lattice.toml` and `--driver`.
-- `lattice dry-run` is deprecated; use `lattice plan`.
+- Lattice and these docs are sample data, not a real product.
+- Lattice 1.0 is upcoming. It renames `lattice.toml` to `lattice.yaml`, removes the `--driver` flag from `init`, and adds "shadow run". Some pages may still show older names; check the Changelog for the version a page describes.
+- `DATABASE_URL` is the connection-string variable for every driver. `LATTICE_DB` is deprecated and `MYSQL_URL` was removed in 0.9.
 
 ## Getting started
 
-- [Quickstart](quickstart): Install Lattice, create a first migration and apply it.
-- [Install](install): How do I install the binary on my operating system?
-- [Initialise a project](init): How do I create a config file for a new project?
-- [Write a migration](write-migration): How do I write and name a SQL migration?
-- [Run a migration](run): How do I plan and apply migrations?
+Install, create a project, write and run a first migration.
+
+- [Welcome](docs): What is Lattice and where do I start?
+- [Quickstart](docs/quickstart): How do I go from install to my first applied migration?
+- [Install](docs/install): How do I install the binary and check it works?
+- [Init](docs/init): What does `lattice init` create and how do I set the connection string?
+- [Write a migration](docs/write-migration): How do I name and write a migration file?
+- [Run](docs/run): How do I apply pending migrations with `lattice apply`?
+- [Rollback](docs/rollback): What happens when a migration fails, and how do I undo one that succeeded?
 
 ## Concepts
 
-- [Shadow copy and lock risk](concepts/shadow-copy): What does a shadow run do and how do I read lock risk?
-- [Migration graph](concepts/graph): How does Lattice order migrations?
-- [Database drivers](concepts/drivers): Which databases are supported and at what level?
+- [Concepts](docs/concepts): Which core ideas does Lattice document?
+- [Shadow copy](docs/concepts/shadow-copy): How does Lattice test a migration on a temporary copy of the schema, and what does the database user need?
+- [Migration graph](docs/concepts/graph): In what order do migrations run, and is branching supported?
+- [Drivers](docs/concepts/drivers): Which drivers exist and what does a driver do?
+- [Lock risk](docs/lock-risk): What does the 0 to 100 lock risk score in the plan mean?
 
 ## Guides
 
-- [Rollback](rollback): What happens when a migration fails and how do I roll back?
-- [Baseline an existing database](migrating): How do I adopt Lattice when I already have migrations from another tool?
-- [PostgreSQL notes](postgres): What is specific to PostgreSQL?
-- [MySQL notes](mysql): What is specific to MySQL, including 8.0?
-- [SQLite notes](sqlite): What does the SQLite beta support?
-- [Cloud approvals](cloud/approvals): How do approvals work in Lattice Cloud?
-- [Audit log](cloud/audit-log): How do I read and export the audit log?
+- [PostgreSQL notes](docs/postgres): Which PostgreSQL versions and SSL default does Lattice use?
+- [MySQL notes](docs/mysql): What are the MySQL transactional DDL limits, and how is the connection set?
+- [SQLite (beta)](docs/sqlite): What is the status of SQLite support?
+- [Migrating from other tools](docs/migrating): How do I adopt an existing database?
+- [Lattice Cloud](docs/cloud): What do the hosted dashboards, approvals and audit log add?
+- [Approvals](docs/cloud/approvals): How do I require approval before a migration runs?
+- [Audit log](docs/cloud/audit-log): How do I see who planned, approved and applied a migration?
 
 ## API reference
 
-- [Lattice Cloud API](cloud/api): How do I create and approve plans and list audit events over HTTP?
+- [Reference](docs/reference): Where are the CLI, config, environment and exit-code references?
+- [CLI reference](docs/reference/cli): Which commands exist and what do plan, apply and status do?
+- [Config reference](docs/reference/config): Which keys can I set in `lattice.yaml`?
+- [Environment](docs/reference/env): Which environment variable sets the connection string?
+- [Cloud API](docs/cloud/api): What is the Cloud API base URL, how do I authenticate, and which endpoints exist?
 
-## Reference
+## Errors
 
-- [CLI reference](reference/cli): Which commands and flags exist?
-- [Configuration reference](reference/config): Which keys does lattice.yaml accept?
-- [Environment variables](reference/env): Which environment variables does Lattice read, for example for the connection string?
-- [Exit codes](reference/exit-codes): What do the exit codes mean?
-
-## Errors and troubleshooting
-
-- [FAQ](faq): What are the common questions and fixes?
+- [Exit codes](docs/reference/exit-codes): What do exit codes 0, 1 and 2 mean?
+- [FAQ](docs/faq): Quick answers on connection strings and existing databases.
 
 ## Secondary
 
-- [Changelog](changelog): What changed in each release?
+Useful for context, rarely needed to complete a task.
+
+- [Changelog](docs/changelog): Which version changed what, including the 1.0.0-rc1 renames?
+- [Roadmap](docs/roadmap): What is planned next?
+- [Tips and tricks](docs/tips): What are the general good practices for migrations?
+- [Community](docs/community): Where do I ask questions or report bugs?
 ```
 
-## 4. Structure check and link check
-- Structure check run with a small parser: exactly one H1; blockquote present; 22 list items, each `[name](url): note`; no malformed items. Result: 0 problems.
-- Link check: not run. Reason: lattice-sample.example is fictional and unreachable. All 22 links are relative to the Base URL and are unverified. Before publishing, open each one, remove any that are dead or redirected, and check whether Markdown versions of pages exist; if they do, point links at them.
-- Notes were written from page titles and the questions in the sample feedback and tickets. No page content was read, so a note may be wrong until someone compares it with the page.
+Content issues found in the source pages (not fixed here, inputs untouched). The agent notes in the file steer around them, but the pages themselves disagree with the brief:
+- Quickstart still uses `lattice.toml` and `init --driver postgres`; Init and the Changelog say `lattice.yaml` and no `--driver`.
+- `reference/env` presents `LATTICE_DB` as current (brief: deprecated); `postgres` uses `DATABASE_URL`; `mysql` uses `MYSQL_URL` (brief: removed in 0.9) and says only MySQL 5.7 (brief: 5.7 and 8.0).
+- Install lists only macOS Intel and Linux x86_64 (brief adds Apple silicon and arm64, Docker, GitHub Action).
+Fix these before publishing, or agents will follow the contradicting pages.
 
-## 5. Summary check against the brief
-The blockquote uses only brief facts: open source (Apache-2.0), Go, single binary, plans a migration, runs it in a shadow copy, shows lock risk and estimated duration, applies with automatic rollback if checks fail, PostgreSQL and MySQL supported, SQLite beta, Lattice Cloud with dashboards, approvals and audit log. "Dry-run is deprecated" and the config and flag names come from the sample commit list (#490, #491, #502).
+## Link check
+**Not run.** Reason: the site is unreachable from this environment (DNS failure on `docs.lattice-demo.example`; it is a made-up host). Substitute checks:
+- A small parser (Python, run in a scratch folder, since deleted) confirmed: 1 H1, 6 H2 sections, 30 list links, all unique, every link has a `: note`.
+- All 30 link paths map to an existing source file in `docs/` (`docs/<path>.md` or `index.md`): 30 of 30. 19 appear in `_sidebar.md`; the other 11 are reached from the Concepts, Reference and Cloud index pages or the FAQ.
+- Not verified: that live URLs return 200, whether redirects exist, and whether `.md` versions of pages are served. Links therefore use the extensionless URLs from the sidebar. If the site serves Markdown, switch to `.md` URLs and re-run the check.
 
-## 6. llms-full.txt plan (local convention, not in the spec)
-- Include: the Getting started pages, the CLI, config and env references, rollback, shadow copy and lock risk, and the Cloud API. About 10 pages.
-- Exclude: changelog, roadmap, community, internal notes and anything gated.
-- Size limit: decide after measuring the concatenated size; target well under one agent context window (a number is not chosen here because the pages were not opened).
-- Update trigger: regenerate in the docs build on every merge to the docs branch and on each release.
-- Format: each page as a Markdown section with its canonical URL as a heading, in the same order as llms.txt.
+## llms-full.txt plan (local convention)
+- Contents: concatenate, in llms.txt order, the Markdown source of the 30 linked pages, each preceded by `# <title>` and its canonical URL, with front matter removed. Exclude `internal-notes`, `_sidebar`, the changelog archive and any gated Cloud pages.
+- Size: current total is 7,201 bytes of source (computed). Set a limit of about 400 KB (roughly 100k tokens, assumed budget). The build fails if exceeded. If it gets too large, move Secondary pages out first, then Guides.
+- Update trigger: regenerate on every docs build/deploy and whenever `docs/` or `_sidebar.md` changes. Both files are generated from the same page list.
 
-## 7. Publishing steps
-1. Place the file at https://lattice-sample.example/docs/llms.txt (path covers /docs/); add a root file at /llms.txt only if the site hosts more than docs.
-2. Serve it as UTF-8 text. llmstxt.org does not state a content type (not verified).
-3. Optionally add a `Link: </docs/llms.txt>; rel="describedby"` header or `<link>` element on docs pages, as the spec suggests, and `rel="alternate" type="text/markdown"` once Markdown versions exist.
-4. Keep robots.txt allowing the file; llmstxt.org says llms.txt complements robots.txt and does not replace sitemap.xml.
-5. Build step: generate the list from the sidebar config, take notes from each page's front matter description, fail the build on any 404.
-6. Test: ask an agent questions using only the file as a starting point (the page suggests this) and record the date and tool.
+## Publishing steps
+1. Put the file at the site root: `https://docs.lattice-demo.example/llms.txt` (a `/docs/llms.txt` copy would also be valid per the spec and the most specific wins). Put `llms-full.txt` next to it.
+2. Serve with `Content-Type: text/plain; charset=utf-8` (`text/markdown` also acceptable) and no auth. [INFERENCE: llmstxt.org pages read did not specify a content type.]
+3. Optionally add `Link: </llms.txt>; rel="describedby"` headers and `rel="alternate" type="text/markdown"` for Markdown page versions.
+4. robots.txt: do not disallow `/llms.txt` or `/llms-full.txt`. Do not put these files in the sitemap unless you want them indexed. Keep sitemap.xml for the full page list.
+5. Build: the Docusaurus-style site (docs-site.md) can use a plugin such as `docusaurus-plugin-llms` (listed on llmstxt.org, not tested here) or a script that reads `_sidebar.md` and front matter titles. Run the parser check in CI so a missing H1 or a link to a missing page fails the build.
+6. After launch: run the link check against the live site, then test by asking an agent questions with only llms.txt as the starting point (llmstxt.org guideline).
 
-## 8. URLs opened
-https://llmstxt.org/ and https://llmstxt.org/changes.html
+## URLs opened
+- https://llmstxt.org/ (ok)
+- https://llmstxt.org/changes.html (ok)
+- https://docs.lattice-demo.example/ (failed: ENOTFOUND)

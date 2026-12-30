@@ -1,0 +1,4 @@
+date,page,change,tickets_it_targets
+2026-09-20,/docs/cloud/approvals,New page,"how approvals work, who can approve"
+2026-10-05,/docs/concepts/shadow-copy,Rewritten with a diagram and permissions,"shadow copy permissions, does it copy data"
+2026-10-05,/docs/lock-risk,"Rewritten, thresholds not added",lock risk meaning

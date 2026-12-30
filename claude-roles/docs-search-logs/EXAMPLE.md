@@ -4,112 +4,134 @@ A recorded run of `/docs-search-logs` on a made-up developer tool, Lattice (a da
 
 ## The request
 
-> What are people searching for in our docs? Which searches return nothing, and what should we write or rename?
+> What are people searching for in our docs? Which searches return nothing, and what should we write or rename? The search export is data/docs-search-queries.csv and the pages are in docs/.
 
 ## The result
 
-# Search logs report: Lattice docs (docs-audit/search-logs-2026-12-29.md)
+# Search logs report, 2026-12-30
 
-Based on sample data (FICTIONAL, last 30 days). No live site, so page existence is checked against the analytics page list only.
+Lattice and all its data (search export, docs, product facts) are made up sample data. Nothing here describes a real product.
 
-## Data summary
-- Rows: 17 distinct queries. Total searches 1,674; result clicks 710 (42.4% of searches); zero-result searches 330 (19.7%). Counts add up from the file.
-- Period: 30 days (from the file header). Total sessions: not supplied, so no per-session rates are given.
-- Caveats: the zero_results column is a count equal to searches in every non-zero row (the six zero-result queries returned nothing every time). Query text is as exported; no emails or IDs appear in the file, so nothing was masked.
+## 1. Data summary
+- Source: `data/docs-search-queries.csv`; 25 rows (26 lines with header), columns: query, searches, result_clicks, zero_results.
+- Totals (computed from the file): **1,813 searches, 729 result clicks (40% overall click-through), 428 zero-result searches (24%)**.
+- Search platform per `docs-site.md`: Algolia DocSearch, default ranking, **no synonyms configured**.
+- Caveats:
+  - **Period covered is not stated** in the export, and **total sessions are unknown**, so there are only counts and per-query ratios, no per-session rates and no trend.
+  - `zero_results` is a count of searches with no results. Where it is 0, I treat the query as returning results.
+  - Clicks are per query only; I cannot tell which page was clicked. Where a query has results but a low click-through, the cause (wrong page, weak snippet) is inferred from the page text, not observed.
+  - Page list: the live site is not real, so I used `docs/` and `docs/_sidebar.md`. "Migrating from other tools" is not in the sidebar, only linked from the FAQ.
+  - No emails or IDs appear in the export; nothing masked.
 
-## Per-query metrics
-| Query | Searches | Clicks | Click-through | Zero results | Zero-result rate | Cluster |
-|---|---|---|---|---|---|---|
-| lattice install | 412 | 380 | 92.2% | 0 | 0.0% | install |
-| shadow run | 188 | 40 | 21.3% | 0 | 0.0% | concepts and features |
-| rollback | 160 | 95 | 59.4% | 0 | 0.0% | concepts and features |
-| lock risk | 121 | 30 | 24.8% | 0 | 0.0% | concepts and features |
-| mysql 8 support | 97 | 12 | 12.4% | 0 | 0.0% | databases |
-| sqlite | 90 | 41 | 45.6% | 0 | 0.0% | databases |
-| lattice.yaml reference | 84 | 70 | 83.3% | 0 | 0.0% | config |
-| github actions | 77 | 0 | 0.0% | 77 | 100.0% | integrations / CI |
-| docker image | 73 | 0 | 0.0% | 73 | 100.0% | install |
-| ci | 64 | 10 | 15.6% | 0 | 0.0% | integrations / CI |
-| dry run | 61 | 0 | 0.0% | 61 | 100.0% | concepts and features |
-| approval workflow | 52 | 18 | 34.6% | 0 | 0.0% | cloud |
-| audit log export | 47 | 0 | 0.0% | 47 | 100.0% | cloud |
-| baseline existing database | 45 | 9 | 20.0% | 0 | 0.0% | migration from other tools |
-| flyway migrate | 39 | 0 | 0.0% | 39 | 100.0% | migration from other tools |
-| error E1042 | 33 | 0 | 0.0% | 33 | 100.0% | error codes |
-| timeout | 31 | 5 | 16.1% | 0 | 0.0% | config |
+## 2. Intent clusters
+| Cluster | Queries | Searches | Share | Click-through | Zero-result searches |
+|---|---|---|---|---|---|
+| Install (install, CI, Docker, platforms, upgrade) | 6 | 678 | 37.4% | 58% | 202 |
+| Concepts & commands (shadow run, rollback, lock risk, dry run) | 5 | 544 | 30.0% | 30% | 75 |
+| Config & env | 5 | 201 | 11.1% | 51% | 0 |
+| Databases & integrations | 3 | 199 | 11.0% | 27% | 12 |
+| Cloud (approvals, audit log) | 4 | 119 | 6.6% | 15% | 67 |
+| Comparisons with other tools | 1 | 39 | 2.2% | 0% | 39 |
+| Error codes | 1 | 33 | 1.8% | 0% | 33 |
+| **Total** | 25 | 1,813 | 100% | 40% | 428 |
 
-## Intent clusters
-| Cluster | Queries | Searches | Share of all searches |
-|---|---|---|---|
-| concepts and features | shadow run, rollback, lock risk, dry run | 530 | 31.7% |
-| install | lattice install, docker image | 485 | 29.0% |
-| databases | mysql 8 support, sqlite | 187 | 11.2% |
-| integrations / CI | github actions, ci | 141 | 8.4% |
-| config | lattice.yaml reference, timeout | 115 | 6.9% |
-| cloud | approval workflow, audit log export | 99 | 5.9% |
-| migration from other tools | baseline existing database, flyway migrate | 84 | 5.0% |
-| error codes | error E1042 | 33 | 2.0% |
+Install dominates by volume, but 412 of its 678 searches are the healthy "lattice install" query (92% click-through). The **failing** volume is in the install-adjacent gaps (CI, Docker, arm64, upgrade: 266 searches, mostly zero results) and in concepts (shadow run / lock risk / dry run).
 
-Concepts and features dominate by volume (530 of 1,674). By failure, the zero-result queries sit in integrations/CI, install (docker), concepts (dry run), cloud, migration and error codes.
-
-## The four lists
-**1. Zero-result queries (page found: none for all six).**
+## 3. The four lists
+### 3a. Zero-result queries (12 queries, 428 searches)
 | Query | Searches | Page found |
 |---|---|---|
-| github actions | 77 | none (analytics lists /docs/ci/github-actions with 0 views, the page does not exist) |
+| github actions | 77 | none |
 | docker image | 73 | none |
-| dry run | 61 | none |
-| audit log export | 47 | none for export; /docs/cloud/audit-log appears as a next page in analytics, not verified |
-| flyway migrate | 39 | none |
-| error E1042 | 33 | none |
+| dry run | 61 | none titled this; `/docs/reference/cli` (`lattice plan` prints what would run) and `/docs/concepts/shadow-copy` cover it without the words "dry run" |
+| audit log export | 47 | `/docs/cloud/audit-log` exists but only says "view it in the dashboard"; no export |
+| flyway migrate | 39 | `/docs/migrating` exists, thin, does not name Flyway or any tool |
+| error E1042 | 33 | none; `/docs/reference/exit-codes` lists only exit codes 0, 1, 2, no error codes |
+| arm64 mac | 28 | `/docs/install` says "macOS (Intel)" only; no arm64 statement |
+| upgrade 0.9 to 1.0 | 24 | none; `/docs/changelog` has 1.0.0-rc1 notes (renames and removals) but no upgrade steps |
+| partial index rollback | 14 | none; `/docs/rollback` is generic, `/docs/mysql` mentions partial changes only |
+| mysql rds | 12 | none |
+| soc 2 audit log | 11 | `/docs/cloud/audit-log` (no compliance wording) |
+| approver notification | 9 | `/docs/cloud/approvals` (no notification info) |
 
-**2. High volume, low click-through (over 100 searches and under 40 percent).**
-| Query | Searches | Click-through | Page found |
+### 3b. High volume, low click-through (over 100 searches, under 40% clicks)
+| Query | Searches | CTR | Page found |
 |---|---|---|---|
-| shadow run | 188 | 21.3% | /docs/concepts/shadow-copy (title uses "shadow copy", not the user's words) |
-| lock risk | 121 | 24.8% | /docs/lock-risk (exists, answers lacking per feedback) |
+| shadow run | 188 | 21% | `/docs/concepts/shadow-copy` titled "Shadow copy", not "shadow run" (the 1.0.0-rc1 changelog calls the feature "shadow run"); not in sidebar except under Concepts |
+| lock risk | 121 | 25% | `/docs/lock-risk` title matches; page is short (score definition only), so users likely do not find what to do about a score |
 
-Near misses below the 100-search guide: mysql 8 support (97 searches, 12.4%), approval workflow (52, 34.6%), ci (64, 15.6%), baseline existing database (45, 20.0%), timeout (31, 16.1%).
+Just under the guide (watch list, below 100 searches, CTR under 40%): mysql 8 support (97, 12%), ci (64, 16%), approval workflow (52, 35%), baseline existing database (45, 20%), timeout (31, 16%), lattice.toml (19, 21%).
+- mysql 8 support: `/docs/mysql` says "Lattice supports MySQL 5.7"; `product-brief.md` says 5.7 and 8.0 (8.0 added in 0.9). The docs contradict the brief.
+- ci: no page.
+- approval workflow: `/docs/cloud/approvals` found, title differs ("Approvals").
+- baseline existing database: `/docs/migrating` (title does not use "baseline" or "existing database"; not in sidebar).
+- timeout: `/docs/reference/config` has `apply.timeout` described only as "How long to wait".
+- lattice.toml: old name; renamed to `lattice.yaml` in 1.0.0-rc1 (changelog). `/docs/quickstart` still tells users to create `lattice.toml` and use `init --driver`, which the changelog says is removed.
 
-**3. Queries that name a competitor.** flyway migrate (39 searches, zero results). Page found: none. No other competitor (Liquibase, Atlas, Alembic) appears.
+### 3c. Queries naming a competitor
+| Query | Searches | Page found |
+|---|---|---|
+| flyway migrate | 39 | `/docs/migrating` (does not name Flyway); no Flyway-specific page |
 
-**4. Error codes and exact strings.** error E1042 (33, zero results, no page); lattice.yaml reference (84 searches, 83.3% click-through, /docs/reference/config exists).
+Other tools in `competitors.md` (Atlas, Liquibase) do not appear in the export.
 
-## Action table (all 17 queries, none dropped)
-| Query | Searches | Action | Target page or title | Reason |
+### 3d. Error codes and exact strings
+| Query | Searches | Page found |
+|---|---|---|
+| error E1042 | 33 | none (no error-code list exists) |
+| DATABASE_URL | 22 (68% CTR) | `/docs/reference/env` documents `LATTICE_DB`, not DATABASE_URL; `/docs/mysql` uses `MYSQL_URL`. Users click, but the page does not contain the string |
+| lattice.toml | 19 (21%) | see 3b |
+| lattice.yaml reference | 84 (83%) | `/docs/reference/config`, healthy |
+
+## 4. Action table
+| Query | Searches | Action | Target page | Reason |
 |---|---|---|---|---|
-| lattice install | 412 | ignore | /docs/install | 92.2% click-through, healthy |
-| shadow run | 188 | rename title or add synonyms | /docs/concepts/shadow-copy (retitle) plus a new shadow run section | reader says shadow run, page is titled shadow copy; command is new in 1.0 (#512) |
-| rollback | 160 | ignore | /docs/rollback | 59.4% click-through, above guide; partial-index feedback tracked in support themes |
-| lock risk | 121 | rename title or add synonyms | /docs/lock-risk (add thresholds) | page exists but 24.8% click; feedback asks 'what number is too high?' |
-| mysql 8 support | 97 | write page | /docs/databases/mysql (new) | 12.4% click; no MySQL page in the inventory; MySQL 8.0 stable in #498 |
-| sqlite | 90 | ignore | none | 45.6% click-through is above guide; beta wording handled via ticket 14 in support themes |
-| lattice.yaml reference | 84 | ignore | /docs/reference/config | 83.3% click-through, healthy |
-| github actions | 77 | write page | /docs/ci/github-actions (new) | 77 of 77 zero results |
-| docker image | 73 | write page | /docs/install#docker (new section) | 73 of 73 zero results; image exists per #515 |
-| ci | 64 | add search keyword | /docs/ci/github-actions | 15.6% click; map 'ci' to the GitHub Actions page once it exists |
-| dry run | 61 | add redirect | /docs/plan (new) with 'dry-run' alias and deprecation note | 61 of 61 zero results; command deprecated in favour of plan (#502) |
-| approval workflow | 52 | rename title or add synonyms | /docs/cloud/approvals | 34.6% click; page exit 52% |
-| audit log export | 47 | write page | /docs/cloud/audit-log#export (page existence not verified) | 47 of 47 zero results; feature in #518 |
-| baseline existing database | 45 | write page | /docs/migrate-from-flyway (new) | 20% click; no baseline page |
-| flyway migrate | 39 | write page | /docs/migrate-from-flyway (new, same page) | 39 of 39 zero results; names a competitor |
-| error E1042 | 33 | add search keyword | /docs/reference/errors#e1042 (new) | 33 of 33 zero results; exact string, needs an error reference entry first |
-| timeout | 31 | add search keyword | /docs/reference/config#apply-timeout | 16.1% click; apply.timeout undocumented (feedback 2026-11-13) |
+| shadow run | 188 | Rename title / add synonyms | `/docs/concepts/shadow-copy`: retitle "Shadow copy (shadow run)", synonyms shadow run, dry run, preview | users use the changelog's term; 21% CTR |
+| lock risk | 121 | Write page (expand) | `/docs/lock-risk`: how to read the score, what to change | title already matches; content too thin |
+| mysql 8 support | 97 | Fix page + search keyword | `/docs/mysql`: state 5.7 and 8.0 (per brief; confirm with owner) | docs contradict brief; 12% CTR |
+| github actions | 77 | Write page | new `/docs/ci/github-actions` | zero results, no page |
+| docker image | 73 | Write page | new `/docs/install/docker` | zero results; **needs owner confirmation that an image exists** |
+| ci | 64 | Write page | same CI page; add keyword "ci" | 16% CTR |
+| dry run | 61 | Add synonyms | `/docs/reference/cli` (`lattice plan`) and shadow copy page | feature exists, words differ |
+| approval workflow | 52 | Rename title / add synonyms | `/docs/cloud/approvals`: "Approvals (approval workflow)" | 35% CTR |
+| audit log export | 47 | Write page (if feature exists) else add keyword | `/docs/cloud/audit-log` | **not verified that export exists** |
+| baseline existing database | 45 | Rename title | `/docs/migrating`: "Migrating from other tools and baselining an existing database"; add to sidebar | 20% CTR; page is hidden |
+| flyway migrate | 39 | Write page | new section/page `/docs/migrating/flyway` | competitor query, zero results |
+| error E1042 | 33 | Write page | new `/docs/reference/error-codes`; **meaning of E1042 is not in the repo files I read, owner must supply** | exact string, no page |
+| timeout | 31 | Add search keyword / expand | `/docs/reference/config` `apply.timeout` (units, default) | 16% CTR |
+| arm64 mac | 28 | Add content | `/docs/install`: state arm64 support (**unknown, ask owner**) | zero results |
+| upgrade 0.9 to 1.0 | 24 | Write page | new `/docs/upgrade-1-0` (toml to yaml, `--driver`) | zero results; facts exist in changelog |
+| DATABASE_URL | 22 | Add search keyword | `/docs/reference/env`: mention DATABASE_URL is not used; use `LATTICE_DB` | users click but find no match |
+| lattice.toml | 19 | Add redirect / keyword; fix quickstart | `/docs/reference/config`; `/docs/quickstart` | old name |
+| partial index rollback | 14 | Write page / section | `/docs/rollback` | zero results, long tail |
+| mysql rds | 12 | Add search keyword | `/docs/mysql` | long tail |
+| soc 2 audit log | 11 | Add search keyword | `/docs/cloud/audit-log` | compliance wording absent; do not claim certification |
+| approver notification | 9 | Add search keyword / ignore until feature confirmed | `/docs/cloud/approvals` | long tail |
+| lattice install | 412 | Ignore | `/docs/install` | 92% CTR, working |
+| rollback | 160 | Ignore | `/docs/rollback` | 59% CTR |
+| sqlite | 90 | Ignore | `/docs/sqlite` | 46% CTR; page very thin but not failing |
+| lattice.yaml reference | 84 | Ignore | `/docs/reference/config` | 83% CTR |
 
-## Top 10 actions, ranked by searches affected
-1. shadow run (188 searches): rename title or add synonyms at /docs/concepts/shadow-copy (retitle) plus a new shadow run section
-2. lock risk (121 searches): rename title or add synonyms at /docs/lock-risk (add thresholds)
-3. mysql 8 support (97 searches): write page at /docs/databases/mysql (new)
-4. github actions (77 searches): write page at /docs/ci/github-actions (new)
-5. docker image (73 searches): write page at /docs/install#docker (new section)
-6. ci (64 searches): add search keyword at /docs/ci/github-actions
-7. dry run (61 searches): add redirect at /docs/plan (new) with 'dry-run' alias and deprecation note
-8. approval workflow (52 searches): rename title or add synonyms at /docs/cloud/approvals
-9. audit log export (47 searches): write page at /docs/cloud/audit-log#export (page existence not verified)
-10. baseline existing database (45 searches): write page at /docs/migrate-from-flyway (new)
+Ignored: the 4 healthy queries above (all are in the export; nothing was dropped). No variants were merged, so there is no long tail dropped.
 
-Next in line, not in the top 10: flyway migrate (39), error E1042 (33), timeout (31). Dominant cluster by volume: concepts and features (530 searches, 31.7%). If the CI queries are read together, "github actions" plus "ci" is 141 searches with 10 clicks in total.
+## 5. Top 10 actions (by searches affected)
+1. Shadow run: retitle and add synonyms, 188
+2. Lock risk: expand page, 121
+3. mysql 8 support: fix MySQL page, 97
+4. github actions: new page, 77
+5. docker image: new page (confirm image exists), 73
+6. ci: new CI page and keyword, 64
+7. dry run: synonyms to plan and shadow copy, 61
+8. approval workflow: retitle approvals, 52
+9. audit log export: confirm feature, write or add keyword, 47
+10. baseline existing database: rename and add to sidebar, 45
 
-## Method notes on merges
-- No variants found, nothing merged. The lower-cased, trimmed export has 17 queries and 17 distinct merged queries. "github actions" and "ci" were kept separate because they are different strings; they share a target page.
-- Ignored on purpose (four, with reason in the action table): lattice install, rollback, sqlite, lattice.yaml reference. All have click-through above the 40 percent guide.
+The "Concepts & commands" cluster dominates failing searches by volume (544 searches, 30% CTR; shadow run, lock risk, dry run), and CI/Docker/Install gaps are second (zero-result 202). If measured by zero results alone, Install-related gaps lead (202 of 428).
+
+## 6. Method notes
+- Queries lower-cased and trimmed. The raw-to-merged map is identity for all 25 queries: **no variants found, nothing merged.** "DATABASE_URL" lower-cased is `database_url`; reported as the raw string for readability.
+- Deliberately NOT merged: `lattice.toml` vs `lattice.yaml reference` (different intent: old name vs reference); `shadow run` vs `dry run` (users may mean the same thing, but the counts are kept separate; treated as synonyms in actions); `ci` vs `github actions`.
+- Rates: CTR = result_clicks / searches; zero-result rate = zero_results / searches. Totals computed with a script over the CSV.
+- Intent clusters were assigned by me; "error codes", "comparisons" are one-query clusters.
+- Page checks used `docs/` files and the sidebar only; findability in the real search index was not tested (the site is fictional).
+- Facts I could not verify: Docker image, arm64 support, audit-log export, approver notifications, meaning of E1042, MySQL 8 support (brief vs docs).

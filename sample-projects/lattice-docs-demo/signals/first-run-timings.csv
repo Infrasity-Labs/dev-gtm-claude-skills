@@ -1,0 +1,6 @@
+participant,os,minutes_to_first_apply,stuck_at
+p1,macOS Apple silicon,31,step 3 connection string
+p2,Ubuntu 22.04,22,step 2 lattice.toml not created
+p3,macOS Intel,19,
+p4,Windows 11,37,step 1 no Windows instructions
+p5,Ubuntu 22.04,24,step 2 --driver flag

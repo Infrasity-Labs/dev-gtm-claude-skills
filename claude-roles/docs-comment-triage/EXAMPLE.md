@@ -4,65 +4,91 @@ A recorded run of `/docs-comment-triage` on a made-up developer tool, Lattice (a
 
 ## The request
 
-> Go through the docs feedback inbox, tell me what is true, what to fix now, and draft replies.
+> Triage the feedback comments in data/page-feedback.csv against the page text in docs/ and release/commits.md. Draft replies. Owners are Docs, Product and Support.
 
 ## The result
 
-# Docs comment triage (FICTIONAL sample data)
+# Docs comment triage, 2026-12-30
 
-Date: 2026-12-29. The live site does not exist, so each claim is checked against the page text files named in the Evidence column (file and line). Commenters are anonymous in the export; no personal data was present.
+Lattice and all its data (comments, pages, release notes) are made up sample data. Nothing here describes a real product.
 
-## 1. Counts by class
-| Class | Count | Comments |
-|-------|-------|----------|
-| error in docs | 2 | 1, 2 |
-| missing content | 3 | 4, 7, 8 |
-| confusing content | 2 | 6, 9 |
-| product bug | 1 | 5 |
-| spam or noise (no text or praise only) | 2 | 3, 10 |
+## Sources and limits
+- Comments: `data/page-feedback.csv`, 12 rows. Comment id = row order (C01 = first data row, CSV line 2). No names or contact details in the export, so none are shown.
+- Page text: `docs/*.md` (the live site `docs.lattice-demo.example` is not a real site, so page files were used). Release evidence: `release/commits.md` (v0.9.2 to v1.0.0-rc1, `commits.md:N` = line N). Supporting: `product-brief.md`, `signals/github-issues.csv`, `signals/docs-changes-shipped.csv`.
+- Reply channel and public/private status unknown, so replies are drafts only. Ownership map not given beyond Docs, Product, Support.
+- Caveat: release notes are for v1.0.0-rc1, a release candidate. Replies that say "fixed in 1.0" must be held until the docs team confirms the release state.
+- Not reproduced: no product run was done; "verified" means checked against page text and commit notes only.
 
-Total 10 ratings, 9 with text, 8 down and 2 up.
+## Counts by class (12 comments)
+| Class | Count | Ids |
+| --- | --- | --- |
+| Error in docs | 3 | C01, C02, C11 |
+| Missing content | 4 | C04, C06, C07, C08 |
+| Confusing content | 1 | C09 |
+| Product bug | 1 | C05 |
+| Support question | 1 | C12 |
+| Praise / no action (noise) | 1 | C10 |
+| Rating only, no text (not triaged) | 1 | C03 |
 
-## 2. Triage table (sorted by action, then urgency)
-| ID | Page | Class | Verified | Action | Owner |
-|----|------|-------|----------|--------|-------|
-| 1 | /docs/quickstart | error in docs | yes: quickstart-current.md line 11 says `lattice init --driver postgres`; commit #491 renamed it `--db`; line 12 of the same file admits the real flag is --db | fix now (G1) | Docs |
-| 2 | /docs/quickstart | error in docs | yes: line 11 says it creates lattice.toml; #490 and line 12 say lattice.yaml | fix now (G1) | Docs |
-| 6 | /docs/reference/config | confusing | partly: sample-pages.md line 26 lists `apply.timeout - How long to wait`, so the key exists but has no unit, default or explanation | queue (needs the unit and value syntax from engineering) | Docs, then Product |
-| 4 | /docs/install | missing content | yes: sample-pages.md lines 5 to 7 give no OS or architecture instructions; quickstart-current.md line 8 says "No checksum, no OS list"; ticket 11 corroborates | queue (needs the right arm64 download from Product) | Docs, Product |
-| 9 | /docs/quickstart | confusing | yes: quickstart-current.md line 15 says "Set your connection string. See the configuration page." and gives no command; ticket 12 says three pages disagree | queue (needs the single supported way to set it) | Docs, Product |
-| 5 | /docs/rollback | product bug (already fixed) | yes for the behaviour: commit #505 says rollback now drops partial indexes; ticket 10 same symptom. Page text not available | reply only plus one-line docs note once 1.0 ships | Docs |
-| 7 | /docs/lock-risk | missing content | cannot fully verify: mdx/lock-risk.mdx line 8 renders a RiskTable component whose content is not in the source; the surrounding text (line 10) has no threshold | route to product (what number is too high is a product decision) | Product |
-| 8 | /docs/cloud/approvals | missing content | yes for the excerpt: sample-pages.md lines 29 to 32 (page E) have no mention of notification; ticket 13 asks the same | route to product (the mechanism must be confirmed) | Product, Support |
-| 3 | /docs/quickstart | noise | not applicable: positive rating with no text | ignore | n/a |
-| 10 | /docs/concepts/shadow-copy | noise (praise) | not applicable: "great diagram" | ignore; share with the team | n/a |
+Triaged: 11. Duplicate group: **Quickstart is out of date** = C01, C02, C09 (3 comments, 1 fix; all on `/docs/quickstart`).
+By action: fix now 3 (C06, C08, C11), queue 5 (C01, C02, C09 as one ticket; C04; C05 doc note), route 2 (C07 Product, C12 Product), reply only 1 (C10), ignore 1 (C03). Per-comment counts: fix now 3 + queue 5 + route 2 + reply only 1 + ignore 1 = 12.
 
-## 3. Duplicate groups
-- G1: comments 1 and 2, both about quickstart step 2 (flag and file name). Count 2. One edit closes both. Tickets 1, 7 and 11 describe the same problem (3 more signals, not comments).
-- Same page, different problems: comments 1, 2, 3 and 9 are all on /docs/quickstart (4 ratings), but 9 is a different step (step 3).
-No other duplicates.
+## Triage table (sorted by action, then urgency)
+| Id | Page | Class | Verified | Action | Owner |
+| --- | --- | --- | --- | --- | --- |
+| C11 | /docs/mysql | Error in docs | Yes: `docs/mysql.md:9` says 5.7 only; `docs/mysql.md:11` says `MYSQL_URL`; `commits.md:4` MySQL 8.0 stable, `commits.md:11` `MYSQL_URL` no longer read | Fix now | Docs |
+| C06 | /docs/reference/config | Missing content | Yes: `docs/reference/config.md:14` "How long to wait", no unit, default or scope; `commits.md:10` default 30s, applies to every statement | Fix now | Docs |
+| C08 | /docs/cloud/approvals | Missing content | Yes: `docs/cloud/approvals.md:9-11` has no notification info; `commits.md:16` email and Slack; also open issue #447 | Fix now | Docs |
+| C01 | /docs/quickstart | Error in docs | Yes: `docs/quickstart.md:12` uses `--driver`; `commits.md:7` flag removed | Queue (ticket FT-1) | Docs |
+| C02 | /docs/quickstart | Error in docs | Yes: `docs/quickstart.md:12-13` says `lattice.toml`; `commits.md:6` now `lattice.yaml` | Queue (FT-1) | Docs |
+| C09 | /docs/quickstart | Confusing content | Partly: `docs/quickstart.md:13` sends reader to `[db]` in a toml file that is no longer created; `docs/init.md:11` says `DATABASE_URL` or `db` in yaml. The 30 minute timing is not checkable from text; `signals/first-run-timings.csv` row p1 also names the connection string step (not opened beyond that row) | Queue (FT-1) | Docs |
+| C04 | /docs/install | Missing content | Yes: `docs/install.md:11` lists macOS (Intel) only; `product-brief.md:9` says Apple silicon and arm64 supported; issue #430 open | Queue (FT-2) | Docs |
+| C05 | /docs/rollback | Product bug | Not reproduced: `docs/rollback.md` says nothing about indexes; `commits.md:5` says rollback now drops partially created indexes (#505), so likely fixed in rc1. Reader's version unknown | Reply + queue doc note (FT-3) | Support (reply), Docs (note) |
+| C07 | /docs/lock-risk | Missing content | Yes the gap exists: `docs/lock-risk.md:9` gives 0 to 100 but no guidance; `signals/docs-changes-shipped.csv:4` says "thresholds not added". No source gives a safe number, so docs cannot answer | Route to Product | Product |
+| C12 | /docs/sqlite | Support question | Yes the gap exists: `docs/sqlite.md:9` only says "some features may change". No source defines beta support terms | Route to Product | Product |
+| C10 | /docs/concepts/shadow-copy | Noise (praise) | n/a, no claim | Reply only (optional) | Docs |
+| C03 | /docs/quickstart | Rating only | n/a | Ignore | none |
 
-## 4. Reply drafts (replies are not sent; channel and visibility unknown)
-Each reply states what changes or gives the answer and links the page. No dates or promises.
-- Comments 1 and 2 (one reply for G1): "Thanks for flagging this. You are right: step 2 of the quickstart showed an old flag and file name. In Lattice 1.0 the flag is `--db` and the config file is `lattice.yaml`. We are correcting the page: https://lattice-sample.example/docs/quickstart (fictional URL)."
-- Comment 4: "Thanks. The install page did not cover Apple silicon. We are adding that to the page: https://lattice-sample.example/docs/install (fictional URL)."
-- Comment 5: "Thanks for the report. A failed migration could leave a partially created index in 0.9.x. In 1.0.0-rc1 rollback now drops it. Details will be added to https://lattice-sample.example/docs/rollback (fictional URL)."
-- Comment 6: "Thanks. The `apply.timeout` key is listed but without its unit and default. We will describe it on https://lattice-sample.example/docs/reference/config (fictional URL). The default is 5 minutes in 1.0.0-rc1 (it was 30 seconds before)."
-- Comment 7: "Good question. The page does not say how to read the lock risk figure, and we are checking with the product team what guidance to publish: https://lattice-sample.example/docs/lock-risk (fictional URL)."
-- Comment 8: "Thanks. The approvals page does not say how approvers are notified, and we are confirming how it works before writing it up: https://lattice-sample.example/docs/cloud/approvals (fictional URL)."
-- Comment 9: "Sorry about the time it took. Step 3 only pointed to another page. We are putting the connection step on the quickstart itself: https://lattice-sample.example/docs/quickstart (fictional URL)."
+## Reply drafts (no dates, no promises; hold until channel and visibility are known)
+**C01 / C02 / C09 (one reply per commenter, same text)**
+Thanks for flagging this. You are right: the Quickstart still shows an older setup. In current releases `lattice init` has no `--driver` flag (the driver is read from your `DATABASE_URL`), and the config file is `lattice.yaml`, not `lattice.toml`. That mismatch also explains the connection string confusion. We are correcting the page: /docs/quickstart. Until then, set `DATABASE_URL` and see /docs/init.
 
-## 5. Fix tickets (ready for the queue)
-| Ticket | Page and line | Expected change | Closes |
-|--------|---------------|-----------------|--------|
-| T1 | quickstart-current.md line 11 | change `--driver postgres` to `--db postgres`; change "creates lattice.toml" to "creates lattice.yaml"; delete the note on line 12 | comments 1, 2 |
-| T2 | quickstart-current.md line 15 (step 3) | replace "See the configuration page" with the exact way to set the connection (to confirm with Product; ticket 12 shows pages disagree) | comment 9 |
-| T3 | sample-pages.md page D line 26 | replace "How long to wait" with type, unit, default (5 minutes in 1.0.0-rc1, #509) and an example (value syntax to confirm) | comment 6 |
-| T4 | sample-pages.md page A lines 5 to 7 (install) | add an Apple silicon (arm64) section and the right download link (to confirm) | comment 4 |
-| T5 | rollback page, near the top (page text not available, so no line) | add "Fixed in 1.0.0-rc1: rollback drops partially created indexes (#505)" | comment 5 |
-| T6 | mdx/lock-risk.mdx after line 8 | add a section explaining how to read the lock risk figure; threshold wording to be supplied by Product | comment 7 |
-| T7 | sample-pages.md page E, after line 31 | add how approvers are notified, once Product confirms | comment 8 |
+**C04**
+Thanks, you are right that /docs/install only lists Intel Macs. Lattice is intended to run on Apple silicon and arm64 Linux, and we will add arm64 instructions to /docs/install.
 
-## 6. Ignored items
-- 3: rating up with no text on /docs/quickstart. Reason: nothing to act on.
-- 10: "great diagram" on /docs/concepts/shadow-copy. Reason: praise, no change needed; pass it to the author.
+**C05** (Support, public or private TBD)
+Thanks for the report. A fix for rollback leaving partially created indexes is included in the 1.0 release candidate. Which Lattice version and database were you using? If it still happens on the latest build, please send the output of the failing migration so we can look at it. Page: /docs/rollback.
+
+**C06**
+Thanks. You are right that `apply.timeout` is not explained on /docs/reference/config. In current releases it applies to every statement and defaults to 30 seconds. We are adding that to the page.
+
+**C07**
+Thanks for asking. The page explains what the 0 to 100 score means but not what to do with a given number, and we do not yet have a recommended cut-off to give you. We have passed the question to the product team. Page: /docs/lock-risk.
+
+**C08**
+Thanks. Approvers are notified by email and Slack. /docs/cloud/approvals does not say that yet; we are adding it.
+
+**C10**
+Thank you, glad the diagram helps. Page: /docs/concepts/shadow-copy.
+
+**C11**
+Thanks, you are right and the page is out of date. MySQL 8.0 support is now stable, and `MYSQL_URL` is no longer read; use `DATABASE_URL`. We are updating /docs/mysql.
+
+**C12**
+Thanks for asking. /docs/sqlite does not say what beta means for production use, and we have passed the question to the product team so the page can answer it. Page: /docs/sqlite.
+
+## Fix tickets
+| Ticket | Page | Line | Expected change | Closes | Size |
+| --- | --- | --- | --- | --- | --- |
+| FT-1 | /docs/quickstart | `docs/quickstart.md:9, 12, 13` | Remove `--driver postgres` (driver comes from `DATABASE_URL`); say `lattice.yaml` not `lattice.toml`; give connection string as `DATABASE_URL` (or `db` in yaml); update stale "Version: 0.9.2"; cross-check with `docs/init.md`. Sources: `commits.md:6-7` | C01, C02, C09 (3 comments) | Queue |
+| FT-2 | /docs/install | `docs/install.md:11` | Add Apple silicon macOS and arm64 Linux to supported list with download name. Needs the asset names from Product/Eng; also mention Docker image `commits.md:9` only if confirmed. Issue #430 | C04 | Queue |
+| FT-3 | /docs/rollback | after `docs/rollback.md:9` | Add note on partially created indexes being dropped on rollback, with the version it applies to (`commits.md:5`). Needs Support/Eng to confirm C05 behaviour | C05 | Queue |
+| FT-4 | /docs/mysql | `docs/mysql.md:9, 11` | "MySQL 5.7" to "MySQL 5.7 and 8.0 (8.0 stable)"; replace `MYSQL_URL` with `DATABASE_URL` (`commits.md:4, 11`). Check transactional DDL sentence still right | C11 | Fix now (<15 min) |
+| FT-5 | /docs/reference/config | `docs/reference/config.md:14` | Change to: timeout per statement, default 30s; give unit and format (unit and format not in sources, confirm). `commits.md:10` | C06 | Fix now |
+| FT-6 | /docs/cloud/approvals | after `docs/cloud/approvals.md:9` | Add: approvers are notified by email and Slack (`commits.md:16`). Also closes issue #447 | C08 | Fix now |
+
+Product routes (not docs tickets yet): **R-1** C07 recommended lock-risk thresholds (needs a number from Product before `docs/lock-risk.md:9` can change). **R-2** C12 what beta means for production (needs support policy before `docs/sqlite.md:9` can change).
+
+## Ignored items
+- C03 (`/docs/quickstart`, 2026-11-09, CSV line 4): thumbs up with no text; counted, not triaged.
+- C10 is praise with no needed change; only an optional thank-you reply.

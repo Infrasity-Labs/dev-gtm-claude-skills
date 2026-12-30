@@ -4,150 +4,200 @@ A recorded run of `/docs-markdown-export` on a made-up developer tool, Lattice (
 
 ## The request
 
-> Serve our docs as Markdown so AI tools and agents can read them. Give me the cleanup rules and a build script, and show it works on real pages.
+> Make our docs available as clean Markdown for AI tools. MDX sources are in mdx/ and snippets/, plain pages in docs/. The site base is https://docs.lattice-demo.example.
 
 ## The result
 
-# Markdown export for Lattice docs (FICTIONAL sample pages, real script run)
+# Markdown export plan and build (Lattice, sample data)
 
-Date: 2026-12-29. Platform unknown, so the script below is a generic MDX to Markdown converter that needs no dependencies (Node 18 or later). It was actually run on the four sample pages; results are in section 5. Format guidance (a Markdown version of each page at `page.md`, `rel="alternate" type="text/markdown"` links and a llms.txt) is from https://llmstxt.org/.
+Lattice and all its data are made up. Base URL: https://docs.lattice-demo.example (not a real site). Platform per `docs-site.md`: Docusaurus-style Markdown with MDX pages. The script below is a dependency-free Node script, not a Docusaurus plugin; it was run only against the sample files, never inside a real Docusaurus build.
 
-## 1. What breaks plain Markdown in the sampled pages
-| Construct | Where found | Problem for a reader or agent |
-|-----------|-------------|-------------------------------|
-| `import` lines | quickstart.mdx, lock-risk.mdx | meaningless text in the output |
-| `<Tabs>` and `<TabItem>` | quickstart.mdx (macOS Apple silicon, Linux) | the OS label is lost if tags are stripped |
-| `<Callout type="...">` | quickstart.mdx, rollback.mdx | the warning level is lost |
-| snippet include `<InstallSnippet />` | quickstart.mdx | the content lives in another file |
-| data component `<RiskTable engine="postgres" />` | lock-risk.mdx | content is generated at build time and is not in the source |
-| `<details><summary>` | rollback.mdx | HTML in Markdown |
-| images | quickstart.mdx, lock-risk.mdx | meaning may be only visual |
-| relative links | all MDX pages | break when the file is read outside the site |
-| plain Markdown with no front matter | quickstart-current.md | no title, no canonical URL |
+## 1. Page construct findings
 
-Only 4 pages exist in the sample files, not 5.
+Source count (from files): 3 MDX pages in `mdx/` (quickstart, lock-risk, rollback), 1 snippet in `snippets/`, 31 plain pages in `docs/`. Fewer than 5 complex pages exist, so all 3 MDX pages were inspected.
+
+| Page | Constructs that break plain Markdown |
+| --- | --- |
+| `mdx/quickstart.mdx` | 3 `import` lines; `<Callout type="warning">`; `<Tabs>`/`<TabItem>` (2 tabs, macOS and Linux); snippet include `<InstallSnippet />` (from `snippets/install.mdx`); image `./img/shadow.png`; relative link `./reference/config` and absolute-path link `/docs/concepts/shadow-copy` |
+| `mdx/lock-risk.mdx` | `import { RiskTable }`; `<RiskTable engine="postgres" />` (a data component whose output is not in the source); image `./img/lock-risk.png`; path link |
+| `mdx/rollback.mdx` | `<Callout type="info">`; `<details>`/`<summary>` accordion; SQL code block; relative link `./run` |
+
+Other findings:
+- `docs/internal-notes.md` ("Team structure notes", says "Do not share outside the company") is internal. It is excluded by a deny list in the script (`PRIVATE`) and is not exported. Its title is also in `docs/_sidebar.md`; remove it from public navigation and `llms.txt`.
+- `docs/` twins of the MDX pages carry `last_updated`; the MDX files carry only `title`, so dates come from the twin page.
+- The twins disagree with the MDX pages on content (the `docs/quickstart.md` twin says version 0.9.2 and `lattice.toml`; the MDX says config is `lattice.yaml` since 1.0.0-rc1). The export uses the MDX source. Which one is live is not known from the files.
+- `./img/*.png` files are not in the project, so image targets could not be checked.
 
 ## 2. Conversion rules
-- Imports: remember default imports for includes, then delete every import line.
-- Tabs: each tab becomes an H3 with the tab label, with its content below. Callouts: a blockquote starting `> **Warning:**`, `> **Info:**` and so on, using the callout type.
-- Includes: replace the self-closing component with the body of the imported .md or .mdx file (front matter removed).
-- Components with data: cannot be resolved by this script. Output a visible marker `[Unresolved component: Name. See <canonical URL>]` and fail the CI check.
-- Images: keep the alt text, make the URL absolute; an image with empty alt text fails the CI check. For images whose meaning is only visual, write a text description in the source alt text.
-- Links: every relative or root-relative link becomes an absolute URL. Anchor links and external links stay.
-- Code fences: never changed, language tags stay. All transforms skip fenced blocks.
-- `<details>`: a bold summary line followed by the body.
 
-## 3. Front matter for each exported page
+| Construct | Rule |
+| --- | --- |
+| `import` lines | Removed. Snippet imports (`.mdx`) are remembered for inlining. |
+| Snippet include `<Name />` | Inlined: the snippet body replaces the tag. |
+| `<Tabs>`/`<TabItem label="X">` | Each tab becomes a `### X` section, in order, with its code blocks untouched. |
+| `<Callout type="t">` | Blockquote with a bold label: `> **Warning:** text`. |
+| `<details><summary>Q</summary>…` | `#### Q` heading followed by the body. |
+| Any other capitalised JSX component | Replaced by a visible marker `**[UNRESOLVED COMPONENT: Name attrs]**`, recorded as a failure. The run exits 1. |
+| Images | Keep alt text, absolute URL. Empty alt is a failure. Images whose meaning is visual only still need a written description (see known losses). |
+| Links | Resolved against the page URL to absolute `https://docs.lattice-demo.example/...`; `#anchors` and external links kept. Internal links to URLs not found in `docs/*.md` front matter are failures. |
+| Code blocks | Never touched; language tags stay. |
+| Private pages | Skipped via deny list. |
+
+## 3. Front matter spec
+
 ```yaml
-title: <from source title, or the file name if none>
-description: <copied from the source when it has one>
-canonical: <site base + /docs/ + page slug>
-version: <product version passed on the command line>
-last_updated: <YYYY-MM-DD>
+---
+title: <from source>
+description: <first prose paragraph, links and emphasis stripped, max 160 chars>
+canonical_url: https://docs.lattice-demo.example/docs/<slug>
+markdown_url: https://docs.lattice-demo.example/docs/<slug>.md
+version: <--version flag, default 1.0.0-rc1 from release/commits.md>
+last_updated: <last_updated of the docs/<slug>.md twin; "unknown" with a warning if none>
+---
 ```
-The test used the file modification time for last_updated. That is a weak proxy; in a real build use the git commit date of the source file (not run here). The `description` is copied when the source has one; the sample pages have none, so none appears in the sample outputs.
 
-## 4. Build script (export-md.mjs, run as-is in this sample run)
+## 4. Build code
+
+File: `docs-for-ai/build/export-markdown.mjs`. Usage: `node docs-for-ai/build/export-markdown.mjs <projectRoot> <outDir> [--base URL] [--version V]`. Writes `<outDir>/docs/<slug>.md`, `llms-section.txt`, `sitemap-md.xml`. Exit code 1 if any unresolved component, broken link or empty alt text.
+
 ```js
-// export-md.mjs: MDX/Markdown docs to plain Markdown for AI tools.
-// Usage: node export-md.mjs <srcDir> <outDir> <siteBase> <version> [urlPrefix]
-import fs from "node:fs";
-import path from "node:path";
+#!/usr/bin/env node
+// Usage: node export-markdown.mjs <projectRoot> <outDir> [--base URL] [--version V]
+// Exports mdx/*.mdx to <outDir>/docs/<slug>.md. No dependencies.
+import fs from 'node:fs';
+import path from 'node:path';
 
-const [, , srcDir, outDir, siteBase, version, urlPrefix = "/docs"] = process.argv;
-const problems = [];
-const problem = (file, msg) => problems.push(`${file}: ${msg}`);
+const args = process.argv.slice(2);
+const flag = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
+const [root, outDir] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
+const BASE = flag('--base', 'https://docs.lattice-demo.example').replace(/\/$/, '');
+const VERSION = flag('--version', '1.0.0-rc1');
+const PRIVATE = new Set(['internal-notes']);           // never exported
+const problems = [];                                    // {page, kind, detail}
+const problem = (page, kind, detail) => problems.push({ page, kind, detail });
 
-function splitFrontMatter(text) {
-  const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
-  return m ? { fm: m[1], body: text.slice(m[0].length) } : { fm: "", body: text };
+// Known pages (for link checking): every docs/*.md and docs/**/index.md URL.
+const known = new Map();
+(function walk(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walk(p);
+    else if (e.name.endsWith('.md') && !e.name.startsWith('_')) {
+      const fm = parseFront(fs.readFileSync(p, 'utf8')).meta;
+      if (fm.url) known.set(fm.url, fm);
+    }
+  }
+})(path.join(root, "docs"));
+
+function parseFront(src) {
+  const m = src.match(/^---\n([\s\S]*?)\n---\n?/);
+  const meta = {};
+  if (m) for (const l of m[1].split('\n')) { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].replace(/^["']|["']$/g, ''); }
+  return { meta, body: m ? src.slice(m[0].length) : src };
 }
 
-// Apply a transform only outside fenced code blocks.
-function outsideFences(body, fn) {
-  return body
-    .split(/(^```[\s\S]*?^```[^\n]*$)/m)
-    .map((part, i) => (i % 2 === 1 ? part : fn(part)))
-    .join("");
+function abs(href, pageUrl, page) {
+  if (/^(https?:|mailto:|#)/.test(href)) return href;
+  const [p, hash = ''] = href.split('#');
+  const u = new URL(p, BASE + pageUrl);                 // resolves ./ ../ and /
+  return u.href.replace(/\/$/, '') + (hash ? '#' + hash : '');
 }
 
-function resolveInclude(name, imports, dir, file, depth = 0) {
-  const rel = imports[name];
-  if (!rel || !/\.mdx?$/.test(rel) || depth > 3) return null;
-  const p = path.resolve(dir, rel);
-  if (!fs.existsSync(p)) { problem(file, `include not found: ${rel}`); return null; }
-  return splitFrontMatter(fs.readFileSync(p, "utf8")).body.trim();
-}
-
-function convert(file, text) {
-  const { fm, body } = splitFrontMatter(text);
-  const dir = path.dirname(path.join(srcDir, file));
-  const slug = file.replace(/\.mdx?$/, "");
-  const pageUrl = `${siteBase}${urlPrefix}/${slug}`;
-  const imports = {};
-  let out = outsideFences(body, (s) => {
-    // imports: remember default imports, drop all import lines
-    s = s.replace(/^import\s+(?:(\w+)|\{[^}]*\})\s+from\s+['"]([^'"]+)['"];?\s*$/gm, (_, name, p) => {
-      if (name) imports[name] = p;
-      return "";
-    });
-    // tabs become headed sections
-    s = s.replace(/<TabItem[^>]*label="([^"]+)"[^>]*>/g, "\n### $1\n").replace(/<\/TabItem>|<\/?Tabs>/g, "");
-    // callouts become labelled blockquotes
-    s = s.replace(/<Callout type="(\w+)">([\s\S]*?)<\/Callout>/g, (_, t, c) =>
-      `> **${t[0].toUpperCase() + t.slice(1)}:** ${c.trim()}`);
-    // details become bold summary plus text
-    s = s.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g, (_, q, c) => `**${q.trim()}**\n${c}`);
-    // includes (self-closing components that were imported from .md or .mdx)
-    s = s.replace(/<(\w+)\s*\/>/g, (m, name) => {
-      const inc = resolveInclude(name, imports, dir, file);
-      return inc !== null ? inc : m;
-    });
-    // components that carry data and could not be resolved
-    s = s.replace(/<([A-Z]\w*)[^>]*\/>/g, (m, name) => {
-      problem(file, `unresolved component <${name} />`);
-      return `[Unresolved component: ${name}. See ${pageUrl}]`;
-    });
-    // images: absolute URL, require alt text
-    s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (m, alt, u) => {
-      if (!alt.trim()) problem(file, `image without alt text: ${u}`);
-      return `![${alt}](${abs(u, pageUrl)})`;
-    });
-    // links: absolute URLs
-    s = s.replace(/(?<!!)\[([^\]]+)\]\(([^)]+)\)/g, (m, t, u) => `[${t}](${abs(u, pageUrl)})`);
-    return s;
+function convert(body, page, pageUrl, srcDir) {
+  let t = body;
+  // 1. imports (remember snippet imports by component name)
+  const snippets = {};
+  t = t.replace(/^import\s+(\w+)\s+from\s+'([^']+)';?\n/gm, (_, name, from) => {
+    if (from.endsWith('.mdx')) snippets[name] = path.resolve(srcDir, from);
+    return '';
   });
-  out = out.replace(/^[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim() + "\n";
-  const title = (fm.match(/^title:\s*(.+)$/m) || [, slug])[1].replace(/^["']|["']$/g, "");
-  const description = (fm.match(/^description:\s*(.+)$/m) || [, ""])[1];
-  const lastUpdated = fs.statSync(path.join(srcDir, file)).mtime.toISOString().slice(0, 10);
-  const head = `---\ntitle: ${title}\n${description ? `description: ${description}\n` : ""}canonical: ${pageUrl}\nversion: ${version}\nlast_updated: ${lastUpdated}\n---\n\n`;
-  if (/<\/?[A-Z]\w*/.test(out.replace(/```[\s\S]*?```/g, ""))) problem(file, "JSX left in output");
-  if (/\]\((?!https?:|#|mailto:)[^)]*\)/.test(out.replace(/```[\s\S]*?```/g, ""))) problem(file, "relative link left in output");
-  return head + out;
+  t = t.replace(/^import\s+\{[^}]*\}\s+from\s+'[^']+';?\n/gm, (m) => {
+    problem(page, 'import-dropped', m.trim()); return '';   // only data components matter; flagged when used
+  });
+  // 2. snippet includes: inline
+  t = t.replace(/<(\w+)\s*\/>/g, (m, name) => {
+    if (snippets[name]) return parseFront(fs.readFileSync(snippets[name], 'utf8')).body.trim();
+    return m;
+  });
+  // 3. tabs -> headed sections
+  t = t.replace(/<Tabs>([\s\S]*?)<\/Tabs>/g, (_, inner) =>
+    [...inner.matchAll(/<TabItem[^>]*label="([^"]+)"[^>]*>([\s\S]*?)<\/TabItem>/g)]
+      .map(([, label, c]) => `### ${label}\n\n${c.trim()}`).join('\n\n'));
+  // 4. callouts -> labelled blockquotes
+  t = t.replace(/<Callout type="(\w+)">([\s\S]*?)<\/Callout>/g, (_, type, c) =>
+    `> **${type[0].toUpperCase() + type.slice(1)}:** ${c.trim()}`);
+  // 5. details -> heading + body
+  t = t.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g, (_, s, c) =>
+    `#### ${s.trim()}\n\n${c.trim()}`);
+  // 6. anything JSX left is an unresolved component: visible marker
+  t = t.replace(/<([A-Z]\w*)([^>]*?)\/?>(?:[\s\S]*?<\/\1>)?/g, (m, name, attrs) => {
+    problem(page, 'unresolved-component', `${name}${attrs}`);
+    return `**[UNRESOLVED COMPONENT: ${name}${attrs.trimEnd()}]**`;
+  });
+  // 7. links and images -> absolute; check internal targets
+  t = t.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (m, bang, text, href) => {
+    const a = abs(href, pageUrl, page);
+    if (bang) {
+      if (!text.trim()) problem(page, 'image-no-alt', href);
+      return `![${text}](${a})`;
+    }
+    if (a.startsWith(BASE)) {
+      const url = a.slice(BASE.length).split('#')[0];
+      if (!known.has(url)) problem(page, 'broken-link', `${href} -> ${url}`);
+    }
+    return `[${text}](${a})`;
+  });
+  return t.replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
 
-function abs(u, pageUrl) {
-  if (/^(https?:|mailto:|#)/.test(u)) return u;
-  if (u.startsWith("/")) return siteBase + u;
-  return new URL(u, pageUrl + "/../").href;
+fs.mkdirSync(path.join(outDir, 'docs'), { recursive: true });
+const mdxDir = path.join(root, 'mdx');
+const index = [];
+for (const f of fs.readdirSync(mdxDir).filter((f) => f.endsWith('.mdx'))) {
+  const slug = f.replace(/\.mdx$/, '');
+  if (PRIVATE.has(slug)) continue;
+  const { meta, body } = parseFront(fs.readFileSync(path.join(mdxDir, f), 'utf8'));
+  const pageUrl = `/docs/${slug}`;
+  const twin = known.get(pageUrl) || {};
+  if (!twin.last_updated) problem(slug, 'no-last-updated', 'no docs/ twin with last_updated');
+  const md = convert(body, slug, pageUrl, mdxDir);
+  const prose = md.replace(/```[\s\S]*?```/g, '').split('\n')
+    .find((l) => l.trim() && !/^(#|>|\*\*\[|!\[)/.test(l.trim())) || '';
+  const desc = prose.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').trim().slice(0, 160);
+  const front = ['---', `title: ${meta.title}`, `description: "${desc.replace(/"/g, '\\"')}"`,
+    `canonical_url: ${BASE}${pageUrl}`, `markdown_url: ${BASE}${pageUrl}.md`,
+    `version: ${VERSION}`, `last_updated: ${twin.last_updated || 'unknown'}`, '---', ''].join('\n');
+  fs.writeFileSync(path.join(outDir, 'docs', `${slug}.md`), front + '\n' + md);
+  index.push({ title: meta.title, url: `${BASE}${pageUrl}.md`, desc });
 }
+fs.writeFileSync(path.join(outDir, 'llms-section.txt'),
+  index.map((p) => `- [${p.title}](${p.url}): ${p.desc}`).join('\n') + '\n');
+fs.writeFileSync(path.join(outDir, 'sitemap-md.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  index.map((p) => `  <url><loc>${p.url}</loc></url>`).join('\n') + '\n</urlset>\n');
 
-fs.mkdirSync(outDir, { recursive: true });
-for (const f of fs.readdirSync(srcDir).filter((n) => /\.mdx?$/.test(n))) {
-  fs.writeFileSync(path.join(outDir, f.replace(/\.mdx$/, ".md")), convert(f, fs.readFileSync(path.join(srcDir, f), "utf8")));
-}
-if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-console.log("export ok");
+const fatal = problems.filter((p) => ['unresolved-component', 'broken-link', 'image-no-alt'].includes(p.kind));
+for (const p of problems) console.log(`${fatal.includes(p) ? 'FAIL' : 'warn'} ${p.page}: ${p.kind}: ${p.detail}`);
+console.log(`exported ${index.length} page(s), ${fatal.length} failure(s)`);
+process.exit(fatal.length ? 1 : 0);
 ```
-Run: `node export-md.mjs <srcDir> <outDir> https://lattice-sample.example 1.0.0-rc1`
-For a real platform, wire the same transforms into its build (for example as a post-build step over the content folder) and keep the CI check below. Platform-specific plugins were not evaluated here. Navigation chrome: the script only reads page source files, so sidebars and footers are never in the input; if you convert rendered HTML instead, strip nav, header and footer elements first (not tested).
 
-## 5. Sample run on the four sample pages
-Command: `node export-md.mjs src/all out https://lattice-sample.example 1.0.0-rc1`. Exit code: 1, with the message `lock-risk.mdx: unresolved component <RiskTable />`. That is the intended CI failure. The other three pages exported cleanly.
+## 5. Sample before and after
 
-### 5.1 quickstart.mdx, before (excerpt)
-```mdx
+Run from a scratch folder inside the project: `node ../docs-for-ai/build/export-markdown.mjs .. out`. Console output:
+
+```text
+warn lock-risk: import-dropped: import { RiskTable } from '../components/RiskTable';
+FAIL lock-risk: unresolved-component: RiskTable engine="postgres"
+exported 3 page(s), 1 failure(s)
+```
+Exit code: 1.
+
+### quickstart
+
+Before (`mdx/quickstart.mdx`):
+
+````markdown
 ---
 title: Quickstart
 ---
@@ -155,22 +205,22 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import InstallSnippet from '../snippets/install.mdx';
 
-# Quickstart (FICTIONAL test sample)
+# Quickstart
 
-<Callout type="warning">Lattice 0.9 writes lattice.yaml, not lattice.toml.</Callout>
+<Callout type="warning">Since 1.0.0-rc1, Lattice writes lattice.yaml, not lattice.toml.</Callout>
 
 <Tabs>
   <TabItem value="mac" label="macOS (Apple silicon)">
 
 ```bash
-curl -L https://lattice-sample.example/dl/darwin-arm64 -o lattice
+curl -L https://lattice-demo.example/dl/darwin-arm64 -o lattice
 ```
 
   </TabItem>
   <TabItem value="linux" label="Linux">
 
 ```bash
-curl -L https://lattice-sample.example/dl/linux-amd64 -o lattice
+curl -L https://lattice-demo.example/dl/linux-amd64 -o lattice
 ```
 
   </TabItem>
@@ -181,44 +231,52 @@ curl -L https://lattice-sample.example/dl/linux-amd64 -o lattice
 ![Shadow copy diagram](./img/shadow.png)
 
 See the [configuration page](./reference/config) and the [shadow copy concept](/docs/concepts/shadow-copy).
-```
-### 5.1 quickstart.md, after
-```markdown
+````
+
+After (`docs/{s}.md` in the export):
+
+````markdown
 ---
 title: Quickstart
-canonical: https://lattice-sample.example/docs/quickstart
+description: "Check the install with lattice version."
+canonical_url: https://docs.lattice-demo.example/docs/quickstart
+markdown_url: https://docs.lattice-demo.example/docs/quickstart.md
 version: 1.0.0-rc1
-last_updated: 2026-12-28
+last_updated: 2026-08-14
 ---
 
-# Quickstart (FICTIONAL test sample)
+# Quickstart
 
-> **Warning:** Lattice 0.9 writes lattice.yaml, not lattice.toml.
+> **Warning:** Since 1.0.0-rc1, Lattice writes lattice.yaml, not lattice.toml.
 
 ### macOS (Apple silicon)
 
 ```bash
-curl -L https://lattice-sample.example/dl/darwin-arm64 -o lattice
+curl -L https://lattice-demo.example/dl/darwin-arm64 -o lattice
 ```
 
 ### Linux
 
 ```bash
-curl -L https://lattice-sample.example/dl/linux-amd64 -o lattice
+curl -L https://lattice-demo.example/dl/linux-amd64 -o lattice
 ```
 
-Check the install with `lattice version`. (FICTIONAL snippet used by quickstart.mdx)
+Check the install with `lattice version`.
 
-![Shadow copy diagram](https://lattice-sample.example/docs/img/shadow.png)
+![Shadow copy diagram](https://docs.lattice-demo.example/docs/img/shadow.png)
 
-See the [configuration page](https://lattice-sample.example/docs/reference/config) and the [shadow copy concept](https://lattice-sample.example/docs/concepts/shadow-copy).
-```
-### 5.2 rollback.mdx, before
-```mdx
+See the [configuration page](https://docs.lattice-demo.example/docs/reference/config) and the [shadow copy concept](https://docs.lattice-demo.example/docs/concepts/shadow-copy).
+````
+
+### rollback
+
+Before (`mdx/rollback.mdx`):
+
+````markdown
 ---
 title: Rollback
 ---
-# Rollback (FICTIONAL test sample)
+# Rollback
 
 <Callout type="info">Since 1.0.0-rc1, rollback drops partially created indexes.</Callout>
 
@@ -234,21 +292,25 @@ DROP INDEX IF EXISTS idx_users_email;
 ```
 
 Back to [Run](./run).
-```
-### 5.2 rollback.md, after
-```markdown
+````
+
+After (`docs/{s}.md` in the export):
+
+````markdown
 ---
 title: Rollback
-canonical: https://lattice-sample.example/docs/rollback
+description: "On 0.9.x a failed CREATE INDEX could leave a partial index."
+canonical_url: https://docs.lattice-demo.example/docs/rollback
+markdown_url: https://docs.lattice-demo.example/docs/rollback.md
 version: 1.0.0-rc1
-last_updated: 2026-12-28
+last_updated: 2026-05-11
 ---
 
-# Rollback (FICTIONAL test sample)
+# Rollback
 
 > **Info:** Since 1.0.0-rc1, rollback drops partially created indexes.
 
-**Why did my index stay behind?**
+#### Why did my index stay behind?
 
 On 0.9.x a failed `CREATE INDEX` could leave a partial index.
 
@@ -256,55 +318,106 @@ On 0.9.x a failed `CREATE INDEX` could leave a partial index.
 DROP INDEX IF EXISTS idx_users_email;
 ```
 
-Back to [Run](https://lattice-sample.example/docs/run).
-```
-### 5.3 lock-risk.mdx, before
-```mdx
+Back to [Run](https://docs.lattice-demo.example/docs/run).
+````
+
+### lock-risk
+
+Before (`mdx/lock-risk.mdx`):
+
+````markdown
 ---
 title: Lock risk
 ---
 import { RiskTable } from '../components/RiskTable';
 
-# Lock risk (FICTIONAL test sample)
+# Lock risk
 
 <RiskTable engine="postgres" />
 
 Lock risk is reported by `lattice shadow run`. See [Shadow copy](/docs/concepts/shadow-copy).
 
 ![Lock risk screenshot](./img/lock-risk.png)
-```
-### 5.3 lock-risk.md, after (shows the unresolved marker)
-```markdown
+````
+
+After (`docs/{s}.md` in the export):
+
+````markdown
 ---
 title: Lock risk
-canonical: https://lattice-sample.example/docs/lock-risk
+description: "Lock risk is reported by lattice shadow run. See Shadow copy."
+canonical_url: https://docs.lattice-demo.example/docs/lock-risk
+markdown_url: https://docs.lattice-demo.example/docs/lock-risk.md
 version: 1.0.0-rc1
-last_updated: 2026-12-28
+last_updated: 2026-10-05
 ---
 
-# Lock risk (FICTIONAL test sample)
+# Lock risk
 
-[Unresolved component: RiskTable. See https://lattice-sample.example/docs/lock-risk]
+**[UNRESOLVED COMPONENT: RiskTable engine="postgres"]**
 
-Lock risk is reported by `lattice shadow run`. See [Shadow copy](https://lattice-sample.example/docs/concepts/shadow-copy).
+Lock risk is reported by `lattice shadow run`. See [Shadow copy](https://docs.lattice-demo.example/docs/concepts/shadow-copy).
 
-![Lock risk screenshot](https://lattice-sample.example/docs/img/lock-risk.png)
-```
-### 5.4 quickstart-current.md (plain Markdown)
-Exported with a canonical URL and version. The title fell back to the file name (`quickstart-current`) because the source has no front matter. The content, including the wrong flag and file name the sample documents, is unchanged: the export does not fix content problems.
+![Lock risk screenshot](https://docs.lattice-demo.example/docs/img/lock-risk.png)
+````
+
+Diff summary: front matter added; imports removed; Callouts and the accordion became blockquote/heading; tabs became `###` sections; the snippet was inlined; all 4 links and 2 images are absolute. The `lock-risk` page shows the marker and is the failing page: the CI check below blocks publishing it until the table is resolved.
 
 ## 6. Discovery layer
-1. On each HTML page add `<link rel="alternate" type="text/markdown" href="<page>.md">`, or the same as an HTTP `Link` header (llmstxt.org describes both).
-2. Add the `.md` URLs to the sitemap and list the important ones in llms.txt (see the llms.txt skill output).
-3. Serve `.md` files as UTF-8 text.
+
+Generated by the script for the 2 pages that pass (and the failing one, for review). Real wiring was not applied to a live site.
+
+- **HTML to Markdown link** (Docusaurus `docusaurus.config.js`, not tested here; each page needs its own URL, so a small swizzled `<Head>` or plugin is needed):
+  ```html
+  <link rel="alternate" type="text/markdown" href="https://docs.lattice-demo.example/docs/<slug>.md">
+  ```
+- **Sitemap**: `sitemap-md.xml`, generated:
+  ```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://docs.lattice-demo.example/docs/lock-risk.md</loc></url>
+  <url><loc>https://docs.lattice-demo.example/docs/quickstart.md</loc></url>
+  <url><loc>https://docs.lattice-demo.example/docs/rollback.md</loc></url>
+</urlset>
+  ```
+  Reference it from `robots.txt` or merge entries into the main sitemap.
+- **llms.txt**: generated list, to paste under a "Docs (Markdown)" heading:
+  ```text
+- [Lock risk](https://docs.lattice-demo.example/docs/lock-risk.md): Lock risk is reported by lattice shadow run. See Shadow copy.
+- [Quickstart](https://docs.lattice-demo.example/docs/quickstart.md): Check the install with lattice version.
+- [Rollback](https://docs.lattice-demo.example/docs/rollback.md): On 0.9.x a failed CREATE INDEX could leave a partial index.
+  ```
+  The Quickstart description is weak ("Check the install with lattice version.") because it is taken from the first prose line after the callout and tabs; set `description:` in the MDX front matter to override it (the script does not read that field yet).
 
 ## 7. CI check
-The same script is the check: it exits 1 when it finds an unresolved component, JSX left in the output, a relative link left in the output, an image without alt text, or an include that cannot be found. Add `node export-md.mjs ...` to the docs CI and block merges on failure. Optionally run a link checker such as lychee (https://lychee.cli.rs/) on the exported folder (not run here).
+
+`.github/workflows/markdown-export.yml` (written here as text; not run in CI):
+
+```yaml
+name: markdown-export
+on: [pull_request]
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node docs-for-ai/build/export-markdown.mjs . build/md --base https://docs.lattice-demo.example
+      - name: Fail on leftover markers or relative links
+        run: |
+          ! grep -rn "UNRESOLVED COMPONENT" build/md
+          ! grep -rnE "\]\((\./|\.\./)" build/md
+```
+
+The script itself fails on unresolved components, broken internal links and empty alt text. On this sample it fails (exit 1) because of `lock-risk`. External links are not checked.
 
 ## 8. Known losses
-- Data components (RiskTable) are not resolved: their content is missing from the export. Fix in the source by moving the data into Markdown or adding a build-time resolver for that component.
-- Image meaning that exists only in the picture is lost unless alt text says it.
-- Tab grouping (the idea that tabs are alternatives) is reduced to adjacent headings.
-- Callout icons and styling are lost; the type label stays.
-- Titles and last_updated are weak when the source has no front matter (file name and file time used).
-- Only the constructs in the four sample pages were handled. Other MDX features (nested components, expressions in braces, JSX in tables) were not tested.
+
+- **`<RiskTable engine="postgres" />` (lock-risk)**: the table data lives in a component not in this project (`../components/RiskTable` is absent). It cannot be resolved; the export carries a visible marker and the run fails. Fix: render the table to static rows at build time, or write it as a Markdown table in the source.
+- **Images** (`shadow.png`, `lock-risk.png`): alt text is kept, but there is no text description of the diagram or screenshot, and the files are not in the project, so URLs were not checked. The relative path `./img/...` was resolved to `/docs/img/...`, which is a guess about where assets are hosted.
+- **Tab grouping**: tabs become sequential sections; the "pick one" meaning is not stated except by the headings.
+- **Callout, accordion**: the collapsed state and callout icons are lost.
+- **Source mismatch**: only 3 of 34 pages are MDX; the 31 plain pages were not converted or run through the script (they are already Markdown, but their links are mostly `/docs/...` paths and were not rewritten or checked).
+- **`description`** for Quickstart is weak (see section 6); `version` is one global value, not per page.
+- **Not verified**: Docusaurus integration, the `<link rel="alternate">` injection, the CI workflow, live serving of `.md` URLs.

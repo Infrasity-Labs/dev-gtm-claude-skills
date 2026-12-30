@@ -4,89 +4,121 @@ A recorded run of `/docs-deprecations` on a made-up developer tool, Lattice (a d
 
 ## The request
 
-> Deprecate `lattice dry-run`. Write the notice, the timeline, the warning text, and tell me which docs pages to change. We have no deprecation policy page.
+> Announce the deprecation of lattice dry-run. Facts are in release/commits.md (#502) and release/deprecations-policy.md. Find every mention in docs/.
 
 ## The result
 
-# Deprecation of `lattice dry-run` (FICTIONAL product, sample facts)
+# Deprecation: `lattice dry-run`
+
+> Lattice and all its data are made up (sample project). The `tools/lattice` CLI is a stand-in; its output below shows only what that stand-in prints, not real product behaviour.
+
+Status: draft for owner approval. All dates are **proposed**. Source facts: `release/commits.md` (#502) and `release/deprecations-policy.md`.
 
 ## 1. Deprecation record
+
 | Field | Value |
-|-------|-------|
-| What | the `lattice dry-run` command |
-| Deprecated since | 1.0.0-rc1 (the commit #502 is in the list for 0.9.2 to 1.0.0-rc1; the version that first prints a warning is an open decision, see section 8) |
+|---|---|
+| What | The command `lattice dry-run` |
+| Since version | 1.0.0-rc1 (#502 is in the commit range v0.9.2 to v1.0.0-rc1). The exact tag that first prints the warning is to confirm with the maintainer |
 | Removal version | 1.2 (from #502) |
 | Replacement | `lattice plan` |
-| Reason | to confirm with the maintainer (the commit does not say why) |
-| Who is affected | anyone calling `lattice dry-run` in scripts, CI or runbooks. No usage data was provided, so the size of the audience is unknown |
+| Reason | to confirm with the maintainer (#502 gives none) |
+| Behavioural differences | None documented. In the stand-in CLI, `dry-run` prints a warning to stderr and then runs the same code as `plan` (same output, exit code 0). To confirm against the real CLI |
+| Who is affected | Anyone calling `lattice dry-run` in scripts or CI, or by habit. Usage data: none exists (`release/deprecations-policy.md`), so the number of affected users is unknown. Signals that people ask about it: AI question #17 "Does `lattice dry-run` still work in 1.0?" (`signals/ai-questions.md`); search "dry run" 61 searches with 0 clicks (`data/docs-search-queries.csv`, 44 in the previous 30 days); ticket 105 "Shadow copy vs dry run, which one?" |
+| Removal date | Not announced. Open decision |
 
-## 2. Timeline (all dates proposed, owner must approve)
-| Phase | Release | Date | What happens |
-|-------|---------|------|--------------|
-| Announcement | 1.0.0 | proposed: release date of 1.0.0 (not set) | notes, docs banner, this page |
-| Warning | 1.0.x and 1.1 | proposed: from the 1.0.0 release date | the command still works and prints a warning |
-| Removal | 1.2 | proposed: not earlier than 90 days after the announcement (the 90 is a proposal for the owner to accept or change) | the command is removed |
+## 2. Timeline (all proposed)
 
-No calendar dates were chosen. If 1.1 ships less than the approved notice period before 1.2, the removal moves to the following release.
+| Phase | Version | Date | Notes |
+|---|---|---|---|
+| Announcement | with 1.0.0 (or this docs release) | proposed: date of the 1.0.0 release | Changelog, docs banner, community post |
+| Warning release | 1.0.0-rc1 onward, every 1.x until removal | proposed: same as above | CLI prints the warning on every call |
+| Removal release | 1.2 | proposed: not set, owner to choose | `dry-run` returns "unknown command" |
+
+Minimum notice period: **none approved**. Proposal for the owner: at least one full minor release with the warning (1.1) before 1.2, and no fixed number of days until the owner decides. No calendar dates are chosen here.
 
 ## 3. Replacement guide
-| Old | New |
-|-----|-----|
-| `lattice dry-run` | `lattice plan` |
 
-Before:
-```bash
-lattice dry-run
-```
-After:
-```bash
-lattice plan
-```
-Behavioural differences: not in the source (to confirm). Specifically unknown: whether `plan` and `dry-run` accept the same flags, produce the same output and use the same exit codes. Test them side by side before you publish "the same result".
+| Before | After | Difference |
+|---|---|---|
+| `lattice dry-run` | `lattice plan` | None documented; see record |
+| `lattice dry-run` in CI | `lattice plan` | Exit code and output same in the stand-in; verify on the real CLI |
 
-## 4. Warning texts
-CLI (printed on stderr whenever `lattice dry-run` runs):
-```text
-warning: "lattice dry-run" is deprecated and will be removed in 1.2. Use "lattice plan" instead. More: https://lattice-sample.example/docs/deprecations#dry-run
-```
-(The URL is fictional; use the real docs address.)
+Stand-in run (made-up data, one migration, `DATABASE_URL` set):
 
-Docs banner (top of any page that mentions the command):
-```markdown
-> **Deprecated:** `lattice dry-run` is deprecated and will be removed in 1.2. Use [`lattice plan`](/docs/reference/cli#plan). See [Deprecations](/docs/deprecations#dry-run).
 ```
-HTTP APIs: this item is a CLI command, so no API header applies. If an API endpoint is deprecated later, the Deprecation header (https://www.rfc-editor.org/rfc/rfc9745.html) carries the deprecation date and the Sunset header (https://www.rfc-editor.org/rfc/rfc8594.html) carries the date the endpoint is expected to stop responding. Per RFC 9745, the Sunset date must not be earlier than the Deprecation date, and a `Link` header with `rel="deprecation"` points to the docs. Both RFCs say the headers are hints and do not change behaviour.
+$ lattice dry-run
+warning: `lattice dry-run` is deprecated and will be removed in 1.2. Use `lattice plan`.
+plan [simulated]: 1 migration(s), 1 statement(s), lock risk low (6/100), estimated 1s
+  - 001.sql
+$ lattice plan
+plan [simulated]: 1 migration(s), 1 statement(s), lock risk low (6/100), estimated 1s
+  - 001.sql
+```
+
+Do not confuse with `lattice shadow run` (runs the migration on a copy of the schema and reports lock risk; see `/docs/concepts/shadow-copy`). It is a different command and is not the replacement.
+
+Fix for scripts: `sed -i 's/lattice dry-run/lattice plan/g' ci.sh` (check your own files first).
+
+## 4. In-product signals
+
+**CLI warning (stderr).** The stand-in already prints:
+`warning: lattice dry-run is deprecated and will be removed in 1.2. Use lattice plan.`
+Proposed final text, adding the link (the stand-in does not print a link yet):
+`warning: "lattice dry-run" is deprecated and will be removed in 1.2. Use "lattice plan" instead. Details: https://docs.lattice-demo.example/docs/reference/cli#deprecated-lattice-dry-run`
+(The URL is a sample, not a real site. The anchor needs the CLI reference edit in section 5.)
+
+**API headers:** not applicable. No API endpoint is deprecated.
+
+**Docs banner** (top of the CLI reference and the changelog entry):
+> **Deprecated.** `lattice dry-run` is deprecated since 1.0.0-rc1 and will be removed in 1.2. Use `lattice plan`. See [Deprecated: dry-run](/docs/reference/cli#deprecated-lattice-dry-run).
 
 ## 5. Docs pages that mention the item
-Search method: case-insensitive search for "dry run" and "dry-run" across every file in the-claude-docs-lead/ and product-brief.md, including quickstart-current.md, sample-pages.md (pages A to E) and the three mdx pages.
-Found: one file, the commit list (#502). No docs page text in the sample files mentions it. Consistent with this, the search export has "dry run" with 61 searches and 61 zero results, so no indexed page matches the phrase.
 
-| Page | Status | Edit |
-|------|--------|------|
-| commit list / changelog entry (#502) | found | keep; add "deprecated since" and the replacement to the release notes |
-| /docs/deprecations | does not exist | create from section 1 to 3 and section 7 |
-| /docs/reference/cli | unsearched, to verify (page not in sample files) | if `dry-run` is documented, add the banner and a link to `plan`; if not, document it as deprecated so the 61 zero-result searches land somewhere |
-| /docs/changelog | unsearched, to verify | add the deprecation entry |
-| /docs/faq | unsearched, to verify | add "Where did dry-run go?" |
-| /docs/tips | unsearched, to verify | replace any `dry-run` usage with `plan` |
-| the repo README and CI examples | unsearched, to verify | grep the repo for `dry-run` |
+**Search method.** Case-insensitive search `dry` (and the pattern `dry[- _]?run`) over every file under `docs/`, `mdx/`, `snippets/`, `examples/`, `api/`, `README.md` and `product-brief.md`; then a pattern search of the whole project for `dry[- _]?run`. Live site: not searched (`https://docs.lattice-demo.example` is a made-up host).
 
-Search config: add the synonym "dry run" to "plan" (one-way) so people searching the old name find the replacement.
+**Files searched in docs/ (32):** `_sidebar.md`, `changelog.md`, `community.md`, `faq.md`, `index.md`, `init.md`, `install.md`, `internal-notes.md`, `lock-risk.md`, `migrating.md`, `mysql.md`, `postgres.md`, `quickstart.md`, `roadmap.md`, `rollback.md`, `run.md`, `sqlite.md`, `tips.md`, `write-migration.md`, `cloud/*` (4), `concepts/*` (4), `reference/*` (5).
 
-## 6. Announcement (changelog, email or community post)
-> **Deprecation: `lattice dry-run`.** Starting with Lattice 1.0, `lattice dry-run` is deprecated. It will be removed in 1.2. Use `lattice plan` instead. Action required: search your scripts and CI for `dry-run` and replace it with `plan`. The command keeps working until 1.2 and prints a warning. Proposed dates: to be confirmed by the maintainers. Details: https://lattice-sample.example/docs/deprecations (fictional URL).
+**Result: no page under `docs/` mentions `dry-run` or "dry run".** Zero matches in `docs/`, `mdx/`, `snippets/`, `examples/`, `api/`. Matches elsewhere in the project (not docs pages): `tools/lattice` (the warning code), `release/*`, `signals/ai-questions.md`, `signals/search-fixes-shipped.md`, the two search-query CSVs and one support ticket CSV.
 
-## 7. Deprecation policy page (draft, all values proposed)
-- A feature is deprecated in a minor release, which is the semver rule for deprecating public API (https://semver.org/, rule 7).
-- Every deprecation names the replacement, the removal version and the reason.
-- Phases: announcement (notes, docs banner), warning (runtime message), removal (a later release).
-- Proposed minimum notice: 90 days and at least one minor release between announcement and removal (proposal, owner decides).
-- Exceptions (security, legal) may shorten the notice and must say so in the notice.
-- Where to look: this page, the changelog and the runtime warning.
+So the old command is undocumented: nothing needs a removal. The risk is that users know it from elsewhere and the docs say nothing about its fate. Edits needed:
+
+| Page | Finding | Edit |
+|---|---|---|
+| `docs/reference/cli.md` | Lists commands `init, plan, apply, status, version`; no `dry-run` (also no `shadow run` or `config migrate`, a separate gap) | Add a section "Deprecated: `lattice dry-run`" (the anchor target above) with the banner, replacement table and removal version 1.2 |
+| `docs/changelog.md` | 1.0.0-rc1 entry does not mention #502 | Add: "Deprecates `lattice dry-run`; removed in 1.2. Use `lattice plan`." |
+| `docs/faq.md` | No entry | Add "Does `lattice dry-run` still work?" answering: yes with a warning, removed in 1.2, use `plan` (answers AI question #17 and the search "dry run") |
+| `docs/concepts/shadow-copy.md` | Related, not a mention; ticket 105 confuses it with dry run | Add one sentence: "Shadow copy is not `dry-run`; `lattice plan` replaces the deprecated `dry-run`" |
+| `docs/tips.md` | "Review the plan before you apply." | No edit needed (already says plan) |
+
+**Unsearched, to verify:** live docs site; Algolia index `lattice-docs`; `README.md` of the real repo; `--help` text of the real CLI; shell completions; release notes and blog posts; CI templates and the docker image docs.
+
+## 6. Announcement text
+
+**Changelog / community post / email** (dates proposed, owner to confirm):
+
+> **Deprecation: `lattice dry-run` will be removed in 1.2**
+> `lattice dry-run` is deprecated as of 1.0.0-rc1. It still works and prints a warning. It will be removed in version 1.2 (release date: not yet announced). Use `lattice plan` instead; the output is the same in our checks.
+> **Action required:** search your scripts and CI files for `lattice dry-run` and replace it with `lattice plan` before you upgrade to 1.2. Details: https://docs.lattice-demo.example/docs/reference/cli#deprecated-lattice-dry-run
+> Reason: to confirm with the maintainer. Questions: community forum.
+
+Blocked until a reason is supplied: the skill forbids announcing a removal without a reason, so do not publish before the owner fills it.
+
+## 7. Policy page draft (`release/deprecations-policy.md` says none exists)
+
+> # Deprecation policy (draft, all values proposed)
+> - **Notice:** a feature is announced as deprecated at least [N, owner to choose] minor releases before removal.
+> - **Warning phase:** from the announcement release the CLI prints a warning with the replacement and a docs link; the docs page carries a banner; the API sends `Deprecation` and `Sunset` headers.
+> - **Removal:** only in a minor or major release named in the announcement.
+> - **Exceptions:** security or legal issues may shorten the notice; the maintainer posts the reason and new date in the changelog.
+> - **Record:** each deprecation has a record (what, since, removal, replacement, reason, who is affected).
 
 ## 8. Open decisions
-1. Reason for the deprecation.
-2. The first version that prints the warning, and the calendar dates.
-3. Whether `plan` is a drop-in replacement (flags, output, exit codes).
-4. The notice period (90 days proposed).
-5. Real usage numbers, if telemetry exists.
+
+1. Removal date or release date for 1.2, and the minimum notice period (proposed: at least the 1.1 release).
+2. Reason for the deprecation (not in #502).
+3. Exact version that first emits the warning; real behavioural differences between `dry-run` and `plan`.
+4. Whether to add a docs link to the CLI warning (stand-in prints none).
+5. Policy values (notice length, exceptions) in section 7.
+6. Usage data: none exists; decide whether to collect it before removal.
+7. Check the live site, which could not be searched.

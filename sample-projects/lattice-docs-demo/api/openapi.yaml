@@ -1,0 +1,23 @@
+# Lattice Cloud API excerpt (made-up product, sample data). Three endpoints, no response schemas on purpose.
+openapi: 3.0.3
+info: {title: Lattice Cloud API, version: "0.4"}
+servers: [{url: "https://api.lattice-demo.example"}]
+paths:
+  /v1/projects/{project_id}/plans:
+    post:
+      summary: Create plan
+      parameters: [{name: project_id, in: path, required: true, schema: {type: string}}]
+      requestBody: {content: {application/json: {schema: {properties: {migration_sql: {type: string}, target: {type: string}}}}}}
+      responses: {"201": {description: Created}, "401": {description: Unauthorized}, "403": {description: Token lacks plans:write}, "409": {description: A plan for this migration hash exists}, "422": {description: SQL could not be parsed}}
+  /v1/plans/{plan_id}/approve:
+    post:
+      summary: Approve plan
+      parameters: [{name: plan_id, in: path, required: true, schema: {type: string}}]
+      responses: {"200": {description: Approved}, "401": {description: Unauthorized}, "403": {description: Approver not in project policy}}
+  /v1/audit-events:
+    get:
+      summary: List audit events
+      parameters: [{name: since, in: query, schema: {type: string}}]
+      responses: {"200": {description: OK}, "401": {description: Unauthorized}, "403": {description: Token lacks audit:read}}
+# Auth: bearer API token created in Cloud settings. Scopes: plans:write, plans:approve, audit:read.
+# Rate limit: 60 requests per minute per token.

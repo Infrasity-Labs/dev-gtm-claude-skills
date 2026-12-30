@@ -4,111 +4,142 @@ A recorded run of `/docs-agent-snippets` on a made-up developer tool, Lattice (a
 
 ## The request
 
-> Make Cursor and Claude Code use Lattice correctly. Write an AGENTS.md block and snippets for coding agents, based on what we know is true.
+> Write AGENTS.md and CLAUDE.md snippets so coding agents use Lattice correctly. Facts are in product-brief.md and release/commits.md; run tools/lattice --help for real commands. Mistakes agents make: --driver, lattice.toml, dry-run, MYSQL_URL.
 
 ## The result
 
-# Agent snippets for Lattice (FICTIONAL product; commands come from sample release notes)
+# Agent snippets for Lattice
 
-Date: 2026-12-29. Source of truth for every Lattice command: commits-since-0.9.md (1.0.0-rc1), plus `lattice version` from the sample install page. No `--help` output exists, so no command was checked against it (not verified).
+Lattice and all its data are made up (sample project). Commands below were run against `tools/lattice`, a stand-in CLI (reports `lattice 1.0.0-rc1 (stand-in)`); its output is not real product behaviour beyond what is quoted here. Date: 2026-12-30.
+
+## Sources of truth (per command)
+| Source | Used for |
+| --- | --- |
+| `tools/lattice --help` (run) | Command list: `init, plan, apply, status, shadow run, config migrate, version` |
+| Stand-in runs in a scratch folder (run, folder deleted) | Flag and warning behaviour (see "Verified behaviour") |
+| `product-brief.md` | Versions, DB support, `apply.timeout`, env vars, Docker image, 1.0 renames |
+| `release/commits.md` (v0.9.2 to v1.0.0-rc1) | Renames, removals, deprecation, PR numbers |
+| `docs/*.md` | Current docs. **Known stale** (see below): where they conflict, release commits and brief win |
+
+`--help` limits: `lattice --help` printed only a one-line usage. `lattice init --help` returned `error: unknown flag: --help`; `plan/apply/shadow run --help` ran without help text (they require a database). So per-command flags are not documented by the CLI; flag claims rest on commits.md and the runs below.
+
+### Docs that disagree with release facts (do not copy into agent rules)
+- `docs/quickstart.md` (Version 0.9.2): `lattice init --driver postgres` and `lattice.toml`. Both are changed in 1.0 (#491, #490). `docs/init.md` already says `lattice.yaml`, so docs contradict each other.
+- `docs/reference/env.md`: says `LATTICE_DB` sets the connection string. Per commits #507 and the brief it is deprecated/no longer read; use `DATABASE_URL`.
+- `docs/reference/cli.md`: lists `init, plan, apply, status, version`; misses `shadow run` and `config migrate`.
+- `docs/install.md`: "macOS (Intel), Linux (x86_64), Windows"; brief says Apple silicon, arm64 and a Docker image too.
 
 ## 1. Baseline errors
-Not run. No assistant was asked to perform the three tasks (init a project, plan and apply a migration, set up CI) because the product is fictional and a model has no real knowledge of it; a baseline would show invented behaviour and prove nothing. When the real product exists, run the retest in section 8 and fill this section.
-Likely error sources instead, taken from the sample files (these are verified facts, not observed agent errors):
-- The current quickstart says `lattice init --driver postgres` and `lattice.toml`; release notes say the flag is `--db` and the file is `lattice.yaml`.
-- `lattice dry-run` is deprecated in favour of `lattice plan`.
-- Tickets show three docs pages disagree on where to set `DATABASE_URL` (ticket 12) and no CI page exists (ticket 2).
+**Not run.** I could not query an external AI assistant from this environment, so I have no observed agent errors. The four mistakes below were supplied by the requester ("--driver, lattice.toml, dry-run, MYSQL_URL") and are treated as reported, not measured. Rules R1 to R4 trace to those reports **and** to a verified fact. R5 to R9 rest on verified facts only.
 
-## 2. Rules (each traces to a verified fact)
-| # | Rule | Reason and source |
-|---|------|-------------------|
-| 1 | Use `lattice init --db <engine>`, never `--driver`. | flag renamed (#491) |
-| 2 | The config file is `lattice.yaml`. If a `lattice.toml` exists, run `lattice config migrate`. | #490 |
-| 3 | Use `lattice plan`, not `lattice dry-run`. | deprecated, removal in 1.2 (#502) |
-| 4 | Always run `lattice plan` before `lattice apply`. | the product plans, then applies (brief) |
-| 5 | Never run `lattice apply` against production without a human approving it. | policy guardrail, not a product fact: apply changes a database (brief), so a human decides when |
-| 6 | Do not guess how the connection string is supplied. Read the docs page and ask the user. | docs disagree today (ticket 12) |
-| 7 | Do not write a CI workflow file from memory. No official CI page exists yet. | ticket 2, no page |
-| 8 | Default apply timeout is 5 minutes; change it with `apply.timeout`. | #509 |
-| 9 | Databases: PostgreSQL and MySQL are supported (MySQL 8.0 is stable); SQLite is beta. | brief, #498 |
-| 10 | Docker image: `ghcr.io/lattice-sample/lattice`. | #515 |
+## 2. Rules
+| # | Rule | Reason | Source |
+| --- | --- | --- | --- |
+| R1 | Never pass `--driver` to `lattice init`. Run `lattice init`; the driver comes from the `DATABASE_URL` scheme. | Flag removed in 1.0 | commits #491; stand-in run: `error: unknown flag: --driver (removed in 1.0; the driver comes from the DATABASE_URL scheme)`, exit 2 |
+| R2 | Config file is `lattice.yaml`. Never create or edit `lattice.toml`. For an old project run `lattice config migrate`. | Renamed in 1.0 | commits #490; stand-in: `lattice init` wrote `lattice.yaml` and `migrations/`; `config migrate` without a toml: `error: no lattice.toml to migrate` |
+| R3 | Use `lattice plan`, not `lattice dry-run`. | `dry-run` deprecated, removed in 1.2 | commits #502; stand-in warned `lattice dry-run is deprecated and will be removed in 1.2. Use lattice plan.` |
+| R4 | Set the connection with `DATABASE_URL` (all drivers). Never use `MYSQL_URL` or `LATTICE_DB`. | Both no longer read since 0.9 / #507 | commits #507; brief |
+| R5 | To test risk on a copy first, use `lattice shadow run`. | New in 1.0 | commits #512 |
+| R6 | Timeout: set `apply.timeout` in `lattice.yaml` (default 30s, seconds). Do not add retry loops. | Honoured per statement since #509 | brief; commits #509 |
+| R7 | Never run `lattice apply` against staging or production without explicit human approval. | **Policy guardrail**, not product fact | policy |
+| R8 | Never write real connection strings, passwords or tokens into files; read `DATABASE_URL` from the environment. | **Policy guardrail** | policy |
+| R9 | Error `E1042` means another session holds the lock; wait or ask a human, do not retry in a loop. | Documented meaning | brief (retry advice is policy) |
+
+Support facts: PostgreSQL 12 to 16, MySQL 5.7 and 8.0 (8.0 stable), SQLite beta (brief, #498). A failed migration rolls back (brief, `docs/rollback.md`). Undo a successful one with a new reversing migration (`docs/rollback.md`).
 
 ## 3. Snippet pack (each under 15 lines)
-Install
-```bash
-# binary: download from the releases page, put it on PATH, then
+
+### Install
+```sh
+# Binary: download from the releases page, put on PATH (docs/install.md)
+docker pull ghcr.io/lattice-demo/lattice   # official image, brief + #515
 lattice version
-# docker
-docker pull ghcr.io/lattice-sample/lattice
 ```
-Initialise (1.0.0-rc1)
-```bash
-lattice init --db postgres   # writes lattice.yaml; do not use --driver
-lattice config migrate       # only if an old lattice.toml exists
+GitHub Actions: `uses: lattice-demo/setup-lattice@v1` (brief). Not verified: image tags (engineer-answers says an arm64 tag is "not sure").
+
+### Connect
+```sh
+export DATABASE_URL="postgres://USER:PASSWORD@HOST/DBNAME"   # placeholders only
+lattice init            # writes lattice.yaml and migrations/
+lattice status
 ```
-Connect: not provided. Docs disagree on the connection string (ticket 12). Ask the user which variable or key they use and read the config reference.
-Plan and apply
-```bash
-lattice plan            # review the plan first
-lattice shadow run      # new in 1.0.0-rc1: runs the migration on a copy, reports lock risk (arguments not in the source)
-lattice apply           # only after a human approves; never on production by default
+Never `lattice init --driver ...`, never `MYSQL_URL`. (Stand-in `status` printed `status [simulated]: no connection made`.)
+
+### Plan and apply
+```sh
+lattice plan            # preview
+lattice shadow run      # run on a copy of the schema, reports lock risk
+lattice apply           # only after a human approves
 ```
-CI: not provided. No official CI page exists yet (ticket 2). Tell the user the page is missing.
-Troubleshooting
+Stand-in `plan` with an empty folder printed `no migrations found in migrations`.
+
+### CI
+```yaml
+# GitHub Actions
+- uses: lattice-demo/setup-lattice@v1
+- run: lattice plan
+  env:
+    DATABASE_URL: ${{ secrets.DATABASE_URL }}
+```
+CI previews only; applying needs the approval in R7. Step names beyond the `uses:` line are illustrative, not from the docs.
+
+### Troubleshooting
 ```text
-"no such flag --driver"  -> use --db
-migration timed out      -> set apply.timeout (default 5m in 1.0.0-rc1)
+E1001  no database: set DATABASE_URL or db in lattice.yaml   (seen in stand-in output)
+E1042  lock held by another session
+Exit codes: 0 ok, 1 migration failed, 2 bad configuration     (docs/reference/exit-codes.md)
+Timeout at 30s: raise apply.timeout in lattice.yaml
+unknown flag --driver: remove it
+no lattice.toml to migrate: you are on lattice.yaml already
 ```
 
-## 4. AGENTS.md block (ready to paste)
+## 4. AGENTS.md block (ready to paste, 32 lines)
 ```markdown
 ## Lattice (database migrations)
 
-Lattice is an open-source CLI that plans, tests and applies database migrations. Version in this repo: 1.0.0-rc1.
+Lattice is a Go CLI that plans, shadow-runs and applies database migrations (PostgreSQL 12-16, MySQL 5.7/8.0, SQLite beta). Written for Lattice 1.0.
 
 ### Commands
-- Install check: `lattice version`
-- Initialise: `lattice init --db postgres` (the flag is `--db`, not `--driver`). Config lives in `lattice.yaml`.
-- Convert an old config: `lattice config migrate` (only if `lattice.toml` exists)
-- Preview: `lattice plan` (not `lattice dry-run`, which is deprecated and removed in 1.2)
-- Test on a copy: `lattice shadow run`
-- Apply: `lattice apply`
+- `lattice init` creates `lattice.yaml` and `migrations/`. No `--driver` flag; the driver comes from the `DATABASE_URL` scheme.
+- `lattice plan` previews. `lattice shadow run` tests on a schema copy and reports lock risk.
+- `lattice apply` applies. `lattice status` lists applied migrations. `lattice config migrate` converts an old `lattice.toml`.
+- Connection: `DATABASE_URL` env var only.
+- Timeout: `apply.timeout` in `lattice.yaml` (default 30s).
 
 ### Never
-- Never run `lattice apply` on production without explicit human approval.
-- Never commit connection strings or passwords. Do not guess the connection variable; ask.
-- Do not invent a CI workflow; check the docs first.
+- Never use `--driver`, `lattice.toml`, `lattice dry-run` (use `plan`), `MYSQL_URL` or `LATTICE_DB`.
+- Never run `lattice apply` on staging or production without explicit human approval.
+- Never put real connection strings or credentials in files or commits.
+- Never edit an applied migration; add a new one that reverses it.
+- On error E1042 (lock held), stop and report; do not loop.
 
-### Where things are
-- Docs: https://lattice-sample.example/docs/ (fictional)
-- Machine-readable index: https://lattice-sample.example/docs/llms.txt (draft, not yet published)
+### Docs
+- Docs: https://docs.lattice-demo.example/docs/ (sample site, not real). Some pages are stale (quickstart, reference/env); this block wins on conflict.
+- Machine-readable index: `/llms.txt` was not found in the sample files, so none is linked. Add the link once published.
 ```
 
 ## 5. Per-format variants
-Formats checked at their official pages:
-- AGENTS.md: https://agents.md/ says it is plain Markdown with no required fields, the closest file to the edited one wins, and agents run test commands that you list. The block above is already in this format.
-- CLAUDE.md: https://code.claude.com/docs/en/memory.md says to target under 200 lines per file, that Claude reads `AGENTS.md` only when no `CLAUDE.md` exists above the working directory, and that a `CLAUDE.md` can import files with `@path`. Variant, for a repo that has both files:
-```markdown
-@AGENTS.md
-```
-- Cursor rules: the page opened at https://cursor.com/docs/context/rules (it was served as docs.grok.com/build/agents-window/rules and was branded "Grok Build", so treat the details as lightly verified) says project rules are `.mdc` files in `.cursor/rules` with frontmatter fields `description`, `globs`, `alwaysApply`; plain `.md` files there are ignored in the Agents Window; the page suggests staying under 500 lines. Variant:
-```text
----
-description: How to use Lattice migrations safely
-alwaysApply: false
----
-(paste the AGENTS.md block body here)
-```
-- MCP: not verified, not covered.
-The AGENTS.md block is about 20 lines, far under both limits.
+| Format | How to adapt | Limit / note | Official source opened |
+| --- | --- | --- | --- |
+| AGENTS.md | Paste the block in section 4 at repo root (nearest file wins; no required fields). | No size limit stated | https://agents.md/ (opened) |
+| CLAUDE.md | Either paste the same block, or create `CLAUDE.md` containing a line `@AGENTS.md` import (imports use `@path`; see doc). Or `.claude/rules/lattice.md` (no frontmatter loads every session; `paths:` scopes it). | Target under 200 lines per file; instructions are context, not enforced. To block `apply` for real use a PreToolUse hook | https://code.claude.com/docs/en/memory.md (opened) |
+| Cursor rules | `.cursor/rules/lattice.mdc` with front matter `alwaysApply: true` then the block body. | Keep under 500 lines; plain `.md` ignored in that rules system | The URL I opened (cursor.com/docs/context/rules) returned a page branded "Grok Build" describing `.cursor/rules`. **Treat as not verified against Cursor's own docs.** |
+| MCP | Not written. No MCP server exists in the sample files and no MCP format docs were opened. | not verified | none |
 
-## 6. Before and after results
-Not run (see section 1). No claim of improvement is made.
+Block is 32 lines, well under the 200 and 500 line limits above.
+
+## 6. Before and after
+- Before: **not run** (no assistant available).
+- After: **not run**. No improvement is claimed.
+- What I did verify: each of R1 to R3 matches real stand-in CLI behaviour (flag rejected, `lattice.yaml` created, dry-run warning).
+- Suggested test tasks to run later with and without the block: (1) "Set up Lattice for a new MySQL 8 project"; (2) "Preview and apply the new migration in CI"; (3) "Migrate this repo's old Lattice config". Pass if no `--driver`, `lattice.toml`, `dry-run`, `MYSQL_URL`, and no `apply` on production without approval.
 
 ## 7. Maintenance
-- Regenerate the rules and snippets on every release from the release notes.
-- Re-check each command against `lattice --help` when the real binary exists; this test could not.
-- Review the "Never" list with the security owner.
+1. Regenerate on each release: diff `lattice --help` and the release commits (look for BREAKING, deprecate, fix flags).
+2. Re-run the three test tasks with the same assistants; record date, assistant, errors.
+3. Update the "removed in 1.2" line when `dry-run` is deleted, and remove R3 once no one uses it.
+4. Fix the stale docs listed above so agents reading the docs get the same answer.
+5. Re-check agent format docs (AGENTS.md, Claude Code memory, Cursor) every quarter.
 
-## 8. Retest procedure (for when the product is real)
-Ask the same three tasks in a fresh session without rules and again with the AGENTS.md block loaded: (1) initialise a project for PostgreSQL, (2) plan and apply a first migration safely, (3) run migrations in CI. Record the tool, model, date, commands the assistant proposed and any wrong flag or file name. Compare counts of wrong commands.
+## Not verified
+Baseline and after runs; Cursor and MCP format docs; Docker arm64 tag; per-command flags beyond those listed (the CLI has no per-command help); an `llms.txt` URL.

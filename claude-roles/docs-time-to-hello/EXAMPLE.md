@@ -4,59 +4,99 @@ A recorded run of `/docs-time-to-hello` on a made-up developer tool, Lattice (a 
 
 ## The request
 
-> How long does a new developer need to get Lattice working from the quickstart? Measure it and tell me where the time goes.
+> How long does it take to reach hello world? The quickstart is docs/quickstart.md, participant timings are in signals/first-run-timings.csv, product events in signals/product-events.csv. Also run the quickstart yourself with tools/lattice in a scratch folder.
 
 ## The result
 
-# Time to hello world: desk check and measurement protocol (FICTIONAL product; nothing was timed)
+# Time to Hello, baseline 2026-12-30
 
-Date: 2026-12-29. Method used: desk check. Lattice is fictional and cannot be run, so no run, timing, median or completion rate exists. Every time is "not measured". Reported and analytics figures are cited as such and are not run results. The deliverable is the stall analysis plus the protocol to measure it properly.
+Lattice and all its data are made up. `tools/lattice` is a stand-in CLI (reports 1.0.0-rc1), not a real product. The quickstart (`docs/quickstart.md`) says version 0.9.2.
 
-## 1. Definitions (set before any result)
-- Start event: the user opens /docs/quickstart.
-- Success event: the first `lattice apply` that creates the `users` table (quickstart step 6) and exits successfully. It is observable (the table exists in the database) and can be logged (command exit code plus a query for the table). This follows the default: the first successful command that changes something.
-- Stall: 60 seconds or more with no step progress, or a command that fails.
-- Version tested: docs as in quickstart-current.md. Do not change the success definition between runs.
+## 1. Definitions (set before the results)
+- **Start event:** the developer opens the quickstart (`docs_quickstart_viewed`).
+- **Success event:** the first successful `lattice apply` that prints "1 migration applied" (quickstart line 17). In telemetry it is `first_apply_success`; in the timing sheet it is `minutes_to_first_apply`. The definition is the same in every source below.
 
 ## 2. Method and sample
-- Method: desk check only (reading the quickstart as a new user and joining it to existing evidence).
-- Sample: 0 runs, 0 participants. No participants were found; none are claimed.
-- Proposed real method: timed, moderated runs, 5 developers, each on a clean machine (at least one macOS arm64, one Linux), each with a fresh PostgreSQL database, screen recorded, timer started at the start event and stopped at the success event. Participants recruited from design partners (the brief lists 11 design partners).
+Three sources, kept apart:
+1. **Participant timings (reported):** `signals/first-run-timings.csv`, n=5 (p1-p5), one per OS. The file does not say how participants were recruited or whether runs were moderated or self-timed. Treat as self-reported minutes.
+2. **Product events (analytics):** `signals/product-events.csv`, users in the last 30 days. It has counts only and no timestamps, so it gives **no time data**, only where people drop off.
+3. **Single expert run (simulated environment):** one run by the author of this report with `tools/lattice` in a scratch folder (since deleted). The stand-in is 1.0.0-rc1, so it does not match the 0.9.2 quickstart. This is one run and is not a sample.
 
-## 3. Reported and analytics figures (not run results)
-- Reported by users (product brief): about 25 minutes to a first successful run.
-- Reported in one rating comment (2026-11-18): "took 30 minutes, got lost at connection string".
-- Analytics, average seconds on page (30 days, sample): quickstart 214, install 95, init 70, write-migration 310, run 120. These are page dwell times of different readers, not one user's path. Their sum, 809 seconds, is not a time to hello and is not used as one.
+Per-step times for the five participants were not recorded. Only the total and the step they got stuck at exist, so the per-step table below shows "not measured" where data is missing.
 
-## 4. Per-step summary (stalls from evidence)
-| Step | Quickstart text | Time | Likely stall and evidence | Risk |
-|------|-----------------|------|---------------------------|------|
-| 1 Install | "Download the binary from the releases page... (No checksum, no OS list.)" (quickstart-current.md line 8) | not measured | no OS or arm64 guidance; ticket 11 ("fails on Apple silicon, wrong binary linked"); rating "no arm64 mac instructions"; analytics: install page 95 s average, 12% exit | high on Apple silicon |
-| 2 Initialise | `lattice init --driver postgres`, "creates lattice.toml" (lines 11 to 12) | not measured | fails or confuses: the flag is `--db` and the file is `lattice.yaml` (release note #491, #490); tickets 1 and 7; two ratings; analytics: init 70 s, 31% exit | high, a failing command |
-| 3 Connect | "Set your connection string. See the configuration page." (line 15) | not measured | no command given; ticket 12 (three pages disagree); rating "got lost at connection string"; analytics: /docs/reference/config top next page is /docs/quickstart (readers bounce back) | high, the biggest suspected sink |
-| 4 Write a migration | one SQL file (lines 18 to 19) | not measured | analytics: write-migration has the longest average time on page (310 s) and a 44% exit rate; cause not known | medium, unexplained |
-| 5 Plan | `lattice plan` (line 22) | not measured | no expected output shown, so the reader cannot tell success (inference) | medium |
-| 6 Run | `lattice apply` (line 25) | not measured | no expected output; apply timeout default was 30 s in 0.9.x (ticket 4); analytics: run 120 s, 29% exit | medium |
+## 3. Per-run table
 
-Median, fastest, slowest and completion rate: not computed, no runs. Percentiles are not used (fewer than 10 runs would be required to avoid them anyway).
+### Participants (reported, n=5)
+| Run | OS | Minutes to first apply (reported) | Completed | Stuck at (reported) |
+|---|---|---|---|---|
+| p1 | macOS Apple silicon | 31 | yes | step 3 connection string |
+| p2 | Ubuntu 22.04 | 22 | yes | step 2 lattice.toml not created |
+| p3 | macOS Intel | 19 | yes | none noted |
+| p4 | Windows 11 | 37 | yes | step 1 no Windows instructions |
+| p5 | Ubuntu 22.04 | 24 | yes | step 2 --driver flag |
+
+Sorted: 19, 22, 24, 31, 37. **Median 24 min, fastest 19, slowest 37, completion 5/5 in this sheet.** No percentiles and no average (n<10). Every participant who is in the sheet has a time, so the sheet cannot show people who gave up. The telemetry funnel (section 4) suggests many do.
+
+### Single expert run (stand-in CLI, 2026-12-30)
+| Step | Quickstart text | What happened | Time |
+|---|---|---|---|
+| 1 Install | "Install Lattice" | Not run (stand-in is already runnable). `lattice version` printed `lattice 1.0.0-rc1 (stand-in)`. | 0.06 s command, install time not measured |
+| 2 Init | `lattice init --driver postgres` | **Failed**: `error: unknown flag: --driver (removed in 1.0; the driver comes from the DATABASE_URL scheme)`, exit 2. | 0.05 s command |
+| 2b Workaround | `lattice init` (no flag) | Worked, but it creates `lattice.yaml`, not `lattice.toml`. | 0.18 s |
+| 3 Connection string | "under `[db]` in lattice.toml" | No `[db]` table exists. The config file is `lattice.yaml` with `db: ${DATABASE_URL}`. I set `DATABASE_URL=sqlite:///hello.db` (the stand-in is SQLite only, no real Postgres). | not timed (reading and deciding) |
+| 4 Migration | "see Write a migration" | I wrote `migrations/0001_users.sql` from the example in `docs/write-migration.md`. | not timed |
+| 5 Apply | `lattice apply` | "1 migration applied", exit 0. Without `DATABASE_URL` set it first failed with `no database ... (E1001)`. | 0.19 s |
+
+Result: the quickstart as written **fails at step 2** on this CLI version. The command run times are well under 1 s, so wall-clock minutes in a real run are reading, searching and fixing time, which this run did not measure. I report no minutes for it: **not measured**.
+
+## 4. Per-step summary
+Funnel from `signals/product-events.csv` (analytics, 30 days, counts):
+
+| Step event | Users | % of previous step | % of quickstart views |
+|---|---|---|---|
+| docs_quickstart_viewed | 3100 | n/a | 100% |
+| binary_downloaded | 1240 | 40.0% | 40.0% |
+| lattice_init_run | 620 | 50.0% | 20.0% |
+| first_plan_run | 410 | 66.1% | 13.2% |
+| first_apply_success | 150 | 36.6% | 4.8% |
+
+Only 150 of 1240 downloaders (12.1%) reach first apply. Counts are not necessarily the same people in each step (no user IDs), so read these as rough rates.
+
+Stalls by step from participants (reported, n=5):
+| Quickstart step | Participants stuck | Notes | Time per step |
+|---|---|---|---|
+| 1 Install | 1 (p4) | no Windows instructions (`docs/install.md` lists "Windows" as supported but gives no steps) | not measured |
+| 2 Init | 2 (p2, p5) | lattice.toml not created; `--driver` flag | not measured |
+| 3 Connection string | 1 (p1) | where and how to set it | not measured |
+| 4 Migration | 0 | n/a | not measured |
+| 5 Apply | 0 | n/a | not measured |
+
+4 of 5 participants (80%) stalled somewhere; step 2 is the biggest failure point (2 of 5, and the expert run also failed there).
 
 ## 5. Time sinks and fixes
-Ranked by suspected impact (not by measured time):
-1. Step 3 connection: replace "See the configuration page" with the exact way to set the connection, on one canonical page. Fix: docs repair plus a Product decision on the supported mechanism.
-2. Step 2 initialise: change to `lattice init --db postgres` and `lattice.yaml`. Fix: one-line docs edit.
-3. Step 1 install: add an OS and architecture table and an Apple silicon download. Fix: docs addition, possibly a release asset fix (Product).
-4. Step 4 write-migration: find why people spend 310 s there; run a session recording or a user test first.
-5. Steps 5 and 6: add expected output after each command.
+Ranked by stall count, then by reported minutes of the stalled runs (p4 37, p1 31, p5 24, p2 22).
+
+1. **Step 2, `lattice init --driver postgres` (2 of 5 stuck; fails in the expert run; mentioned in GitHub issue #402 "Quickstart uses a flag that does not exist", open).** The flag was removed in 1.0 and the driver now comes from the `DATABASE_URL` scheme. Fix: replace the command with `lattice init`, and say the driver comes from the URL scheme. File: `docs/quickstart.md` line 12.
+2. **Config file confusion (p1 at step 3, p2 at step 2; issue #409 "lattice.toml vs lattice.yaml confusion", open).** The quickstart says `lattice.toml` with `[db]` (lines 12-13). In 1.0 the file is `lattice.yaml`, and the CLI ignores a `.toml` file with a warning. Fix: lines 12-13 should say `lattice.yaml` and show `export DATABASE_URL=...` or the `db:` line. Add a sample connection string.
+3. **Step 1, no Windows instructions (p4, the slowest run at 37 min).** Fix: add Windows steps to `docs/install.md` (it lists Windows as supported but has none) and link them from quickstart step 1. Also note `docs/install.md` lists macOS (Intel) only, while p1 ran on Apple silicon: check and say whether Apple silicon is supported.
+4. **Version drift.** The quickstart says 0.9.2 and the CLI is 1.0.0-rc1, so more than the two lines above may be stale. Fix: re-run the full quickstart on 1.0 after the edits, and update `last_updated` (2026-08-14) and the version line.
+5. **Funnel drop between download and init (1240 to 620) and between plan and apply (410 to 150).** The cause is unknown from the data. The quickstart never mentions `lattice plan`, yet 410 users ran it. Hypotheses to test, not conclusions: people stop after the failed init, and the apply step has no check on what "success" looks like beyond one line. Fix: add a "if it fails" note under line 17 and consider a `plan` step. Verify with session data before acting.
+6. **Step 4 asks for a migration with no inline content.** No one reported a stall here, but the quickstart makes the reader leave the page. Low priority: inline the `CREATE TABLE users` example. Note: in the expert run the example's `serial` type worked on the SQLite stand-in; I did not verify it on a real Postgres.
 
 ## 6. Retest plan
-After the fixes ship, run the real protocol: same success event, same 5-person sample size, same clean-machine setup, same stall definition, same version of the quickstart, and the step timings recorded per participant. Compare the median and the full list of values with the baseline. Report any participant who did not finish as a failure and count the completion rate, so averages do not hide failures.
+- Same success event (first "1 migration applied"), same method (timed runs on clean machines, with per-step start and end times and a note of each stall), same sample: at least 5 runs, one per OS in the first round (macOS Apple silicon, macOS Intel, Ubuntu 22.04, Windows 11, and one repeat), and recorded as moderated or self-timed.
+- Record every participant who starts, including those who give up, so the completion rate can be below 100%.
+- Run after fixes 1-4 ship, on the same CLI version. Compare median, fastest, slowest, completion rate and the 30-day funnel (`first_apply_success` / `docs_quickstart_viewed`, baseline 4.8%).
+- If product events can add timestamps (quickstart view to `first_apply_success`), do that so future results come from telemetry, not self-report.
+- Target: not set here. The owner must choose one; the 25-minute report from the team is in line with the 24-min median reported here, but that figure was not confirmed independently.
 
-## 7. Blank per-run table (to fill in the real run)
-| Participant | Machine | Step 1 | Step 2 | Step 3 | Step 4 | Step 5 | Step 6 | Total | Finished | Stalls and notes |
-|-------------|---------|--------|--------|--------|--------|--------|--------|-------|----------|------------------|
-| P1 to P5 | | | | | | | | | | |
+## 7. Tracking row
+| Date | Docs version | CLI version | Method | Sample | Median (min) | Fastest | Slowest | Completion | Funnel view to apply | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-30 | quickstart 0.9.2 (last_updated 2026-08-14) | not stated for participants; stand-in is 1.0.0-rc1 | reported minutes from sheet, plus 1 expert run on stand-in | n=5 participants (recruiting unknown), 1 expert run | 24 (reported) | 19 (reported) | 37 (reported) | 5/5 in sheet (selection bias likely) | 4.8% (150/3100, analytics) | Expert run: quickstart fails at step 2 on 1.0.0-rc1; minutes not measured |
 
-## 8. Tracking row
-| Date | Version | Method | Sample | Result |
-|------|---------|--------|--------|--------|
-| 2026-12-29 | quickstart-current.md (docs state as of sample files) | desk check | 0 | not measured; reported about 25 minutes (reported, not measured) |
+## 8. Limits and not verified
+- Participant minutes are reported, not observed. Per-step timings do not exist. The CLI version used by participants is unknown.
+- Product events have no timestamps, so they cannot give a time.
+- The expert run used a made-up SQLite stand-in, not Postgres, and no install step. It shows the docs are wrong, not how long a real person takes.
+- I did not independently check where the "25 minutes" report originates.

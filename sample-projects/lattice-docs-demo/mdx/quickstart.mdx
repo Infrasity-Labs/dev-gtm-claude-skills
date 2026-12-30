@@ -1,0 +1,33 @@
+---
+title: Quickstart
+---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import InstallSnippet from '../snippets/install.mdx';
+
+# Quickstart
+
+<Callout type="warning">Since 1.0.0-rc1, Lattice writes lattice.yaml, not lattice.toml.</Callout>
+
+<Tabs>
+  <TabItem value="mac" label="macOS (Apple silicon)">
+
+```bash
+curl -L https://lattice-demo.example/dl/darwin-arm64 -o lattice
+```
+
+  </TabItem>
+  <TabItem value="linux" label="Linux">
+
+```bash
+curl -L https://lattice-demo.example/dl/linux-amd64 -o lattice
+```
+
+  </TabItem>
+</Tabs>
+
+<InstallSnippet />
+
+![Shadow copy diagram](./img/shadow.png)
+
+See the [configuration page](./reference/config) and the [shadow copy concept](/docs/concepts/shadow-copy).

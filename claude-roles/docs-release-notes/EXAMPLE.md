@@ -4,61 +4,71 @@ A recorded run of `/docs-release-notes` on a made-up developer tool, Lattice (a 
 
 ## The request
 
-> Write release notes for Lattice 1.0 from the commit list. Put what users must do first, and give me a blog blurb and a one-line social post.
+> Write the release notes for 1.0.0-rc1 from release/commits.md. The audience is in product-brief.md. Match the format of release/previous-release-notes.md.
 
 ## The result
 
-# Lattice 1.0.0-rc1 release notes (FICTIONAL product, built from sample commits)
+# Release notes for 1.0.0-rc1
 
-Version: 1.0.0-rc1 (release candidate for 1.0). Date: not provided, to be set by the maintainer. Format: Keep a Changelog groups (https://keepachangelog.com/en/1.1.0/). PR links point to the fictional repo https://github.com/lattice-sample/lattice and were not opened (the repo does not exist).
+*Lattice and all data in this file are made up (sample data). Prepared 2026-12-30 from `release/commits.md` (v0.9.2 to v1.0.0-rc1).*
+
+**Released: not provided** (no release date in the inputs)
 
 ## Summary
-- `lattice shadow run` tries your migration on a copy of your database and reports lock risk before you apply it.
-- Two breaking changes: the config file is now `lattice.yaml` and the `--driver` flag is now `--db`.
-- Official Docker image, stable MySQL 8.0 support and an audit log export for Lattice Cloud.
+- Run a migration on a copy of your schema and see its lock risk with the new `lattice shadow run`.
+- Three breaking changes: `lattice.toml` becomes `lattice.yaml`, `lattice init --driver` is removed, and `MYSQL_URL` and `LATTICE_DB` are no longer read.
+- MySQL 8.0 is now stable, there is an official Docker image, and rollback and `apply.timeout` behave correctly.
 
 ## Upgrade at a glance
-- Breaking changes: 2.
-- Required actions: run `lattice config migrate` to convert `lattice.toml` to `lattice.yaml`; replace `--driver` with `--db` in scripts and CI.
-- Behaviour you may notice: the default apply timeout rose from 30 seconds to 5 minutes.
-- Deprecated: `lattice dry-run`; use `lattice plan` before it is removed in 1.2.
-- Minimum versions: upgrade from the 0.9.x series (0.9.2 is the base of this list). Minimum database versions were not in the source (not verified).
+| | |
+|---|---|
+| Breaking changes | 3 (#490, #491, #507) |
+| Required actions | Run `lattice config migrate`. Remove `--driver` from `lattice init` calls. Set `DATABASE_URL` instead of `MYSQL_URL` or `LATTICE_DB`. |
+| Deprecations | `lattice dry-run`, removal in 1.2, use `lattice plan` (#502) |
+| Minimum versions | not provided (the commit list states none) |
+| Pre-release | This is a release candidate (`rc1`), not the final 1.0.0 |
+
+PR and issue links: the repository URL is not given in the inputs, so links are shown as PR numbers and were **not opened**.
 
 ## Breaking
-- **Config file format changes from `lattice.toml` to `lattice.yaml`.** Action: run `lattice config migrate`. ([#490](https://github.com/lattice-sample/lattice/pull/490))
-- **The `--driver` flag is renamed `--db`.** Action: update every script, CI job and doc that passes `--driver`. ([#491](https://github.com/lattice-sample/lattice/pull/491))
+- **Config file is now `lattice.yaml`** (was `lattice.toml`). Required action: run `lattice config migrate`. (#490)
+- **`lattice init` no longer accepts `--driver`.** The driver is read from the scheme of `DATABASE_URL`. Required action: remove the flag from scripts and CI, and set `DATABASE_URL`. (#491)
+- **`MYSQL_URL` and `LATTICE_DB` are no longer read.** Required action: set `DATABASE_URL`, which works for every driver. (#507)
+  - Check before publishing: the product brief says `LATTICE_DB` was only deprecated and `MYSQL_URL` was already removed in 0.9. The commit says both stop being read in this release. This note follows the commit; confirm with the author.
 
 ## Security
-No security items in the source list.
+No security items in the commit list.
 
 ## New
-- **`lattice shadow run`**: runs a migration on a copy of your database and reports lock risk, so you see the risk before you touch production. ([#512](https://github.com/lattice-sample/lattice/pull/512))
-- **Official Docker image** at `ghcr.io/lattice-sample/lattice`, for CI and containers. ([#515](https://github.com/lattice-sample/lattice/pull/515))
-- **Lattice Cloud: audit log export** as CSV and JSON. ([#518](https://github.com/lattice-sample/lattice/pull/518))
+- **`lattice shadow run`** runs a migration on a copy of the schema and reports lock risk, so you see problems before you apply. (#512)
+- **MySQL 8.0 is stable** (it was experimental). (#498)
+- **Official Docker image** `ghcr.io/lattice-demo/lattice`. (#515)
+- **Cloud: audit log export** as CSV and JSON. (#518)
+- **Cloud: approver notifications.** Approvers are notified by email and Slack. (#520)
 
 ## Improved
-- **MySQL 8.0 support is stable** (it was experimental). ([#498](https://github.com/lattice-sample/lattice/pull/498))
-- **Default apply timeout is now 5 minutes** (was 30 seconds). Long migrations no longer stop at 30 seconds. Change it with `apply.timeout`. ([#509](https://github.com/lattice-sample/lattice/pull/509))
-- **`lattice plan` is about 3x faster on schemas over 2,000 tables.** Source: the benchmark referenced in [#511](https://github.com/lattice-sample/lattice/pull/511); the PR was not available to open, so this figure is a sample claim and not verified.
+- **`lattice plan` is faster on large schemas**: "3x faster on schemas over 2,000 tables" (source claim, not verified; the commit names benchmark #511, which was not opened). (#511)
 
 ## Fixed
-- **Rollback now drops partially created indexes**, so a failed migration no longer leaves an index behind. ([#505](https://github.com/lattice-sample/lattice/pull/505))
+- **Rollback drops partially created indexes**, so a failed migration no longer leaves half-built indexes behind. (#505)
+- **`apply.timeout` is honoured for every statement.** The default stays 30s. Set it in `lattice.yaml`, for example `apply.timeout`: 10m (value format as given by an engineer in Slack, not checked in the docs). (#509)
 
 ## Deprecated
-- **`lattice dry-run`** will be removed in 1.2. Use `lattice plan`. ([#502](https://github.com/lattice-sample/lattice/pull/502))
+- **`lattice dry-run`** will be removed in 1.2. Use `lattice plan`. No removal date and no usage data are available; the deprecation policy is not written yet. (#502)
 
-## Dropped items (not user-facing)
-- chore: bump go to 1.23 (build toolchain; users get a single binary, so no action).
-- docs: fix typos.
-Reasons not stated in the source for any other item: not invented here. For #512, #498, #505 the "why it matters" lines use only the commit text; if the PR gives more context, add it.
+## Dropped items (internal, not listed above)
+- `chore: bump go to 1.23` (no PR number; users of the binary do not feel it)
+- `docs: fix typos` (no PR number)
 
 ## Announcement blurb (blog)
-Lattice 1.0.0-rc1 is here. The headline is `lattice shadow run`: try a migration on a copy of your database and see its lock risk before you apply it. This release also moves configuration to `lattice.yaml` (run `lattice config migrate`), renames `--driver` to `--db`, stabilises MySQL 8.0, ships an official Docker image and adds audit log export to Lattice Cloud. Read the upgrade notes before you switch.
+Lattice 1.0.0-rc1 is here. Try `lattice shadow run` to test a migration on a copy of your schema and see its lock risk first. MySQL 8.0 is now stable and there is an official Docker image. Before you upgrade, note three breaking changes: the config moves to `lattice.yaml` (run `lattice config migrate`), `lattice init` no longer takes `--driver`, and `DATABASE_URL` is now the only connection variable. `lattice dry-run` is deprecated in favour of `lattice plan`.
 
 ## Social (one line)
-Lattice 1.0.0-rc1: try migrations on a copy first with `lattice shadow run`. Two breaking changes, upgrade notes inside.
+Lattice 1.0.0-rc1: `lattice shadow run`, stable MySQL 8.0, an official Docker image, and 3 breaking changes to read before you upgrade.
 
-## Checks run
-- Version format: 1.0.0-rc1 follows the semver pre-release pattern (https://semver.org/).
-- Links: PR URLs are fictional and not opened; verify them in the real repo.
-- Numbers: one (3x). Cited to #511, flagged not verified.
+## Not verified
+- No PR or issue link was opened (repository URL not provided).
+- Release date and minimum versions are not provided.
+- The 3x speed claim is unverified.
+- The arm64 Docker tag is unconfirmed by the engineer, so it is not claimed.
+- Format differs slightly from 0.9.2 notes: that file has Fixed, Changed and Upgrade only; this one adds the sections the skill requires.

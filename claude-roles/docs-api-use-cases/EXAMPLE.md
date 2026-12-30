@@ -4,55 +4,47 @@ A recorded run of `/docs-api-use-cases` on a made-up developer tool, Lattice (a 
 
 ## The request
 
-> The endpoints are documented but nobody knows the flow. Write API recipes for our customers.
+> The endpoints are documented but nobody knows the flow. Write API recipes for our customers. The spec is api/openapi.yaml, the stand-in server is tools/mock_cloud.py, jobs come from data/support-tickets.csv and product-brief.md. Languages: curl and Go.
 
 ## The result
 
-# API use cases: Lattice Cloud API 0.4 (api-reference/api-use-cases-2026-12-29.md)
+# Lattice Cloud API use cases
 
-Based on sample data (FICTIONAL). The spec has three endpoints (create plan, approve plan, list audit events) and no response schemas, so every response field used below is **constructed**, not from the spec. Recipe 1 was run in Go against a local stand-in server (output shown); the other recipes were not run as scripts, only the individual requests were sent to the stand-in. The stand-in is not the real API.
+> Lattice and all data here are made up (sample product). Examples ran only against the stand-in `tools/mock_cloud.py`, not a real service. The stand-in invents response bodies (`id`, `status`, `events`), so anything using them is marked **constructed**.
 
-## Candidate jobs (ranked)
-| # | Job (user's words) | Evidence | Feasible with the spec |
+Date: 2026-12-30. Sources: `api/openapi.yaml` (v0.4, 3 endpoints, no response schemas), `tools/mock_cloud.py`, `data/support-tickets.csv` (18 tickets), `product-brief.md`. Languages: curl and Go.
+
+## Candidate jobs, ranked
+
+Evidence is thin. Of 18 tickets, 2 touch Cloud at all (#9 audit export for SOC 2, #13 how approvers are notified). None asks for the API directly. So demand is **assumed** from the brief (Cloud = approvals + audit log) unless noted.
+
+| Rank | Job (customer words) | Evidence | Spec support |
 |---|---|---|---|
-| 1 | Gate a deploy on an approved plan | assumed (brief: Cloud has approvals; page /docs/cloud/approvals has 180 views) | yes |
-| 2 | Prove an approval to an auditor (SOC 2) | ticket 9 "How do I export the audit log for SOC 2?", search "audit log export" 47 searches, 47 zero results | yes |
-| 3 | Re-run my pipeline without creating duplicate plans | inferred from the spec: 409 "A plan for this migration hash exists" | partly, see gaps |
-| 4 | Tell approvers a plan is waiting | ticket 13 "How do approvers get notified in Lattice Cloud?" | no endpoint in spec |
-| 5 | Check a plan's status before deploying | assumed | no read endpoint in spec |
-| 6 | List all pending plans | assumed | no list endpoint in spec |
+| 1 | Gate a deploy on an approved plan | Assumed (brief: approvals; ticket #13 is about approvers) | create plan, approve |
+| 2 | Re-run my CI job without breaking on "plan exists" | Assumed (spec documents 409) | create plan, approve; reading a plan is a gap |
+| 3 | Pull audit evidence for SOC 2 | Ticket #9 (1 of 18) asks to export the audit log; the brief mentions CSV export in the dashboard, not in this spec | approve, audit events |
+| 4 | Split duties: CI writes, humans approve | Assumed | same 3 endpoints, different tokens (covered in recipe 3) |
+| 5 | Alert when something is approved | Assumed | no webhook or event subscription in the spec |
+| 6 | Check a plan's status by id | Assumed | **not in spec** |
 
-Jobs 4 to 6 are not recipes: they are spec gaps. Demand for jobs 1 and 3 is assumed, not researched.
+Top 3 are written below. Jobs 5 and 6 are not possible with this spec.
 
-## Recipe index
-| Recipe | Job | Endpoints | Difficulty | Back-link to add on endpoint pages |
-|---|---|---|---|---|
-| 1 Submit and approve a plan | Gate a deploy on an approved plan | Create plan, Approve plan | Easy | "Used in: Gate a deploy" on both |
-| 2 Audit trail for an approval | Prove an approval to an auditor | Create plan, Approve plan, List audit events | Medium | "Used in: Audit trail" on all three |
-| 3 Idempotent re-submit | Re-run without duplicate plans | Create plan, List audit events | Medium (uses constructed fields) | "Used in: Idempotent re-submit" on Create plan and List audit events |
+## Index
 
-Auth for all: `Authorization: Bearer $LATTICE_TOKEN`. Scopes (from the spec): `plans:write`, `plans:approve`, `audit:read`. Which endpoint needs which scope is inferred, to confirm.
+| Recipe | Endpoints | Difficulty |
+|---|---|---|
+| [1. Gate a deploy on an approved plan](#recipe-1) | `POST /v1/projects/{project_id}/plans`, `POST /v1/plans/{plan_id}/approve`, `GET /v1/audit-events` | Easy |
+| [2. Retry-safe plan step in CI](#recipe-2) | `POST /v1/projects/{project_id}/plans`, `POST /v1/plans/{plan_id}/approve` | Medium |
+| [3. Approve and collect audit evidence](#recipe-3) | `POST /v1/plans/{plan_id}/approve`, `GET /v1/audit-events` | Medium |
 
----
+## Common setup
 
-## Recipe 1: Submit a migration and approve it
-### Goal
-A pipeline step submits migration SQL as a plan and approves it, so the next step can deploy.
-### Prerequisites
-A Cloud project id, a token with `plans:write` and `plans:approve` (inferred), and the token's owner listed in the project policy (else 403).
-### Sequence
-```
-caller            API
-  | POST /v1/projects/{project_id}/plans  (migration_sql)
-  |------------------------------------->|
-  |<-- 201 body (plan id: constructed) --|
-  | POST /v1/plans/{plan_id}/approve   (plan id from the 201 body)
-  |------------------------------------->|
-  |<-- 200 --------------------------------|
+- Base URL: `$LATTICE_API` (published: `https://api.lattice-demo.example`; stand-in: `http://127.0.0.1:<port>`).
+- Auth: `Authorization: Bearer <token>`, token created in Cloud settings. Scopes: `plans:write` (create plan), `plans:approve` (approve), `audit:read` (audit events).
+- Rate limit: 60 requests per minute per token.
+- Stand-in tokens: `demo-writer-token` (all scopes), `demo-readonly-token` (`audit:read` only).
+- Go examples below share this helper file (`common.go`), saved next to each `main.go`:
 
-```
-No polling or webhook is described in the spec. Retries: a retry of the first call returns 409 (same SQL), so do not blindly retry; idempotency is by migration hash only.
-### Code (Go, standard library; curl equivalent below)
 ```go
 package main
 
@@ -60,19 +52,38 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
+	"time"
 )
 
-func call(method, url, token string, body any) (int, map[string]any, error) {
-	var buf bytes.Buffer
-	if body != nil {
-		json.NewEncoder(&buf).Encode(body)
+var api = envOr("LATTICE_API", "http://127.0.0.1:8791")
+var client = &http.Client{Timeout: 10 * time.Second}
+
+func envOr(k, d string) string {
+	if v := os.Getenv(k); v != "" {
+		return v
 	}
-	req, _ := http.NewRequest(method, url, &buf)
+	return d
+}
+
+// call sends one request and returns status and decoded JSON body.
+func call(method, path, token string, body any) (int, map[string]any, error) {
+	var rd io.Reader
+	if body != nil {
+		b, _ := json.Marshal(body)
+		rd = bytes.NewReader(b)
+	}
+	req, err := http.NewRequest(method, api+path, rd)
+	if err != nil {
+		return 0, nil, err
+	}
 	req.Header.Set("Authorization", "Bearer "+token)
-	req.Header.Set("Content-Type", "application/json")
-	res, err := http.DefaultClient.Do(req)
+	if body != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	res, err := client.Do(req)
 	if err != nil {
 		return 0, nil, err
 	}
@@ -82,97 +93,290 @@ func call(method, url, token string, body any) (int, map[string]any, error) {
 	return res.StatusCode, out, nil
 }
 
+func die(f string, a ...any) { fmt.Printf(f+"\n", a...); os.Exit(1) }
+```
+
+Docs conflict to fix: `docs/cloud/api.md` lists `GET /migrations` and `POST /approvals/{id}`, which are not in the spec. These recipes use only the spec.
+
+---
+
+<a id="recipe-1"></a>
+## Recipe 1: Gate a deploy on an approved plan
+
+**Goal.** In CI, create a plan for a migration, approve it, and confirm the approval is recorded before the deploy step runs.
+
+**Prerequisites.** Token with `plans:write`, `plans:approve`, `audit:read`; a project id; the migration SQL. Note: the approver must be in project policy (403 otherwise), so a real gate usually uses two tokens (see recipe 3). This recipe uses one for brevity.
+
+**Sequence.**
+
+```text
+CI script                         Lattice Cloud API
+   | POST /v1/projects/{p}/plans ---> |   idempotency: same SQL hash => 409, not a duplicate
+   | <--- 201 {id} (constructed)       |
+   | POST /v1/plans/{id}/approve ---> |   id from step 1 goes into the path
+   | <--- 200                            |
+   | GET /v1/audit-events?since=T --->  |   poll/retry only on network error or 429-like limits
+   | <--- 200 events                     |
+
+   (no webhook exists in the spec; nothing to wait for between steps)
+```
+
+Data flow: `id` from the create response (not in the spec, seen only in the stand-in) becomes `plan_id` in the approve path. `since` is a timestamp taken before step 1.
+
+**Code (curl).** Ran against the stand-in; output matched (201, 200, 200).
+
+```bash
+export LATTICE_API="${LATTICE_API:-http://127.0.0.1:8791}"
+export LATTICE_TOKEN="<your-token>"          # placeholder
+PROJECT="<project-id>"                         # placeholder
+SINCE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"         # format of since is not in the spec: constructed
+
+PLAN_ID=$(curl -sf -H "Authorization: Bearer $LATTICE_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"migration_sql":"CREATE TABLE users (id integer primary key);","target":"staging"}' \
+  "$LATTICE_API/v1/projects/$PROJECT/plans" | jq -r .id)       # .id: constructed
+
+curl -sf -X POST -H "Authorization: Bearer $LATTICE_TOKEN" "$LATTICE_API/v1/plans/$PLAN_ID/approve"
+curl -sf -H "Authorization: Bearer $LATTICE_TOKEN" "$LATTICE_API/v1/audit-events?since=$SINCE"
+```
+
+**Code (Go, `main.go` + `common.go`).** Ran against the stand-in, printed `approved: plan_168f4af7 events: [...]`.
+
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+	"time"
+)
+
 func main() {
-	api, token, project := os.Getenv("LATTICE_API_URL"), os.Getenv("LATTICE_TOKEN"), os.Getenv("LATTICE_PROJECT_ID")
-	code, plan, err := call("POST", api+"/v1/projects/"+project+"/plans", token,
-		map[string]string{"migration_sql": "ALTER TABLE users ADD COLUMN nickname text;"})
-	if err != nil || code != 201 {
-		fmt.Println("create plan failed:", code, err) // 409 means an identical plan exists
-		os.Exit(1)
+	token := os.Getenv("LATTICE_TOKEN")     // needs plans:write, plans:approve, audit:read
+	project := os.Getenv("LATTICE_PROJECT") // your project id
+	sql := os.Getenv("MIGRATION_SQL")
+	since := time.Now().UTC().Add(-time.Second).Format(time.RFC3339) // format of `since` is not in the spec: constructed
+
+	// 1. Create the plan.
+	st, out, err := call("POST", "/v1/projects/"+project+"/plans", token,
+		map[string]string{"migration_sql": sql, "target": "staging"})
+	if err != nil {
+		die("network error: %v", err)
 	}
-	planID, _ := plan["id"].(string) // field name "id" is constructed, not in the spec
-	code, _, err = call("POST", api+"/v1/plans/"+planID+"/approve", token, nil)
-	if err != nil || code != 200 {
-		fmt.Println("approve failed:", code, err) // 403: approver not in project policy
-		os.Exit(1)
+	switch st {
+	case 201:
+	case 409:
+		die("a plan for this migration already exists (409); see recipe 2")
+	case 401, 403, 422:
+		die("create plan failed: %d", st)
+	default:
+		die("unexpected status %d", st)
 	}
-	fmt.Println("approved", planID)
+	planID, _ := out["id"].(string) // "id" is not in the spec: constructed from the stand-in
+	if planID == "" {
+		die("201 without an id in the body; check your real response")
+	}
+
+	// 2. Approve it, passing the id from step 1.
+	st, _, err = call("POST", "/v1/plans/"+planID+"/approve", token, nil)
+	if err != nil || st != 200 {
+		die("approve failed: status %d err %v", st, err)
+	}
+
+	// 3. Confirm in the audit log.
+	st, ev, _ := call("GET", "/v1/audit-events?since="+since, token, nil)
+	if st != 200 {
+		die("audit read failed: %d", st)
+	}
+	fmt.Println("approved:", planID, "events:", ev["events"])
 }
 ```
-Run result (against the stand-in, Go 1.27.1, 2026-12-29): first run printed `approved plan_caa8776d`; a second run printed `create plan failed: 409 <nil>` and exited 1; with a read-only token it printed `create plan failed: 403 <nil>`. The id value is from the stand-in, not the real API.
-curl equivalent:
-```bash
-curl -X POST "$LATTICE_API_URL/v1/projects/$LATTICE_PROJECT_ID/plans" -H "Authorization: Bearer $LATTICE_TOKEN" -H "Content-Type: application/json" -d '{"migration_sql": "<SQL>"}'
-curl -X POST "$LATTICE_API_URL/v1/plans/<PLAN_ID>/approve" -H "Authorization: Bearer $LATTICE_TOKEN"
-```
-### Failures
-| Error | Detection | Recovery |
+
+**Failures.**
+
+| Error | Detect | Recover |
 |---|---|---|
-| 422 (SQL could not be parsed) | status 422 on step 1 | fix the SQL, resubmit |
-| 409 (a plan for this migration hash exists) | status 409 on step 1 | do not approve a guessed id; see Recipe 3 |
-| 403 (approver not in project policy) | status 403 on step 2 | add the approver to the project policy; the plan stays created |
+| 403 on create ("Token lacks plans:write") | status 403 at step 1 (reproduced with `demo-readonly-token`) | Issue a token with `plans:write`; do not retry |
+| 409 on create ("A plan for this migration hash exists") | status 409 (reproduced on a second run) | Not an error to retry. Go to recipe 2: reuse the saved id. The spec has no call to read the existing plan (**spec gap**) |
+| 422 on create ("SQL could not be parsed") | status 422 (reproduced) | Fix the SQL; retrying the same body will fail again |
+| 403 on approve ("Approver not in project policy") | status 403 at step 2 | Use the approver's token or add the user to project policy; do not retry |
 
-### Production notes
-Scopes as above (inferred). Rate limit 60 requests per minute per token (sample value). Timeouts and pagination: not in spec. Log the project id, plan id, status codes and timings; never log the token.
-### Links
-Endpoints: Create plan, Approve plan.
+401 on any call: token missing, wrong, or expired; replace it.
 
-## Recipe 2: Audit trail for an approval
-### Goal
-After an approval, produce the audit events from that moment for a reviewer.
-### Prerequisites
-Token with `audit:read` (inferred) plus Recipe 1 scopes.
-### Sequence
+**Production notes.** Scopes as above. Rate limit 60/min/token; this recipe uses 3 calls. Set a client timeout (the Go helper uses 10s). The spec documents no pagination for audit events, no retry guidance and no timeouts: [not verified]. Log: project id, plan id, HTTP status, request time. Never log the token or full SQL.
+
+**Spec gaps.** No call to read a plan's status by id. Response schemas are absent, so `id` is constructed. The stand-in also returned 200 for approving an id that was never created; the spec lists no 404, so do not rely on approve to validate ids.
+
+**Links.** `POST /v1/projects/{project_id}/plans`, `POST /v1/plans/{plan_id}/approve`, `GET /v1/audit-events`; [Approvals](/docs/cloud/approvals); [Audit log](/docs/cloud/audit-log).
+
+---
+
+<a id="recipe-2"></a>
+## Recipe 2: Retry-safe plan step in CI
+
+**Goal.** Let a CI job be re-run (flaky runner, manual retry) without failing on "plan already exists".
+
+**Prerequisites.** Token with `plans:write` and `plans:approve`; a place to keep one small file between runs (CI cache or artifact).
+
+**Sequence.**
+
+```text
+CI run 1: POST plans --> 201 {id} --> save id to plan-id.txt --> POST approve --> 200
+CI run 2 (retry): read plan-id.txt --> POST approve --> 200   (no second create)
+Lost state: POST plans --> 409 (same SQL hash)  --> stop; the spec cannot read the plan back
 ```
-caller: T0 = current time (client clock)
-caller -> POST plans -> 201 (plan id)            feeds ->
-caller -> POST plans/{plan_id}/approve -> 200   then ->
-caller -> GET /v1/audit-events?since=T0 -> 200 (list of events)
+
+Idempotency: the API itself is idempotent on the migration hash (409 instead of a duplicate). Saving the id is what makes the rerun usable. Approving twice returned 200 both times on the stand-in; the spec does not say if a repeat approve is safe in the real API: [not verified].
+
+**Why not look the id up in the audit log?** I tried it: on a 409, listing audit events and taking the latest `plan.created` returned a **different** plan's id, because the stand-in's events carry no migration hash. Do not do this.
+
+**Code (Go).** Ran three times on the stand-in: first run approved, second run reused the id, third (state file deleted) stopped with the 409 message. Uses `common.go` from above.
+
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+	"strings"
+)
+
+// Retry-safe CI step: remember the plan id from the first 201, reuse it on reruns.
+func main() {
+	token := os.Getenv("LATTICE_TOKEN") // plans:write and plans:approve
+	project := os.Getenv("LATTICE_PROJECT")
+	sql := os.Getenv("MIGRATION_SQL")
+	stateFile := envOr("PLAN_STATE", "plan-id.txt") // persist between CI retries (cache or artifact)
+
+	var planID string
+	if b, err := os.ReadFile(stateFile); err == nil {
+		planID = strings.TrimSpace(string(b))
+		fmt.Println("reusing saved plan id:", planID)
+	} else {
+		st, out, err := call("POST", "/v1/projects/"+project+"/plans", token,
+			map[string]string{"migration_sql": sql, "target": "staging"})
+		if err != nil {
+			die("network error: %v", err)
+		}
+		switch st {
+		case 201:
+			planID, _ = out["id"].(string) // "id": constructed from the stand-in
+			os.WriteFile(stateFile, []byte(planID), 0o600)
+		case 409:
+			die("409: a plan for this SQL exists but no saved id. The spec has no call to read it; find it in the dashboard")
+		default:
+			die("create plan failed: %d", st)
+		}
+	}
+	st, _, err := call("POST", "/v1/plans/"+planID+"/approve", token, nil)
+	if err != nil || st != 200 {
+		die("approve failed: status %d err %v", st, err)
+	}
+	fmt.Println("approved:", planID)
+}
 ```
-The `since` format is not in the spec; ISO 8601 was used against the stand-in only.
-### Code
-```bash
-T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-# run Recipe 1 here
-curl -H "Authorization: Bearer $LATTICE_TOKEN" "$LATTICE_API_URL/v1/audit-events?since=$T0"
-```
-Run result (stand-in): status 200 and a JSON list that included a plan.created and plan.approved entry for the new plan; event field names are the stand-in's, not the real API. The stand-in ignores `since` and returns all events, so filtering by time was not tested.
-### Failures
-| Error | Detection | Recovery |
+
+**Failures.**
+
+| Error | Detect | Recover |
 |---|---|---|
-| 401 | status 401 | check the token and the `Bearer` prefix |
-| 403 (token lacks `audit:read`, inferred, not in spec for this endpoint) | status 403 | use a token with the scope |
-| empty list | no events returned | check `since`; format and clock rules are not documented (gap) |
+| 409 with no saved id | status 409 | Stop and find the plan in the dashboard; this is a **spec gap** (no read-plan call) |
+| 403 on approve | status 403 | Approver is not in project policy; use an allowed token. Do not loop |
+| Network error or timeout on create | `err != nil` | Safe to retry create once or twice with backoff: a duplicate gives 409, not a second plan. If the retry gets 409 and you have no id, see row 1 |
 
-### Production notes
-Pagination, retention and the maximum range: not in spec. Export formats (CSV, JSON) exist in the product (sample commit #518) but no parameter is in the spec.
-### Links
-Endpoints: Create plan, Approve plan, List audit events.
+**Production notes.** Scopes: `plans:write`, `plans:approve`. Back off on retries to stay under 60 requests/min/token. Log plan id with the run id so a lost state file can be matched by hand. Write the state file with mode 0600 only if you treat ids as sensitive (assumed).
 
-## Recipe 3: Idempotent re-submit (uses constructed fields)
-### Goal
-A pipeline may run twice; do not fail the build when the plan already exists.
-### Sequence
+**Links.** `POST /v1/projects/{project_id}/plans`, `POST /v1/plans/{plan_id}/approve`; recipe 1.
+
+---
+
+<a id="recipe-3"></a>
+## Recipe 3: Approve and collect audit evidence
+
+**Goal.** An approver bot approves a plan with one token, then an auditor token pulls the audit events since a given time into a file for SOC 2 evidence (ticket #9 asks for an audit export; the dashboard CSV export is separate and not in this spec).
+
+**Prerequisites.** Approver token with `plans:approve`; separate read-only token with `audit:read`; a plan id from recipe 1 or 2; a `since` value.
+
+**Sequence.**
+
+```text
+Approver bot                       Lattice Cloud API
+   | POST /v1/plans/{plan_id}/approve (approver token) --> 200
+
+Auditor job
+   | GET /v1/audit-events?since=T (audit token) ---------> 200 events (constructed shape)
+   | write events to audit-evidence.jsonl
+
+   (poll: rerun the GET on a schedule; the spec has no webhook or paging)
 ```
-POST plans -> 201 : use the new plan id
-POST plans -> 409 : plan already exists. The spec has no call that returns its id.
-fallback (constructed): GET audit-events?since=<recent> -> find the plan.created event for this migration
-```
-### Code
+
+Data flow: `plan_id` from recipe 1 or 2 feeds the approve path; `since` from your last successful run feeds the audit call.
+
+**Code (curl).**
+
 ```bash
-code=$(curl -s -o plan.json -w "%{http_code}" -X POST "$LATTICE_API_URL/v1/projects/$LATTICE_PROJECT_ID/plans" -H "Authorization: Bearer $LATTICE_TOKEN" -H "Content-Type: application/json" -d '{"migration_sql": "<SQL>"}')
-if [ "$code" = "409" ]; then curl -s -H "Authorization: Bearer $LATTICE_TOKEN" "$LATTICE_API_URL/v1/audit-events?since=<RECENT_TIME>"; fi
+curl -sf -X POST -H "Authorization: Bearer $APPROVER_TOKEN" "$LATTICE_API/v1/plans/$PLAN_ID/approve"
+curl -sf -H "Authorization: Bearer $AUDIT_TOKEN" "$LATTICE_API/v1/audit-events?since=$SINCE" > audit-evidence.json
 ```
-Constructed: the plan id appears in an audit event. The spec does not say so. The status codes were checked on the stand-in (201 then 409); the event lookup was not run as a script.
-### Failures
-409 handled above; 422 fix the SQL; 401 token. 
-### Production notes
-This recipe depends on a field the spec does not define. Treat it as a stopgap until the API offers a plan lookup (see gaps).
-### Links
-Endpoints: Create plan, List audit events.
 
-## Spec gaps that limit recipes
-1. No response schemas (plan id field name is assumed to be `id`).
-2. No endpoint to read or list plans, so plan status and existing plans cannot be queried.
-3. No documented event shape, `since` format or pagination.
-4. No notification endpoint or webhook (ticket 13).
+**Code (Go).** Ran against the stand-in with approver `demo-writer-token` and auditor `demo-readonly-token`: wrote 6 events. Uses `common.go`.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+)
+
+func main() {
+	approver := os.Getenv("LATTICE_APPROVER_TOKEN") // plans:approve
+	auditor := os.Getenv("LATTICE_AUDIT_TOKEN")     // audit:read
+	planID := os.Getenv("PLAN_ID")
+	since := os.Getenv("SINCE") // value format not in the spec: constructed
+
+	st, _, err := call("POST", "/v1/plans/"+planID+"/approve", approver, nil)
+	if err != nil || st != 200 {
+		die("approve failed: status %d err %v", st, err)
+	}
+	st, ev, _ := call("GET", "/v1/audit-events?since="+since, auditor, nil)
+	if st != 200 {
+		die("audit read failed: %d", st)
+	}
+	f, _ := os.Create("audit-evidence.jsonl")
+	defer f.Close()
+	list, _ := ev["events"].([]any)
+	enc := json.NewEncoder(f)
+	for _, e := range list {
+		enc.Encode(e)
+	}
+	fmt.Println("wrote", len(list), "events")
+}
+```
+
+**Failures.**
+
+| Error | Detect | Recover |
+|---|---|---|
+| 403 on approve | status 403 (reproduced with `demo-readonly-token`) | Token lacks `plans:approve` or approver is not in project policy |
+| 403 on audit read ("Token lacks audit:read") | status 403 | Issue a token with `audit:read` |
+| 401 on either call | status 401 | Replace the token |
+
+**Production notes.** Run the audit pull on a schedule, keep the last successful `since`. Stand-in ignored `since` and returned all events, so **dedupe by event** on your side; the real behavior is [not verified]. The spec shows no pagination or event ids. Rate limit 60/min/token. Log counts of events written, not event contents. A file this size is evidence only if you also keep the token scopes used.
+
+**Links.** `POST /v1/plans/{plan_id}/approve`, `GET /v1/audit-events`; [Audit log](/docs/cloud/audit-log).
+
+---
+
+## Back-links to add on each endpoint page
+
+- `POST /v1/projects/{project_id}/plans`: "Used in recipe 1 (gate a deploy) and recipe 2 (retry-safe CI)."
+- `POST /v1/plans/{plan_id}/approve`: "Used in recipes 1, 2 and 3."
+- `GET /v1/audit-events`: "Used in recipe 1 (confirm approval) and recipe 3 (audit evidence)."
+- `docs/cloud/api.md`: replace the endpoints not in the spec (`GET /migrations`, `POST /approvals/{id}`) or confirm they exist.
+
+## Limits and not verified
+
+- All runs were on the stand-in on a local port, not a real API. Real response bodies, rate-limit headers (429), `since` format, event shape and repeat-approve behavior are not verified.
+- Spec gaps: no read-plan call, no webhook, no pagination, no response schemas, no 404 on approve.
+- Customer demand for these jobs is assumed except ticket #9.
