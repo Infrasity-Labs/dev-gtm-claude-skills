@@ -26,4 +26,13 @@ The report is written to `docs-audit/gap-finder-<date>.md`.
 
 ## Use your own data
 
-Replace `docs/` with your docs repo (or give a sitemap URL), export your own search, analytics, feedback and tickets into `data/`, and change the product brief. See the skill page for where to find each export.
+1. Export what you have into a folder, for example `raw/`. Any file names work. See the skill page for where to find each export.
+2. Run `node tools/prepare-data.mjs raw`. It reads the column names of every CSV in the folder, works out which is site search, page analytics, support tickets or page feedback, and writes the four files in `data/`. It tells you what it recognised, what it could not use and what is missing. Nothing leaves your machine, and it has no dependencies.
+3. Replace `docs/` with your docs repo (or tell the skill your sitemap URL), and edit `product-brief.md` for your product.
+4. Open Claude Code in the folder and run the same prompt, changed to name your product.
+
+`raw-exports-example/` has four small exports in common shapes (Google Search Console, GA4, a Zendesk-style ticket export, a feedback export) so you can see step 2 work: `node tools/prepare-data.mjs raw-exports-example`. Run it in a copy of this folder, because it overwrites the files in `data/`.
+
+The skill reads CSV, Markdown and plain text as they are, so step 2 is optional. It makes the counts reliable because every file then has the same columns.
+
+If your support or analytics tool has an MCP server, you can add it to Claude Code (`claude mcp add`) and ask Claude to export the last 30 days into `raw/`.
