@@ -1,0 +1,40 @@
+# Not executed in this audit (no repo, no CI access). Adapt paths to the docs repo.
+name: markdown-export
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci && npm run build
+      - name: Serve the built site
+        run: |
+          npm run start -- -p 3000 &
+          npx --yes wait-on http://localhost:3000/docs/llms.txt
+      - name: Download the served Markdown of every page in the sitemap
+        run: |
+          mkdir -p tmp/served
+          curl -s http://localhost:3000/docs/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' |
+          while read -r url; do
+            rel="${url#https://app.infrasity.com/docs}"; [ -z "$rel" ] && rel=/index
+            mkdir -p "tmp/served$(dirname "$rel")"
+            curl -sf "http://localhost:3000/docs${rel}.md" -o "tmp/served${rel}.md"
+          done
+          curl -s http://localhost:3000/docs/llms.txt -o tmp/llms.txt
+      - name: Convert and check (fails on unresolved components, broken or relative links, entities, lost code fences, missing description)
+        run: node scripts/build-markdown-export.mjs --src tmp/served --out dist/md-export --llms tmp/llms.txt --version "${{ github.sha }}" --lastmod tmp/lastmod.json --strict-front-matter
+      - name: Every HTML page advertises its Markdown twin
+        run: |
+          fail=0
+          for url in $(grep -o '<loc>[^<]*</loc>' dist/md-export/sitemap-md.xml | sed 's/<[^>]*>//g;s/\.md$//;s#/index$##'); do
+            local="http://localhost:3000/docs${url#https://app.infrasity.com/docs}"
+            curl -s "$local" | grep -q 'rel="alternate" type="text/markdown"' || { echo "no alternate link: $url"; fail=1; }
+          done
+          exit $fail
+      - uses: actions/upload-artifact@v4
+        with: { name: md-export, path: dist/md-export }

@@ -1,0 +1,45 @@
+# Candidate queries written from docs vocabulary and common developer phrasing. NOT real searches. No counts.
+pricing
+billing
+cancel subscription
+api key
+rest api
+sdk
+cli
+webhook
+rate limit
+mcp rate limit
+429
+401 unauthorized
+403 forbidden
+connect claude desktop
+cursor mcp
+chatgpt
+citation domains
+citation rate
+share of voice
+geo
+aeo
+llms.txt
+robots.txt gptbot
+agent analytics
+sprint
+cluster
+freshness
+stale content
+connect search console
+ga4
+wordpress
+webflow
+slack alerts
+export csv
+invite team member
+sso
+reddit threads
+listicles
+content gap
+semrush
+ahrefs
+profound
+delete account
+data retention

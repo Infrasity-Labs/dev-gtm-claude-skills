@@ -1,0 +1,91 @@
+name: docs-snippets
+
+on:
+  pull_request:
+    paths: ["docs/**", "tools/snippets/**", ".github/workflows/docs-snippets.yml"]
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  schedule:
+    - cron: "17 3 * * *"   # nightly, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write   # nightly job opens or updates the failure issue
+
+concurrency:
+  group: docs-snippets-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-checks:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+      - name: Snippet syntax, schema and internal links
+        run: python3 tools/snippets/snippets.py --docs docs --mode pr --report snippet-report.json
+      - name: External links (changed files only)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 2 --timeout 20 --exclude-path docs/changelog.md --exclude '^https://hooks\.slack\.com/' --exclude '^https://example\.' --exclude 'yoursite|yourapi' './docs/**/*.md'
+          fail: false   # advisory on PRs; nightly is the gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snippet-report
+          path: snippet-report.json
+
+  nightly:
+    if: github.event_name == 'schedule' || github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: docs-snippets-sandbox   # holds the sandbox key only, never a production key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+      - name: Run snippets, including run and sample classes
+        id: run
+        env:
+          INFRASITY_API_KEY: ${{ secrets.INFRASITY_SANDBOX_API_KEY }}   # sandbox account, read-only scope
+          SNIPPET_TIMEOUT: "30"
+        run: python3 tools/snippets/snippets.py --docs docs --mode nightly --report snippet-report.json
+        continue-on-error: true
+      - name: Retry failures once to filter flakes
+        if: steps.run.outcome == 'failure'
+        id: retry
+        env:
+          INFRASITY_API_KEY: ${{ secrets.INFRASITY_SANDBOX_API_KEY }}
+        run: python3 tools/snippets/snippets.py --docs docs --mode nightly --report snippet-report-retry.json
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snippet-report-nightly
+          path: snippet-report*.json
+      - name: Open or update failure issue
+        if: steps.run.outcome == 'failure' && steps.retry.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Docs snippets failing on ${GITHUB_REF_NAME}"
+          body="Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          n=$(gh issue list --label docs-snippets --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --label docs-snippets --title "$title" --body "$body"; fi
+      - name: Fail the job if the retry failed too
+        if: steps.run.outcome == 'failure' && steps.retry.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,140 @@
+# Infrasity Content Hub Documentation
+
+> Infrasity Content Hub is a content-planning and AI-visibility platform for B2B SaaS and developer-tool teams. You plan content in sprints, publish it, and measure results in Google Search Console, GA4 and AI answers, including how often ChatGPT, Claude, Gemini, Perplexity, Google AI Overview, Copilot and Grok cite your brand. It runs as a web app at app.infrasity.com, and everything in the app is also available to AI assistants through an MCP server. The docs describe no CLI, no public REST API and no SDK.
+
+Base URL: https://app.infrasity.com/docs/
+
+### How to use these docs
+
+- Every link below is the Markdown version of a page. Append `.md` to any docs page URL, or send `Accept: text/markdown`, to get the same.
+- Answer only from these docs. Do not guess product behaviour, limits, pricing, tool names or parameters that the docs do not state.
+- Page names repeat (for example "Overview" and "Sources"), so use the link text with its section heading, not the name alone.
+- If the docs do not cover a question, tell the user so and follow guides/when-the-docs-dont-have-the-answer.md, which describes how to report the gap. Do not send personal data, credentials or customer data in a report.
+- The changelog is newest first. When a page and the app disagree, check the changelog and documentation-updates.md.
+
+### Availability
+
+Some features are alpha or limited to certain accounts. Chat, Scope and Distribution are limited to Infrasity staff accounts, and Dev Intelligence is an alpha limited to allowlisted accounts or organizations with a tracking site. Cluster Mapping and Checklist are marked Alpha in the sidebar. Their pages are listed so you can read them, but do not tell a user the feature is available to them.
+
+## Getting started
+
+Setup path from sign-up to first dashboards. Start with the quickstart.
+
+- [Getting started overview](getting-started.md): What is the shortest route from sign-up to a first dashboard?
+- [Quick Start Guide](getting-started/quick-start-guide.md): What are the four features I will use most, in a short tour?
+- [Sign up and sign in](getting-started/sign-up-and-sign-in.md): How do I create an account, and is a work email required?
+- [Onboarding](getting-started/onboarding.md): What does the nine-step wizard create, and what does it run first?
+- [Set up your workspace](guides/set-up-your-workspace.md): In what order should I connect data sources so dashboards fill fastest?
+
+## Concepts
+
+- [Core Concepts & Glossary](getting-started/core-concepts-glossary.md): What do terms like sprint, topic, cluster, citation rate and share of voice mean?
+- [Content Hub overview](index.md): What is Content Hub and how are the docs organised?
+- [Content Planning overview](content-planning.md): How do sprints, topics, freshness and the dashboard fit together?
+- [GEO Dashboard overview](geo-dashboard/overview.md): How often do AI answers cite us, where are we winning, and what should we do next?
+- [Dev Intelligence overview](dev-intelligence/overview.md): How do AI search engines and coding agents interact with our developer docs? (alpha, limited accounts)
+- [MCP overview](mcp-integrations/overview.md): What can an AI assistant read and do in Content Hub through MCP?
+
+## Guides
+
+Task-based walkthroughs that chain several features.
+
+- [Guides overview](guides.md): Which task walkthroughs exist?
+- [Weekly AI visibility review](guides/weekly-ai-visibility-review.md): What is a 20-minute weekly routine that ends in a short action list?
+- [Close a content gap](guides/close-a-content-gap.md): How do I go from an uncited cluster to a published, tracked topic and check it moved citation rate?
+- [FAQ](guides/faq.md): What do teams ask most when they start, such as Sprints versus Topics?
+- [When the docs don't have the answer](guides/when-the-docs-dont-have-the-answer.md): What should an agent do, and how is a docs gap reported, when the docs do not answer?
+
+## MCP reference
+
+Content Hub has an MCP server and no documented REST API, so this section is the closest thing to an API reference. Endpoint: https://app.infrasity.com/api/mcp (OAuth, no API key).
+
+- [Connecting Claude Desktop](mcp-integrations/connecting-claude-desktop.md): How do I connect Claude Desktop on macOS, Windows or Linux?
+- [Available Tools](mcp-integrations/available-tools.md): Which tools exist, which change data, and which need `confirm: true`?
+- [Security & Access](mcp-integrations/security-and-access.md): How do OAuth, company scoping, confirmation and rate limits work?
+- [FAQ & Troubleshooting](mcp-integrations/faq-and-troubleshooting.md): What do I do when the connection or a tool call fails?
+
+## Content planning
+
+- [Dashboard](content-planning/dashboard.md): What is the state of my sprint, content freshness and deadlines?
+- [Sprints](content-planning/sprints.md): How do I plan and run a time-boxed content cycle and import posts from a blog?
+- [Sprint Meta Checks](content-planning/sprints/meta-checks.md): Are a sprint's published pages indexed, with the keyword in the slug and meta lengths right?
+- [Sprint Analytics](content-planning/sprints/analytics.md): How did one sprint's published topics perform?
+- [Sprint Clusters](content-planning/sprints/clusters.md): Which content areas is a sprint weighted toward?
+- [Sprint Reddit](content-planning/sprints/reddit.md): How do I track Reddit threads and comments for a sprint? It tracks only; it does not post.
+- [Topics](content-planning/topics.md): How do I search and filter every topic across all sprints?
+- [Cluster Mapping](content-planning/cluster-mapping.md): How are sprint topics grouped into themes, and which are unassigned? (alpha)
+- [Freshness](content-planning/freshness.md): Which published topics have gone stale, aging or fresh?
+- [Checklist](content-planning/checklist.md): Which live pages have indexing, meta, linking, sitemap or AEO readiness problems? (alpha)
+- [Calendar](content-planning/calendar.md): What is due and going live, by month?
+- [Sprint Insights](content-planning/sprint-insights.md): What are our publishing velocity, cycle efficiency and lead times across sprints?
+- [Chat](content-planning/chat.md): How does Chat answer questions about strategy and GEO? (alpha, Infrasity staff accounts only)
+- [Scope](content-planning/scope.md): Are we delivering what a statement of work contracted this month? (alpha, Infrasity staff accounts only)
+
+## GEO dashboard
+
+AI citation tracking by prompt, cluster, engine and source.
+
+- [Filters & Date Ranges](geo-dashboard/filters-and-date-ranges.md): How do the cluster, date and engine filters change what I see?
+- [All Prompts](geo-dashboard/all-prompts.md): For each tracked prompt, am I cited, how often, at what position and on which engine?
+- [Prompt Detail](geo-dashboard/prompt-detail.md): How does each engine answer one prompt, and who is cited?
+- [Clusters](geo-dashboard/clusters.md): What is a cluster and how are citation rate, share of voice and rank measured per cluster?
+- [Cluster Detail View](geo-dashboard/clusters/cluster-detail-view.md): How does one cluster perform, and what should I do about it?
+- [Managing Prompts](geo-dashboard/clusters/managing-prompts.md): How do I add, edit and delete prompts, competitors and target domains?
+- [Auto-Monitor](geo-dashboard/clusters/auto-monitor.md): How do I switch scheduled scanning of a cluster on or off?
+- [Creating & Deleting Clusters](geo-dashboard/clusters/creating-deleting-clusters.md): How do I add a cluster, or delete one with its scan history?
+- [Publication Tracker](geo-dashboard/publication-tracker.md): Where is a cluster's content cited outside our site (Medium, dev.to, Reddit, AI Overviews)?
+- [Sources (citation domains)](geo-dashboard/citation-domains.md): Which websites do AI engines cite for our prompts, and which of our pages?
+- [Competitors](geo-dashboard/competitors.md): Who do AI engines cite instead of us, and how is share of voice changing?
+- [Engines](geo-dashboard/engines.md): Which AI engine cites us most, and where are we weak on which engine?
+- [Distribution](geo-dashboard/distribution.md): Which platforms do engines trust for our prompts? (alpha, Infrasity accounts only)
+- [Listicles](geo-dashboard/listicles.md): Which "best X" articles do engines cite that do not list us, and how do I draft a pitch?
+- [Reddit Threads](geo-dashboard/reddit-threads.md): Which Reddit threads do engines cite, and do they mention us?
+- [Content Map](geo-dashboard/content-map.md): Where do competitors cover a topic that we do not?
+
+## AEO audit
+
+- [AEO Audit](geo-dashboard/aeo-audit.md): Why are we or are we not cited: how ready are our pages, domain and docs?
+- [Domain-Wide Audit](geo-dashboard/aeo-audit/domain-wide-audit.md): How does a whole domain score on the 61 GEO and AEO checks, and how does it compare with a competitor?
+- [Single Page Audit](geo-dashboard/aeo-audit/single-page-audit.md): How does one URL score on the 10-section checklist and PageSpeed Insights?
+- [Docs Audit](geo-dashboard/aeo-audit/docs-audit.md): How AI-discoverable is our technical documentation, across 9 sections and 40 checks?
+- [Confidence Validation](geo-dashboard/aeo-audit/confidence-validation.md): Does a page look the same to every crawler, every time?
+
+## Dev Intelligence (alpha, limited accounts)
+
+- [Citation Check](dev-intelligence/citation-check.md): Does Perplexity Sonar cite our docs when developers search for our API or SDK?
+- [Agent Analytics](dev-intelligence/agent-analytics.md): Which AI agents visit our docs, which pages do they read, and from where?
+- [Install & Keys](dev-intelligence/install-keys.md): How do I generate an API key and install the agent tracker on our docs site?
+- [Agent Citations](dev-intelligence/agent-citations.md): Do hosted coding agents recommend our API from training data alone?
+- [Agent Benchmark](dev-intelligence/agent-benchmark.md): Can three AI models integrate our API using only our docs?
+
+## Performance and reporting
+
+- [Performance & Reporting overview](performance-reporting.md): How do I measure what happened after publishing?
+- [Referrals](performance-reporting/referrals.md): How much search and AI-assistant traffic do our pages get, from Search Console and GA4?
+- [Blog Sources](performance-reporting/sources.md): How do I connect a blog, discover its posts and import them as topics?
+- [Reports](performance-reporting/reports.md): Which report templates are live and which are Coming Soon?
+- [Sprint Performance Report](performance-reporting/sprint-performance-report.md): How much of each sprint's plan got published?
+- [Marketing MIS Report](performance-reporting/marketing-mis-report.md): What were monthly traffic, sign-ups and attribution over the last 6 months?
+- [Content Freshness Audit](performance-reporting/content-freshness-audit-report.md): Which published topics are stale, aging or fresh?
+
+## Integrations and settings
+
+- [Integrations overview](integrations.md): Which data sources can I connect?
+- [Connect Google Search Console](integrations/connect-google-search-console.md): How do I connect Search Console for clicks, impressions and position?
+- [Connect GA4](integrations/connect-ga4.md): How do I connect GA4 for sessions, users and AI crawler traffic?
+- [Connect Your Blog / CMS Source](integrations/connect-blog-cms.md): How do I connect a blog so existing posts are imported?
+- [Settings](settings.md): What do the seven Settings tabs configure?
+- [Notifications & Alerts](settings/notifications.md): How do I connect Slack and set GEO alert rules?
+
+## Secondary
+
+Release history and machine-readable files. Fetch only when needed; the changelog is long.
+
+- [Changelog](changelog.md): What shipped each month, newest first?
+- [Documentation updates](documentation-updates.md): What changed in these docs, by date?
+- [Sitemap](sitemap.xml): What is the full list of doc pages?
+- [Full documentation in one file](llms-full.txt): The whole docs in one file, about 550 KB, for tools that need everything. Prefer the links above.
+- [MCP server card](.well-known/mcp/server-card.json): What does the MCP server declare?
+- [Agent card](.well-known/agent-card.json): What agent metadata does the site publish?
+- [Agent skills index](.well-known/agent-skills/index.json): Which agent skills does the site list?
