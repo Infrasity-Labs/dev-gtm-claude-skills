@@ -1,6 +1,6 @@
 # Lattice docs demo (sample data)
 
-A small, made-up docs project to try the Docs Lead skills end to end. Lattice is an invented product. Everything in `docs/` and `data/` is invented, including every number. The three competitor sites in `competitors.md` are real, and the skill opens them live.
+A small, made-up docs project to try the `docs-gap-finder` skill end to end. Lattice is an invented product. Everything in `docs/` and `data/` is invented, including every number. The three competitor sites in `competitors.md` are real, and the skill opens them live.
 
 ## What is in here
 
@@ -27,6 +27,14 @@ A small, made-up docs project to try the Docs Lead skills end to end. Lattice is
        /docs-gap-finder We ship Lattice 1.0 in six weeks. Audit the docs in ./docs against product-brief.md, using the files in ./data and the competitors in competitors.md. Tell me what is missing and why people stall before hello world.
 
 Each skill writes its report into a folder named after its group, such as `docs-audit/`, `quickstarts/` or `changelog/`, with the date in the file name.
+
+## Check your setup
+
+`bash tools/check-demo.sh` runs 15 quick checks on the two stand-ins and the data tool (needs python3 and node). Run it once before you start.
+
+## Connect your tools
+
+To read live data instead of the CSV files, copy `.mcp.json.example` to `.mcp.json`, keep the servers you use, and set the variables it names (`GITHUB_PAT`, `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_CLOUD_PROJECT`). Claude Code asks you to approve project servers the first time. PostHog, Intercom and Algolia sign you in through the browser: run `/mcp` in Claude Code. Then say in your prompt which tool to use, for example "Read the last 30 days of docs search data from Algolia instead of data/docs-search-queries.csv". `CLAUDE.md` in this folder already tells Claude to prefer a connector when one is available.
 
 ## Use your own data
 
