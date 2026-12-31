@@ -1,0 +1,18 @@
+query,searches,result_clicks,zero_results
+lattice install,380,190,0
+rollback,140,70,0
+shadow run,60,30,0
+lock risk,104,52,0
+mysql 8 support,70,35,0
+sqlite,85,42,0
+lattice.yaml reference,79,39,0
+github actions,51,0,51
+docker image,40,0,40
+ci,58,29,0
+dry run,44,0,44
+approval workflow,49,24,0
+audit log export,22,0,22
+baseline existing database,41,20,0
+flyway migrate,27,0,27
+timeout,29,14,0
+lattice.toml,4,2,0

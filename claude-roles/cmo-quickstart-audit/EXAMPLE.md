@@ -1,0 +1,80 @@
+# Example run: Quickstart Audit
+
+A recorded run of `/cmo-quickstart-audit` on a made-up developer tool, Lattice (a database migration CLI). Names and numbers in it are invented. Where it did web research, it used real public pages.
+
+## The request
+
+> Our onboarding is too slow. Users say it takes 25 minutes to reach a first successful migration. Audit the Lattice quickstart and tell me what to fix so we get under 10 minutes.
+
+## The result
+
+# Quickstart audit: Lattice (2026-12-29)
+
+Basis: the quickstart text is FICTIONAL sample data (`quickstart-current.md`). Lattice cannot be run, so this is a desk walkthrough and every timing is an **estimate**. The 25 minute figure comes from the FICTIONAL product brief (user reports), not from a measurement. Peer pages were opened on the run date.
+
+## First success definition
+First success = "one migration applied to a database and `lattice apply` exits successfully". The doc does not define one; I chose this and say so.
+
+## Step-by-step walkthrough table
+| Step | Action | Assumes | Time | Failure risk (visible error or confusion) |
+|---|---|---|---|---|
+| 1 | Install Go 1.21+ | Go toolchain is allowed on the machine | 5 min estimate (0 if installed) | Wrong Go version: build error. A Go install is a surprise for non-Go teams |
+| 2 | Clone and `make build` | git, make, network | 3 min estimate | `make` missing on some machines; compile errors with older Go |
+| 3 | Copy binary to PATH | Knows where PATH dirs are, sudo rights | 1 min estimate | `command not found` after copy |
+| 4 | Write `lattice.yaml` | Reads 48-option reference; picks 5 required keys with no defaults and no example | 6 min estimate | Wrong `dsn` format; wrong `driver` name; unclear `lock_timeout` value |
+| 5 | Create a shadow database by hand | Rights to create a database, knows the connection string | 6 min estimate | Missing privileges; shadow DSN pointing at the real DB (no warning in doc) |
+| 6 | `lattice init` | Config valid | 0.5 min estimate | Config validation error with no pointer to which key |
+| 7 | `lattice new create_users` and write SQL | Knows what SQL to write; no sample given | 3 min estimate | Blank file, user has no example |
+| 8 | `lattice plan` | Shadow DB reachable | 1 min estimate | Connection error; risk report unexplained (no expected output shown) |
+| 9 | `lattice apply` | Plan ok | 1 min estimate | Failure sends user to the FAQ with no hint |
+
+Estimated total: 26.5 min (estimate), close to the reported 25 min, which supports the estimates but does not prove them.
+
+## Moves before first success
+- Commands: 6 (clone/build, copy, init, new, plan, apply). Files to write: 2 (`lattice.yaml`, one SQL file). Accounts: 0. Undefaulted decisions: 5 config keys. External preparation: Go toolchain, a shadow database.
+- Essential: install, one SQL file, plan, apply. Removable: Go install and build (ship a binary), 3 of 5 config keys (default them), manual shadow database (create a temporary one automatically), PATH copy (installer does it).
+
+## Friction test scorecard
+| Test | Result | Evidence |
+|---|---|---|
+| Install in one command | Fail | Steps 1-3 are three actions plus a toolchain |
+| Working default config | Fail | Step 4 lists 5 required keys, no defaults |
+| Sample data included | Fail | Step 7 says "write SQL", no sample |
+| Copy-paste commands | Pass (commands only) | Steps 2, 6, 7, 8, 9 are copy-paste; the config in step 4 has no example |
+| Expected output shown | Fail | No output shown for plan or apply |
+| Error help next to risky steps | Fail | Only a closing line pointing to the FAQ |
+| Link to next step | Fail | The page ends at the troubleshooting line |
+| Version stated | Fail | Go version stated, Lattice version not |
+
+Score: 1 of 8.
+
+## Peer quickstarts (to calibrate, not copied)
+- Atlas, https://atlasgo.io/getting-started (opened): page claims "about 5 minutes". Steps: install with `curl -sSf https://atlasgo.sh | sh`, optional login, write `schema.sql`, set `DATABASE_URL` (a Docker one-liner spins up a local database), run `atlas schema apply`. About 5 moves, and the dev database is created by a command, not by hand.
+- Flyway, https://documentation.red-gate.com/fd/quickstart-command-line-184127576.html (opened): page claims 5 minutes. Steps: install, edit `flyway.toml` (shown in full, using a SQLite file so no server is needed), create `V1__Create_person_table.sql` (content shown), run `flyway migrate`, with expected output printed.
+- The 5 minute figures are the vendors' own claims; I did not time them.
+
+## Prioritised fixes
+| Rank | Fix | Type | Minutes saved (estimate) | Effort |
+|---|---|---|---|---|
+| 1 | Auto-create the shadow database (temporary container or local SQLite) | automate | 6 | High |
+| 2 | Default 4 of the 5 config keys; accept `lattice init --dsn ...` to write the file | default | 6 | Medium |
+| 3 | Ship a prebuilt binary and a one-line installer | remove | 9 | Medium |
+| 4 | Include a sample `create_users.sql` generated by `lattice new --example` | default | 2 | Low |
+| 5 | Show expected output of plan and apply, plus an error hint under each | explain | 1 | Low |
+| 6 | Add a version line and a "next step" link | explain | 0 | Low |
+
+Removing steps (rows 1 to 4) is ranked above explaining (rows 5, 6). Combined saving about 23 min estimate, giving roughly 3 to 4 min.
+
+## Target flow (6 steps, estimates)
+1. `curl -sSf <installer> | sh` (1 min)
+2. `lattice init --dsn "$DATABASE_URL"` writes config with defaults (0.5 min)
+3. `lattice new create_users --example` (0.5 min)
+4. `lattice plan`, shows expected output and a lock-risk summary (1 min)
+5. `lattice apply` (1 min)
+6. Link to the shadow run guide (reading, 0 min to success)
+Total about 4 min estimate; the under 10 minute goal has margin for a slow network.
+
+## Measurement plan
+1. Time to first success, measured by 5 new users on screen share, target median under 10 min.
+2. Drop-off by step if telemetry exists (not known to exist; sample says only 42 of 310 signups activated, 13.5 percent, based on sample data).
+3. Support questions per week mentioning config or shadow database, before and after the change.

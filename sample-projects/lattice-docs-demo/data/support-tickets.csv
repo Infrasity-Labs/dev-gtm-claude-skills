@@ -1,0 +1,19 @@
+id,date,message,page_visited_before
+1,2026-11-03,Quickstart says run lattice init but I get no such flag --driver on 0.9.2,/docs/quickstart
+2,2026-11-04,How do I run this in GitHub Actions? Could not find a page.,(none found)
+3,2026-11-04,Does shadow copy work with MySQL 8.0 on RDS? Docs only mention Postgres.,/docs/mysql
+4,2026-11-06,"Migration timed out after 30s, where do I change the timeout?",/docs/reference/config
+5,2026-11-07,Error E1042 on apply. What does it mean?,/docs/reference/exit-codes
+6,2026-11-08,I already have 200 Flyway migrations. How do I baseline?,/docs/faq
+7,2026-11-09,init created lattice.yaml but the quickstart shows lattice.toml.,/docs/quickstart
+8,2026-11-10,Is there a docker image? Docs say download binary only.,/docs/install
+9,2026-11-11,How do I export the audit log for SOC 2?,/docs/cloud/audit-log
+10,2026-11-12,Rollback ran but left a partial index. Is that expected?,/docs/rollback
+11,2026-11-13,"Quickstart step 3 fails on Apple silicon, wrong binary linked.",/docs/install
+12,2026-11-14,Where do I set DATABASE_URL? Three pages say different things.,/docs/postgres
+13,2026-11-15,How do approvers get notified in Lattice Cloud?,/docs/cloud/approvals
+14,2026-11-16,Can I run lattice against SQLite in production? Beta wording is unclear.,/docs/sqlite
+15,2026-11-17,Upgraded to the 1.0 release candidate and lattice.toml is ignored. Is there an upgrade guide?,/docs/changelog
+16,2026-11-18,GitHub Actions example please. We use setup actions for everything else.,(none found)
+17,2026-11-19,"E1042 again. Searched the docs, nothing.",/docs/reference/exit-codes
+18,2026-11-20,Is MySQL 8 supported? MySQL page says 5.7.,/docs/mysql

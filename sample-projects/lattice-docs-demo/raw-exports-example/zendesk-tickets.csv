@@ -1,0 +1,4 @@
+Id,Subject,Description,Created at,Status
+101,"Docker image?","Hi,
+is there a docker image? the docs say binary only.",2026-11-03 09:12,open
+102,Error E1042,"Apply fails with E1042, nothing in the docs",2026-11-05 14:40,solved

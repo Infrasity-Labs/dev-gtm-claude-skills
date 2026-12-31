@@ -1,0 +1,13 @@
+page,date,rating,comment
+/docs/quickstart,2026-11-02,down,step 2 flag does not exist
+/docs/quickstart,2026-11-05,down,"lattice.toml never created, it made a yaml"
+/docs/quickstart,2026-11-09,up,
+/docs/install,2026-11-10,down,no arm64 mac instructions
+/docs/rollback,2026-11-11,down,left an index behind
+/docs/reference/config,2026-11-13,down,timeout not documented
+/docs/lock-risk,2026-11-14,down,what number is too high?
+/docs/cloud/approvals,2026-11-15,down,how are approvers notified
+/docs/quickstart,2026-11-18,down,"took 30 minutes, got lost at connection string"
+/docs/concepts/shadow-copy,2026-11-20,up,great diagram
+/docs/mysql,2026-11-21,down,is 8.0 supported? this says 5.7
+/docs/sqlite,2026-11-22,down,what does beta mean for production?

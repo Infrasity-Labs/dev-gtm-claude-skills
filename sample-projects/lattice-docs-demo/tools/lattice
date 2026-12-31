@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""A small stand-in for the made-up `lattice` CLI, so the sample project can be run for real.
+It is not the real product (there is none). It reads and writes the same files the docs describe:
+init -> lattice.yaml + migrations/, plan, shadow run, apply, status, version. SQLite only; postgres:// and
+mysql:// URLs are accepted and simulated (no connection is made, output is labelled [simulated]).
+Behaviour follows release/commits.md for 1.0.0-rc1."""
+import os, re, sqlite3, sys, time, glob
+
+VERSION = "1.0.0-rc1"
+
+def die(msg, code=2):
+    print(f"error: {msg}", file=sys.stderr); sys.exit(code)
+
+def load_config():
+    cfg = {"db": os.environ.get("DATABASE_URL", ""), "timeout": "30s", "dir": "migrations"}
+    if os.path.exists("lattice.toml") and not os.path.exists("lattice.yaml"):
+        print("warning: lattice.toml is ignored in 1.0. Run `lattice config migrate`.", file=sys.stderr)
+    if os.path.exists("lattice.yaml"):
+        section = None
+        for line in open("lattice.yaml"):
+            if not line.strip() or line.lstrip().startswith("#"): continue
+            m = re.match(r"^(\w+):\s*(.*)$", line)
+            if m and not line.startswith(" "):
+                section = m.group(1)
+                if m.group(2): 
+                    if section == "db" and not os.environ.get("DATABASE_URL"): cfg["db"] = m.group(2).strip().strip('"')
+                continue
+            m = re.match(r"^\s+(\w+):\s*(.*)$", line)
+            if m and section == "apply" and m.group(1) == "timeout": cfg["timeout"] = m.group(2).strip()
+            if m and section == "migrations" and m.group(1) == "dir": cfg["dir"] = m.group(2).strip()
+    if cfg["db"].startswith("${"): cfg["db"] = os.environ.get("DATABASE_URL", "")
+    return cfg
+
+def migrations(cfg):
+    return sorted(glob.glob(os.path.join(cfg["dir"], "*.sql")))
+
+def connect(cfg):
+    url = cfg["db"]
+    if not url: die("no database. Set DATABASE_URL or db in lattice.yaml (E1001)", 2)
+    if url.startswith(("postgres://", "postgresql://", "mysql://")):
+        return None, True
+    if not url.startswith("sqlite:///"): die(f"unsupported database URL scheme in {url!r} (E1002)", 2)
+    return sqlite3.connect(url[len("sqlite:///"):]), False
+
+def lock_risk(sql):
+    s = sql.upper()
+    if "DROP TABLE" in s or "LOCK TABLE" in s: return 82
+    if "ALTER TABLE" in s: return 54
+    if "CREATE INDEX" in s and "CONCURRENTLY" not in s: return 38
+    return 6
+
+def label(sim): return " [simulated]" if sim else ""
+
+def cmd_init(args):
+    if "--driver" in args: die("unknown flag: --driver (removed in 1.0; the driver comes from the DATABASE_URL scheme)", 2)
+    for a in args:
+        if a.startswith("-"): die(f"unknown flag: {a}", 2)
+    os.makedirs("migrations", exist_ok=True)
+    if os.path.exists("lattice.yaml"): die("lattice.yaml already exists", 2)
+    open("lattice.yaml", "w").write("db: ${DATABASE_URL}\napply:\n  timeout: 30s\nmigrations:\n  dir: migrations\n")
+    print("created lattice.yaml and migrations/")
+
+def cmd_plan(args, shadow=False):
+    cfg = load_config(); db, sim = connect(cfg)
+    files = migrations(cfg)
+    if not files: print("no migrations found in", cfg["dir"]); return
+    applied = set()
+    if db:
+        db.execute("create table if not exists lattice_migrations (name text primary key, applied_at text)")
+        applied = {r[0] for r in db.execute("select name from lattice_migrations")}
+    pending = [f for f in files if os.path.basename(f) not in applied]
+    if not pending: print("plan: nothing to apply"); return
+    sql = "\n".join(open(f).read() for f in pending)
+    risk = max(lock_risk(open(f).read()) for f in pending)
+    level = "high" if risk >= 70 else "medium" if risk >= 30 else "low"
+    stmts = [s for s in sql.split(";") if s.strip()]
+    est = max(1, len(stmts)) * 1
+    if shadow:
+        print(f"shadow run{label(sim)}: copied schema, ran {len(pending)} migration(s)")
+    print(f"plan{label(sim)}: {len(pending)} migration(s), {len(stmts)} statement(s), lock risk {level} ({risk}/100), estimated {est}s")
+    for f in pending: print("  -", os.path.basename(f))
+
+def cmd_apply(args):
+    cfg = load_config(); db, sim = connect(cfg)
+    if os.environ.get("LATTICE_LOCK_HELD") == "1":
+        print("error E1042: the migration lock is held by another session. Wait for it to finish or end that session, then retry.", file=sys.stderr); sys.exit(3)
+    files = migrations(cfg)
+    if sim:
+        print(f"apply [simulated]: {len(files)} migration(s) would run against {cfg['db'].split('://')[0]}"); return
+    db.execute("create table if not exists lattice_migrations (name text primary key, applied_at text)")
+    applied = {r[0] for r in db.execute("select name from lattice_migrations")}
+    n = 0
+    for f in files:
+        name = os.path.basename(f)
+        if name in applied: continue
+        try:
+            db.executescript("BEGIN;" + open(f).read() + ";")
+            db.execute("insert into lattice_migrations values (?, ?)", (name, time.strftime("%Y-%m-%dT%H:%M:%S")))
+            db.commit(); n += 1
+        except sqlite3.Error as e:
+            db.rollback()
+            print(f"error E2001: {name} failed and was rolled back: {e}", file=sys.stderr); sys.exit(1)
+    print(f"{n} migration{'s' if n != 1 else ''} applied" if n else "nothing to apply")
+
+def cmd_status(args):
+    cfg = load_config(); db, sim = connect(cfg)
+    if sim: print("status [simulated]: no connection made"); return
+    db.execute("create table if not exists lattice_migrations (name text primary key, applied_at text)")
+    rows = db.execute("select name, applied_at from lattice_migrations order by name").fetchall()
+    if not rows: print("no migrations applied")
+    for n, t in rows: print(f"applied  {n}  {t}")
+
+def cmd_config(args):
+    if args[:1] != ["migrate"]: die("usage: lattice config migrate", 2)
+    if not os.path.exists("lattice.toml"): die("no lattice.toml to migrate", 2)
+    db = ""
+    for line in open("lattice.toml"):
+        m = re.match(r"\s*url\s*=\s*\"(.*)\"", line)
+        if m: db = m.group(1)
+    open("lattice.yaml", "w").write(f"db: {db or '${DATABASE_URL}'}\napply:\n  timeout: 30s\nmigrations:\n  dir: migrations\n")
+    print("wrote lattice.yaml from lattice.toml")
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] in ("-h", "--help"):
+        print("usage: lattice <init|plan|apply|status|shadow run|config migrate|version>"); return
+    c, rest = a[0], a[1:]
+    if c == "version": print(f"lattice {VERSION} (stand-in)")
+    elif c == "init": cmd_init(rest)
+    elif c == "plan": cmd_plan(rest)
+    elif c == "shadow" and rest[:1] == ["run"]: cmd_plan(rest[1:], shadow=True)
+    elif c == "dry-run":
+        print("warning: `lattice dry-run` is deprecated and will be removed in 1.2. Use `lattice plan`.", file=sys.stderr); cmd_plan(rest)
+    elif c == "apply": cmd_apply(rest)
+    elif c == "status": cmd_status(rest)
+    elif c == "config": cmd_config(rest)
+    else: die(f"unknown command: {c}", 2)
+
+main()

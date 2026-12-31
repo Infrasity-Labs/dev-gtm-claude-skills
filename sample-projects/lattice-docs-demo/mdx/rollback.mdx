@@ -1,0 +1,19 @@
+---
+title: Rollback
+---
+# Rollback
+
+<Callout type="info">Since 1.0.0-rc1, rollback drops partially created indexes.</Callout>
+
+<details>
+<summary>Why did my index stay behind?</summary>
+
+On 0.9.x a failed `CREATE INDEX` could leave a partial index.
+
+</details>
+
+```sql
+DROP INDEX IF EXISTS idx_users_email;
+```
+
+Back to [Run](./run).

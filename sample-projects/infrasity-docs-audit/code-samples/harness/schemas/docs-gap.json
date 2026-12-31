@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "required": ["question"],
+  "additionalProperties": false,
+  "properties": {
+    "question": {"type": "string", "minLength": 8, "maxLength": 500},
+    "searched": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 300}},
+    "agent": {"type": "string", "maxLength": 80},
+    "source_page": {"type": "string", "maxLength": 300},
+    "notes": {"type": "string", "maxLength": 1000}
+  }
+}

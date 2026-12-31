@@ -1,0 +1,19 @@
+id,date,message,page_visited_before
+100,2026-08-06,What does lock risk mean on the plan output?,/docs/lock-risk
+101,2026-08-12,Does shadow copy copy my data?,/docs/concepts/shadow-copy
+102,2026-08-19,Shadow copy needs createdb permission? Not mentioned.,/docs/concepts/shadow-copy
+103,2026-08-25,How to read lock risk 54?,/docs/lock-risk
+104,2026-08-29,Is there a docker image?,/docs/install
+105,2026-09-03,"Shadow copy vs dry run, which one?",/docs/concepts/shadow-copy
+106,2026-09-08,Lock risk number meaning?,/docs/lock-risk
+107,2026-09-11,Shadow copy permissions error on RDS,/docs/concepts/shadow-copy
+108,2026-09-15,Where do I set the timeout?,/docs/reference/config
+109,2026-09-18,Does apply run in a transaction on MySQL?,/docs/mysql
+110,2026-09-22,How do approvals work in Cloud?,/docs/cloud/approvals
+111,2026-09-26,Approvals: who can approve?,/docs/cloud/approvals
+112,2026-10-02,Shadow copy does it lock my prod database?,/docs/concepts/shadow-copy
+113,2026-10-09,"Lock risk is high, what do I do?",/docs/lock-risk
+114,2026-10-14,Timeout setting?,/docs/reference/config
+115,2026-10-21,Is there a docker image?,/docs/install
+116,2026-10-27,GitHub Actions example?,(none found)
+117,2026-10-29,Does shadow copy need createdb?,/docs/concepts/shadow-copy

@@ -1,0 +1,4477 @@
+{
+ "Available Tools": [
+  {
+   "id": "/performance-reporting/reports",
+   "type": "page",
+   "content": "Reports",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/reports"
+  },
+  {
+   "id": "/performance-reporting/reports-2",
+   "content": "<mark>Available</mark> reports",
+   "type": "heading",
+   "url": "/performance-reporting/reports#available-reports"
+  },
+  {
+   "id": "/content-planning/sprints",
+   "type": "page",
+   "content": "Sprints",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints"
+  },
+  {
+   "id": "/content-planning/sprints-97",
+   "content": "<mark>Available</mark>. Covered below.",
+   "type": "text",
+   "url": "/content-planning/sprints#opening-a-sprint"
+  },
+  {
+   "id": "/content-planning/sprints-101",
+   "content": "<mark>Available</mark>. See Analytics.",
+   "type": "text",
+   "url": "/content-planning/sprints#opening-a-sprint"
+  },
+  {
+   "id": "/content-planning/sprints-103",
+   "content": "<mark>Available</mark>. See Clusters.",
+   "type": "text",
+   "url": "/content-planning/sprints#opening-a-sprint"
+  },
+  {
+   "id": "/content-planning/sprints-105",
+   "content": "<mark>Available</mark>. See Reddit.",
+   "type": "text",
+   "url": "/content-planning/sprints#opening-a-sprint"
+  },
+  {
+   "id": "/content-planning/sprints-99",
+   "content": "<mark>Available</mark>. See Meta Checks.",
+   "type": "text",
+   "url": "/content-planning/sprints#opening-a-sprint"
+  },
+  {
+   "id": "/content-planning/sprints-107",
+   "content": "Not <mark>available</mark> yet. Each tab shows a \"coming soon\" message.",
+   "type": "text",
+   "url": "/content-planning/sprints#opening-a-sprint"
+  },
+  {
+   "id": "/content-planning/sprints-122",
+   "content": "Metric cells show `-` while no data is <mark>available</mark>, for example when Search Console or GA4 isn't connected.",
+   "type": "text",
+   "url": "/content-planning/sprints#status-counts-date-range-and-metrics"
+  },
+  {
+   "id": "/settings",
+   "type": "page",
+   "content": "Settings",
+   "breadcrumbs": [
+    "Docs",
+    "Settings"
+   ],
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-45",
+   "content": "A comma-separated text field, prefilled with `Vibe Coding, RAG, Tools, AI`.",
+   "type": "text",
+   "url": "/settings#defaults"
+  },
+  {
+   "id": "/settings-74",
+   "content": "**Products / services / platforms / <mark>tools</mark>**: rows with a name, a type (product, service, platform, tool, or solution), a description, and a URL",
+   "type": "text",
+   "url": "/settings#memory"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary",
+   "type": "page",
+   "content": "Core Concepts & Glossary",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/core-concepts-glossary"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-88",
+   "content": "Model Context Protocol, the open standard that lets AI clients call <mark>tools</mark> on your behalf.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#mcp"
+  },
+  {
+   "id": "/guides/faq",
+   "type": "page",
+   "content": "FAQ",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/faq"
+  },
+  {
+   "id": "/guides/faq-23",
+   "content": "Destructive <mark>tools</mark> require an explicit `confirm: true`, and clients see a destructive hint on those <mark>tools</mark>. See Security and access.",
+   "type": "text",
+   "url": "/guides/faq#can-an-mcp-client-delete-my-data-by-accident"
+  },
+  {
+   "id": "/geo-dashboard/overview",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/overview"
+  },
+  {
+   "id": "/geo-dashboard/overview-29",
+   "content": "Opens Chat, an alpha feature that is only <mark>available</mark> to some accounts.",
+   "type": "text",
+   "url": "/geo-dashboard/overview#header-buttons"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit",
+   "type": "page",
+   "content": "Docs Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-51",
+   "content": "Stable URLs (HTTPS redirect, no redirect chains); no broken internal links; an Agent Skills manifest; an MCP server <mark>available</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#the-nine-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-48",
+   "content": "A Markdown version of pages <mark>available</mark> to agents; pages within a safe size so they are not truncated; docs reachable by AI agents (not behind a login or a JavaScript challenge).",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#the-nine-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-6",
+   "content": "Docs Audit (\"Documentation quality \u00b7 AI-ready\") is the audit tab built for technical documentation, API guides and code examples: the content coding agents and developer-focused AI <mark>tools</mark> rely on most. It runs 40 checks in 9 sections, covering things general marketing-page checks do not, such as Markdown access for agents, an `llms.txt` file, quickstarts, code examples and an MCP server.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/performance-reporting/referrals",
+   "type": "page",
+   "content": "Referrals",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/referrals"
+  },
+  {
+   "id": "/performance-reporting/referrals-27",
+   "content": "**Pages Summary** shows up to eight cards for the selected window and category. A card only appears when its number is <mark>available</mark>.",
+   "type": "text",
+   "url": "/performance-reporting/referrals#pages-summary-and-referrers-summary"
+  },
+  {
+   "id": "/performance-reporting/referrals-80",
+   "content": "If one source fails, a notice appears above the tiles (`GSC: ...` or `GA4: ...`). If neither returns data it says \"No data <mark>available</mark> for this page in the selected range.\"",
+   "type": "text",
+   "url": "/performance-reporting/referrals#page-detail-sheet"
+  },
+  {
+   "id": "/performance-reporting/referrals-73",
+   "content": "**Growth** draws one line per page over the **last 28 days**, using Search Console data only. It works for **Clicks**, **Impressions**, **CTR**, and **Position**. For any other metric it shows \"Growth view is only <mark>available</mark> for Clicks, Impressions, CTR, and Position.\"",
+   "type": "text",
+   "url": "/performance-reporting/referrals#visualize-and-chart"
+  },
+  {
+   "id": "/performance-reporting/referrals-87",
+   "content": "It has no date window of its own: it uses the page's date range and Compare setting, which it prints as \"Window: ... \u2192 ...\". It does have its own **Search model or URL...** box and **Refresh**. If GA4 can't be read, the same **Reconnect GA4** banner appears. With no matching traffic it shows \"No referrer data <mark>available</mark> for this date range.\"",
+   "type": "text",
+   "url": "/performance-reporting/referrals#top-referrers"
+  },
+  {
+   "id": "/content-planning/freshness",
+   "type": "page",
+   "content": "Freshness",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/freshness"
+  },
+  {
+   "id": "/content-planning/freshness-52",
+   "content": "The card or row then shows \"Added to `<sprint>`\" in green. If the company has no other sprint, the dialog says \"No other sprints <mark>available</mark> to move this topic to.\"",
+   "type": "text",
+   "url": "/content-planning/freshness#add-to-sprint"
+  },
+  {
+   "id": "/content-planning/chat",
+   "type": "page",
+   "content": "Chat",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/chat"
+  },
+  {
+   "id": "/content-planning/chat-2",
+   "content": "Chat isn't generally <mark>available</mark>. It's currently switched on only for people signed in with an `infrasity.com` email address. For everyone else, the **Chat** sidebar item is hidden and the page isn't <mark>available</mark>.",
+   "type": "text",
+   "url": "/content-planning/chat"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor",
+   "type": "page",
+   "content": "Auto-Monitor",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/auto-monitor"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-9",
+   "content": "The menu item always shows the action that is <mark>available</mark>. The change takes effect straight away and there is no confirmation step. If it fails, a **That didn't work** dialog explains why.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#turn-auto-monitor-on-or-off"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view",
+   "type": "page",
+   "content": "Cluster Detail View",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/cluster-detail-view"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-49",
+   "content": "Listicle articles cited by engines in this cluster that do not list you, out of all listicles cited. Shows a dash while loading or when it is not <mark>available</mark>. See Listicles.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#kpis"
+  },
+  {
+   "id": "/geo-dashboard/prompt-detail",
+   "type": "page",
+   "content": "Prompt Detail",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Prompt tracking"
+   ],
+   "url": "/geo-dashboard/prompt-detail"
+  },
+  {
+   "id": "/geo-dashboard/prompt-detail-85",
+   "content": "A select with the <mark>available</mark> runs, each as date and rank (for example `Nov 26, 2026, 12:13 AM \u00b7 #1`). It appears when there is more than one run.",
+   "type": "text",
+   "url": "/geo-dashboard/prompt-detail#answer-chat-modal"
+  },
+  {
+   "id": "/geo-dashboard/distribution",
+   "type": "page",
+   "content": "Distribution",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Competition"
+   ],
+   "url": "/geo-dashboard/distribution"
+  },
+  {
+   "id": "/geo-dashboard/distribution-11",
+   "content": "Distribution is currently <mark>available</mark> only to Infrasity accounts (email addresses on the `infrasity.com` domain). For anyone else the sidebar link is hidden and the page returns \"not found\". It is an alpha feature and is not generally <mark>available</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/distribution"
+  },
+  {
+   "id": "/content-planning/sprint-insights",
+   "type": "page",
+   "content": "Sprint Insights",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/sprint-insights"
+  },
+  {
+   "id": "/content-planning/sprint-insights-13",
+   "content": "**Clear** appears once any filter is set and resets them all. If nothing matches, the page shows **No Data <mark>Available</mark>** (\"No sprint data found for the selected filters. Try adjusting your filters or date range.\").",
+   "type": "text",
+   "url": "/content-planning/sprint-insights#header-and-filters"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit",
+   "type": "page",
+   "content": "Domain-Wide Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit-58",
+   "content": "The **overall score** ring with its grade, `N/M checks passed`, the audited URL and, when known, **Run by** the email of the person who ran it. The score is the points earned out of the points <mark>available</mark> across all checks.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit#right-scores"
+  },
+  {
+   "id": "/content-planning/scope",
+   "type": "page",
+   "content": "Scope",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/scope"
+  },
+  {
+   "id": "/content-planning/scope-8",
+   "content": "Scope is an alpha feature and isn't generally <mark>available</mark>. It's currently switched on only for people signed in with an `infrasity.com` email address, on any company they view. For everyone else, the Scope sidebar item is hidden and the page isn't <mark>available</mark>.",
+   "type": "text",
+   "url": "/content-planning/scope"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker",
+   "type": "page",
+   "content": "Publication Tracker",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/publication-tracker"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-67",
+   "content": "Referral visits from Medium and dev.to, read from Google Analytics 4. It shows **Sessions**, **Users** and **Conversions** with a per-platform breakdown, then **Traffic by Article** cards (up to 20, each with sessions, users and a bar). If the referrer URL is missing, a card says `Referrer URL not available`.",
+   "type": "text",
+   "url": "/geo-dashboard/publication-tracker#referral-traffic"
+  },
+  {
+   "id": "/content-planning/sprints/analytics",
+   "type": "page",
+   "content": "Analytics",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints/analytics"
+  },
+  {
+   "id": "/content-planning/sprints/analytics-6",
+   "content": "Opening the tab starts a background refresh of the sprint's Search Console metrics. If the numbers aren't ready, a grey banner explains why (for example \"No comparison metrics <mark>available</mark> yet. Refresh triggered in background.\") with a **Refresh Now** button. Content Hub also retries by itself after about 12 seconds.",
+   "type": "text",
+   "url": "/content-planning/sprints/analytics#loading-and-refreshing"
+  },
+  {
+   "id": "/dev-intelligence/overview",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/overview"
+  },
+  {
+   "id": "/dev-intelligence/overview-4",
+   "content": "Dev Intelligence is in alpha and isn't <mark>available</mark> to every account. You see it if you're an Infrasity account, if your email domain is on the Dev Intelligence allowlist, or if your organization owns a tracking site (a site created from **Install & Keys**). The **Dev Intelligence** link in the sidebar appears only for allowlisted email domains (Infrasity's included). An organization that owns a tracking site can open the page directly without the link. If none of these apply, the page returns \"not found\".",
+   "type": "text",
+   "url": "/dev-intelligence/overview"
+  }
+ ],
+ "Connecting Claude Desktop": [
+  {
+   "id": "/integrations/connect-blog-cms",
+   "type": "page",
+   "content": "Connect Your Blog / CMS Source",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-blog-cms"
+  },
+  {
+   "id": "/integrations/connect-blog-cms-1",
+   "content": "<mark>Connecting</mark>",
+   "type": "heading",
+   "url": "/integrations/connect-blog-cms#connecting"
+  },
+  {
+   "id": "/integrations/connect-blog-cms-4",
+   "content": "After <mark>connecting</mark>",
+   "type": "heading",
+   "url": "/integrations/connect-blog-cms#after-connecting"
+  },
+  {
+   "id": "/integrations/connect-blog-cms-25",
+   "content": "A connected source's discovered posts stay separate from your tracked topics until explicitly imported: <mark>connecting</mark> doesn't automatically create topics on its own. Open a source in Sources to see its posts and their status, then see Importing from Blog to pull posts into a sprint. A source can be turned off with **Disable** on its row.",
+   "type": "text",
+   "url": "/integrations/connect-blog-cms#after-connecting"
+  },
+  {
+   "id": "/integrations/connect-blog-cms-5",
+   "content": "<mark>Connecting</mark> a blog or CMS source lets Content Hub scan and list every post already published there, so your existing content shows up in Sources instead of needing to be added by hand. It's also what powers Importing from Blog: bulk-adding discovered posts into a sprint as topics.",
+   "type": "text",
+   "url": "/integrations/connect-blog-cms"
+  },
+  {
+   "id": "/integrations/connect-ga4",
+   "type": "page",
+   "content": "Connect GA4",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-ga4"
+  },
+  {
+   "id": "/integrations/connect-ga4-1",
+   "content": "<mark>Connecting</mark>",
+   "type": "heading",
+   "url": "/integrations/connect-ga4#connecting"
+  },
+  {
+   "id": "/integrations/connect-ga4-5",
+   "content": "After <mark>connecting</mark>",
+   "type": "heading",
+   "url": "/integrations/connect-ga4#after-connecting"
+  },
+  {
+   "id": "/integrations/connect-ga4-6",
+   "content": "<mark>Connecting</mark> Google Analytics 4 gives Content Hub access to your site's session and user data, the engagement side of Referrals, alongside the search-visibility data pulled in from Google Search Console. It's also the source for splitting traffic by AI crawler (ChatGPT, Gemini, Perplexity) on that same page.",
+   "type": "text",
+   "url": "/integrations/connect-ga4"
+  },
+  {
+   "id": "/integrations/connect-google-search-console",
+   "type": "page",
+   "content": "Connect Google Search Console",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-google-search-console"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-1",
+   "content": "<mark>Connecting</mark>",
+   "type": "heading",
+   "url": "/integrations/connect-google-search-console#connecting"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-4",
+   "content": "After <mark>connecting</mark>",
+   "type": "heading",
+   "url": "/integrations/connect-google-search-console#after-connecting"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-6",
+   "content": "<mark>Connecting</mark> Google Search Console gives Content Hub access to your site's organic search data (clicks, impressions, and average position), so that data can show up on Referrals alongside your AI crawler traffic. Without this connection, Referrals has no search performance to display.",
+   "type": "text",
+   "url": "/integrations/connect-google-search-console"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation",
+   "type": "page",
+   "content": "Confidence Validation",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/confidence-validation"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-22",
+   "content": "**Googlebot**, **<mark>Claude</mark>Bot**, **Browser**",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#what-it-tests"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-54",
+   "content": "**Runs** shows a grid with the user agents as rows (**Googlebot**, **<mark>Claude</mark>Bot**, **Browser**) and the locations as columns (**US-East**, **EU-West**, **AP-South**). Each dot is one request: green means it succeeded, red means it failed. Hover a dot to see its location, user agent, HTTP status, response size in characters and time in milliseconds.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#row-tabs"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-15",
+   "content": "The three \"server locations\" are not separate regions. The requests differ only by a region label in a request header and slightly different timeouts, so they do not test whether your site behaves differently by country. What the panel does reliably test is the difference between crawler identities (Googlebot, <mark>Claude</mark>Bot and a browser) and repeat-request stability.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#run-it"
+  },
+  {
+   "id": "/settings",
+   "type": "page",
+   "content": "Settings",
+   "breadcrumbs": [
+    "Docs",
+    "Settings"
+   ],
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-37",
+   "content": "**Connect <mark>Claude</mark> <mark>Desktop</mark>** (about two minutes): an expandable step-by-step guide that edits the <mark>Claude</mark> <mark>Desktop</mark> config file, with copyable snippets and a **Troubleshooting** section.",
+   "type": "text",
+   "url": "/settings#ai-connections-mcp"
+  },
+  {
+   "id": "/settings-35",
+   "content": "The **<mark>Claude</mark> \u00b7 AI Agents (MCP)** card shows the MCP endpoint URL for your deployment and a status pill: **Online** with the response time in milliseconds, **Checking\u2026**, **Offline**, **Disabled**, or **Unknown**. **Re-check** runs the health check again. If the server cannot be reached, or MCP is not enabled on it, a red notice says so, with **Retry**.",
+   "type": "text",
+   "url": "/settings#ai-connections-mcp"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit",
+   "type": "page",
+   "content": "Single Page Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/single-page-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit-53",
+   "content": "Switch between **<mark>Desktop</mark>** and **Mobile** with the tabs, each showing its score. The card shows:",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/single-page-audit#pagespeed-insights"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit-55",
+   "content": "Six metrics, each rated **Good**, **Needs Work** or **Poor** against thresholds that differ between <mark>desktop</mark> and mobile: **Speed Index**, **First Contentful Paint**, **Largest Contentful Paint**, **Total Blocking Time**, **Cumulative Layout Shift** and **Server Response Time**.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/single-page-audit#pagespeed-insights"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit-51",
+   "content": "Page found in the XML sitemap; sitemap `lastmod` within 6 months; server response under 500 ms; AI crawlers allowed in `robots.txt` (GPTBot, <mark>Claude</mark>Bot, PerplexityBot); page is indexable; AI crawler access not restricted for this URL path; page content readable without JavaScript (server-rendered).",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/single-page-audit#the-ten-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit-52",
+   "content": "After the checklist loads, a **PageSpeed Insights** card (tagged **Live \u00b7 Google**) runs for the same URL. It takes 15 to 30 seconds and shows `Running Desktop & Mobile PageSpeed Insights analysis (15\u201330 seconds)\u2026` while it works. If Google does not answer within 5 minutes the card shows a timeout message you can retry by running the check again.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/single-page-audit#pagespeed-insights"
+  },
+  {
+   "id": "/guides/faq",
+   "type": "page",
+   "content": "FAQ",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/faq"
+  },
+  {
+   "id": "/guides/faq-18",
+   "content": "Each engine retrieves and ranks sources differently. Treat ChatGPT, <mark>Claude</mark>, Gemini, and Perplexity as separate channels.",
+   "type": "text",
+   "url": "/guides/faq#why-do-models-disagree"
+  },
+  {
+   "id": "/geo-dashboard/engines",
+   "type": "page",
+   "content": "Engines",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Competition"
+   ],
+   "url": "/geo-dashboard/engines"
+  },
+  {
+   "id": "/geo-dashboard/engines-0",
+   "content": "Compare how each AI engine (ChatGPT, <mark>Claude</mark>, Gemini, Perplexity) cites you, by cluster, page and prompt.",
+   "type": "text",
+   "url": "/geo-dashboard/engines"
+  },
+  {
+   "id": "/geo-dashboard/engines-43",
+   "content": "One panel per engine that is not **Low data**, titled `Pages ChatGPT cites`, `Pages Claude cites` and so on. Each panel shows:",
+   "type": "text",
+   "url": "/geo-dashboard/engines#pages-each-engine-cites"
+  },
+  {
+   "id": "/geo-dashboard/engines-17",
+   "content": "Every company tracks ChatGPT, <mark>Claude</mark>, Gemini and Perplexity. Google AI Overview, Copilot and Grok are switched on per company by Infrasity. When they are on for yours, they appear as extra chips, cards, columns and filter options everywhere on this page; when they are off, they do not appear at all.",
+   "type": "text",
+   "url": "/geo-dashboard/engines#engine-coverage"
+  },
+  {
+   "id": "/dev-intelligence/overview",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/overview"
+  },
+  {
+   "id": "/dev-intelligence/overview-17",
+   "content": "Has <mark>Claude</mark>, GPT, and Gemini write integration code from your docs and scores it, optionally running the code live",
+   "type": "text",
+   "url": "/dev-intelligence/overview#the-five-tabs"
+  },
+  {
+   "id": "/dev-intelligence/overview-15",
+   "content": "Asks hosted coding agents (<mark>Claude</mark> and GPT) whether they recommend your API from their training data, and grades the result",
+   "type": "text",
+   "url": "/dev-intelligence/overview#the-five-tabs"
+  },
+  {
+   "id": "/content-planning/checklist",
+   "type": "page",
+   "content": "Checklist",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/checklist"
+  },
+  {
+   "id": "/content-planning/checklist-34",
+   "content": "When <mark>connecting</mark> Google, choose an account that's a verified **owner** of the Search Console property. Other roles can't grant the write access the actions above need.",
+   "type": "text",
+   "url": "/content-planning/checklist#indexing"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges",
+   "type": "page",
+   "content": "Filters & Date Ranges",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/filters-and-date-ranges"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-65",
+   "content": "The list shows the engines your company has. Four by default (ChatGPT, <mark>Claude</mark>, Gemini, Perplexity). Google AI Overview, Copilot and Grok appear only for companies that have them switched on.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#engines-filter"
+  },
+  {
+   "id": "/getting-started/onboarding",
+   "type": "page",
+   "content": "Onboarding",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/onboarding"
+  },
+  {
+   "id": "/getting-started/onboarding-10",
+   "content": "The wizard crawls your site and extracts content themes with AI. It shows progress through four stages: **<mark>Connecting</mark> to website**, **Crawling pages & sitemap**, **Extracting page content**, **Analyzing themes with AI**. **\u2190 Back to company info** returns to step 1.",
+   "type": "text",
+   "url": "/getting-started/onboarding#the-nine-steps"
+  },
+  {
+   "id": "/performance-reporting/referrals",
+   "type": "page",
+   "content": "Referrals",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/referrals"
+  },
+  {
+   "id": "/performance-reporting/referrals-86",
+   "content": "Top Referrers lists sessions that came from AI assistants. It matches GA4 session sources containing `chatgpt`, `perplexity`, `claude`, `gemini`, `copilot`, `bard`, `openai`, or `grok`, and groups them under one name per assistant (for example, anything containing `openai` or `gpt` is shown as **ChatGPT**).",
+   "type": "text",
+   "url": "/performance-reporting/referrals#top-referrers"
+  },
+  {
+   "id": "/performance-reporting/referrals-12",
+   "content": "Referrals combines Google Search Console and GA4 into one page. It shows how your pages perform in search (clicks, impressions, CTR, position), how much traffic they receive (sessions, users), and how many sessions arrive from AI assistants such as ChatGPT, Perplexity, <mark>Claude</mark>, and Gemini. Every number can be compared with the previous period of the same length.",
+   "type": "text",
+   "url": "/performance-reporting/referrals"
+  },
+  {
+   "id": "/geo-dashboard/overview",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/overview"
+  },
+  {
+   "id": "/geo-dashboard/overview-47",
+   "content": "By default Content Hub tracks four engines: ChatGPT, <mark>Claude</mark>, Gemini and Perplexity. Google AI Overview, Copilot and Grok exist as additional engines, but they are switched on per company. If your company has them enabled, they appear in the engine filter, in columns and in cards. If not, the page shows four.",
+   "type": "text",
+   "url": "/geo-dashboard/overview#engines"
+  },
+  {
+   "id": "/dev-intelligence/agent-citations",
+   "type": "page",
+   "content": "Agent Citations",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/agent-citations"
+  },
+  {
+   "id": "/dev-intelligence/agent-citations-13",
+   "content": "Click **Run Agent Citation Check**. The tab shows \"Asking <mark>Claude</mark> & GPT 5 prompts each (no docs context)\u2026\". It runs five prompts, one per intent: **Discovery**, **Recommendation**, **Comparison**, **Implementation**, and **Quick Start**, each phrased around your use case. Two agents answer them: a **General Coding Agent** (<mark>Claude</mark>) and a **Developer-Focused Agent** (GPT).",
+   "type": "text",
+   "url": "/dev-intelligence/agent-citations#run-a-check"
+  },
+  {
+   "id": "/dev-intelligence/agent-citations-4",
+   "content": "Agent Citations asks hosted coding agents, <mark>Claude</mark> and GPT through OpenRouter, whether they recommend your API when a developer describes what they need. The agents get no docs context, so the result shows how discoverable your product is from the models' training data. It differs from Citation Check, which tests live search citations of a docs URL.",
+   "type": "text",
+   "url": "/dev-intelligence/agent-citations"
+  },
+  {
+   "id": "/dev-intelligence/agent-benchmark",
+   "type": "page",
+   "content": "Agent Benchmark",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/agent-benchmark"
+  },
+  {
+   "id": "/dev-intelligence/agent-benchmark-6",
+   "content": "Agent Benchmark tests whether your docs are clear enough for AI coding agents to integrate your API with no hand-holding. Content Hub reads your docs, builds a dependency-aware plan of tasks, and has three models write the code for each task: **<mark>Claude</mark> Sonnet 4.5**, **GPT-5.1**, and **Gemini 2.5 Pro**. It scores each model independently. If you provide a test API key, it also runs every model's code live in isolated sandboxes.",
+   "type": "text",
+   "url": "/dev-intelligence/agent-benchmark"
+  }
+ ],
+ "Security & Access": [
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit",
+   "type": "page",
+   "content": "Docs Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-47",
+   "content": "**Agent <mark>Access</mark> <mark>&</mark> Markdown**",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#the-nine-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-6",
+   "content": "Docs Audit (\"Documentation quality \u00b7 AI-ready\") is the audit tab built for technical documentation, API guides and code examples: the content coding agents and developer-focused AI tools rely on most. It runs 40 checks in 9 sections, covering things general marketing-page checks do not, such as Markdown <mark>access</mark> for agents, an `llms.txt` file, quickstarts, code examples and an MCP server.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/integrations/connect-google-search-console",
+   "type": "page",
+   "content": "Connect Google Search Console",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-google-search-console"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-5",
+   "content": "Read and write <mark>access</mark>",
+   "type": "heading",
+   "url": "/integrations/connect-google-search-console#read-and-write-access"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-9",
+   "content": "Use the Google account that has <mark>access</mark> to your Search Console property. When you finish, you are returned to Settings.",
+   "type": "text",
+   "url": "/integrations/connect-google-search-console#connecting"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-20",
+   "content": "Nothing writes to your Search Console property from the default connection. Only the Checklist actions above do, and only after you grant the extra <mark>access</mark> through Checklist.",
+   "type": "text",
+   "url": "/integrations/connect-google-search-console#read-and-write-access"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-14",
+   "content": "Once a site is connected, the **Connect** button becomes **Reconnect**. It clears the locally stored token and site and restarts the Google flow. Use it to switch Google accounts or after <mark>access</mark> has expired.",
+   "type": "text",
+   "url": "/integrations/connect-google-search-console#reconnect"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-19",
+   "content": "If the connection is read-only, these actions tell you the connection needs write <mark>access</mark>, and **Connect Google account** (or **Connect the owner's Google account**) in Checklist restarts the flow with write and Indexing API <mark>access</mark>. On Google's screen, pick a Google account that is a verified owner of the property.",
+   "type": "text",
+   "url": "/integrations/connect-google-search-console#read-and-write-access"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-6",
+   "content": "Connecting Google Search Console gives Content Hub <mark>access</mark> to your site's organic search data (clicks, impressions, and average position), so that data can show up on Referrals alongside your AI crawler traffic. Without this connection, Referrals has no search performance to display.",
+   "type": "text",
+   "url": "/integrations/connect-google-search-console"
+  },
+  {
+   "id": "/guides/faq",
+   "type": "page",
+   "content": "FAQ",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/faq"
+  },
+  {
+   "id": "/guides/faq-23",
+   "content": "Destructive tools require an explicit `confirm: true`, and clients see a destructive hint on those tools. See <mark>Security</mark> and <mark>access</mark>.",
+   "type": "text",
+   "url": "/guides/faq#can-an-mcp-client-delete-my-data-by-accident"
+  },
+  {
+   "id": "/content-planning/checklist",
+   "type": "page",
+   "content": "Checklist",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/checklist"
+  },
+  {
+   "id": "/content-planning/checklist-31",
+   "content": "Connects (or reconnects) Search Console with write and Indexing API <mark>access</mark>.",
+   "type": "text",
+   "url": "/content-planning/checklist#indexing"
+  },
+  {
+   "id": "/content-planning/checklist-34",
+   "content": "When connecting Google, choose an account that's a verified **owner** of the Search Console property. Other roles can't grant the write <mark>access</mark> the actions above need.",
+   "type": "text",
+   "url": "/content-planning/checklist#indexing"
+  },
+  {
+   "id": "/integrations/connect-ga4",
+   "type": "page",
+   "content": "Connect GA4",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-ga4"
+  },
+  {
+   "id": "/integrations/connect-ga4-9",
+   "content": "Use the Google account that has <mark>access</mark> to the GA4 property. When you finish, you are returned to Settings.",
+   "type": "text",
+   "url": "/integrations/connect-ga4#connecting"
+  },
+  {
+   "id": "/integrations/connect-ga4-14",
+   "content": "Once connected, **Connect** becomes **Reconnect**. It clears the locally stored token and property and restarts the Google flow. Use it to switch accounts or after <mark>access</mark> has expired.",
+   "type": "text",
+   "url": "/integrations/connect-ga4#reconnect"
+  },
+  {
+   "id": "/integrations/connect-ga4-13",
+   "content": "If the account lists no properties, for example because it lacks Admin <mark>access</mark> on the property, the row shows \"No GA4 properties found for this account.\" Paste the number into the **GA4 Property ID** field (placeholder `Enter GA4 Property ID (e.g., 123456789)`) and click **Save**.",
+   "type": "text",
+   "url": "/integrations/connect-ga4#no-properties-listed"
+  },
+  {
+   "id": "/integrations/connect-ga4-6",
+   "content": "Connecting Google Analytics 4 gives Content Hub <mark>access</mark> to your site's session and user data, the engagement side of Referrals, alongside the search-visibility data pulled in from Google Search Console. It's also the source for splitting traffic by AI crawler (ChatGPT, Gemini, Perplexity) on that same page.",
+   "type": "text",
+   "url": "/integrations/connect-ga4"
+  },
+  {
+   "id": "/documentation-updates",
+   "type": "page",
+   "content": "Documentation updates",
+   "breadcrumbs": [
+    "Docs"
+   ],
+   "url": "/documentation-updates"
+  },
+  {
+   "id": "/documentation-updates-19",
+   "content": "The integration guides now follow the real connect flows, including blog source auto-detection and the extra <mark>access</mark> that Checklist actions need on Search Console.",
+   "type": "text",
+   "url": "/documentation-updates#updated"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit",
+   "type": "page",
+   "content": "Domain-Wide Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit-71",
+   "content": "Baseline crawlability: `robots.txt` that does not block AI crawlers, an <mark>access</mark>ible XML sitemap, page load time, the `lang` attribute, alt text on 90% of images, a canonical URL, an RSS or Atom feed, semantic HTML5 elements and content velocity (recent sitemap updates).",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit#technical-seo"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit-65",
+   "content": "Whether your site tells AI crawlers what content exists and how it can be used. Checks include AI crawler <mark>access</mark>, `llms.txt` quality, structure and page coverage, an `llms-full.txt` knowledge file, AI content usage signals, a `Sitemap:` line in `robots.txt`, code examples, clean URL slugs, server-side rendering (agent-readable), citation-worthiness and content extractability.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit#geo-readiness"
+  },
+  {
+   "id": "/settings",
+   "type": "page",
+   "content": "Settings",
+   "breadcrumbs": [
+    "Docs",
+    "Settings"
+   ],
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-33",
+   "content": "If no properties are listed, for example because your Google account lacks Admin <mark>access</mark>, the card shows \"No GA4 properties found for this account.\" with a field for a **GA4 Property ID** (placeholder `Enter GA4 Property ID (e.g., 123456789)`) and a **Save** button.",
+   "type": "text",
+   "url": "/settings#api-integrations"
+  },
+  {
+   "id": "/settings-34",
+   "content": "Once connected, either row shows **Reconnect** instead of **Connect**. **Reconnect** clears the locally stored tokens and starts the Google flow again, so use it when <mark>access</mark> has expired or you want to link a different account. For the full walkthroughs, see Connect Google Search Console and Connect GA4.",
+   "type": "text",
+   "url": "/settings#api-integrations"
+  },
+  {
+   "id": "/settings-38",
+   "content": "**Your connections**: a table of connected AI apps with **App**, **Connected**, **Active tokens**, **24h calls**, and **Last used**, and a **Revoke** button per app. It reads \"No AI apps connected yet\" until one connects. A footnote says tokens last 15 minutes and refresh automatically, every tool call is audit-logged, and revoking cuts <mark>access</mark> within seconds.",
+   "type": "text",
+   "url": "/settings#ai-connections-mcp"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit",
+   "type": "page",
+   "content": "Single Page Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/single-page-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit-51",
+   "content": "Page found in the XML sitemap; sitemap `lastmod` within 6 months; server response under 500 ms; AI crawlers allowed in `robots.txt` (GPTBot, ClaudeBot, PerplexityBot); page is indexable; AI crawler <mark>access</mark> not restricted for this URL path; page content readable without JavaScript (server-rendered).",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/single-page-audit#the-ten-sections"
+  },
+  {
+   "id": "/getting-started/quick-start-guide",
+   "type": "page",
+   "content": "Quick Start Guide",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/quick-start-guide"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-25",
+   "content": "Referrals is your SEO and AI traffic dashboard. It pulls data from Google Search Console and GA4 to show clicks, positions, sessions, and, importantly, how often AI crawlers (ChatGPT, Gemini, Perplexity) are visiting your pages. By comparing metrics such as clicks, positions, sessions, and crawler hits against previous time periods, the dashboard helps teams ensure their content remains <mark>access</mark>ible to AI engines while tracking overall organic search health.",
+   "type": "text",
+   "url": "/getting-started/quick-start-guide#2-referrals"
+  }
+ ],
+ "FAQ & Troubleshooting": [
+  {
+   "id": "/guides/faq",
+   "type": "page",
+   "content": "<mark>FAQ</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/faq"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit",
+   "type": "page",
+   "content": "Single Page Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/single-page-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit-35",
+   "content": "**<mark>FAQ</mark> <mark>&</mark> Schema Signals**",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/single-page-audit#the-ten-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit-36",
+   "content": "<mark>FAQ</mark> section with question-phrased H2/H3 headings; JSON-LD Service or ProfessionalService schema; JSON-LD <mark>FAQ</mark>Page schema; meta title that describes the service; canonical URL set correctly.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/single-page-audit#the-ten-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit",
+   "type": "page",
+   "content": "Docs Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-33",
+   "content": "Use cases, tutorials or examples section; code examples; examples in multiple languages; changelog or release notes; <mark>FAQ</mark> or <mark>troubleshooting</mark> section; error messages and status codes documented.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#the-nine-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-16",
+   "content": "**Heuristic probing** of common paths such as `/quickstart`, `/getting-started`, `/api-reference`, `/changelog` and `/faq`.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#how-pages-are-found"
+  },
+  {
+   "id": "/content-planning/sprints/analytics",
+   "type": "page",
+   "content": "Analytics",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints/analytics"
+  },
+  {
+   "id": "/content-planning/sprints/analytics-35",
+   "content": "Strengthen internal links with keyword-rich anchors, add <mark>FAQ</mark> or HowTo schema, expand content depth, and improve page speed.",
+   "type": "text",
+   "url": "/content-planning/sprints/analytics#what-needs-fixing"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit",
+   "type": "page",
+   "content": "Domain-Wide Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit-67",
+   "content": "Machine-readable descriptions of your pages: JSON-LD or microdata, Organization, Article / BlogPosting, <mark>FAQ</mark>Page, Product, HowTo, Review and BreadcrumbList schema, and schema depth (property count and `@id` linking).",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit#structured-data--schema"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit-66",
+   "content": "Whether answer engines can pull a direct answer from your pages: <mark>FAQ</mark> content and <mark>FAQ</mark> depth, question-based H2s, query-answer alignment (question headings paired with answers), direct answer paragraphs and density, a clear value proposition, and complete social preview tags.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit#aeo-readiness"
+  },
+  {
+   "id": "/dev-intelligence/citation-check",
+   "type": "page",
+   "content": "Citation Check",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/citation-check"
+  },
+  {
+   "id": "/dev-intelligence/citation-check-7",
+   "content": "Wait while the tab shows \"Running 5 prompts through Perplexity Sonar\u2026\" with the five prompt intents: Discovery, Integration, Getting Started, <mark>Troubleshooting</mark>, and Comparison.",
+   "type": "text",
+   "url": "/dev-intelligence/citation-check#run-a-check"
+  },
+  {
+   "id": "/settings",
+   "type": "page",
+   "content": "Settings",
+   "breadcrumbs": [
+    "Docs",
+    "Settings"
+   ],
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-37",
+   "content": "**Connect Claude Desktop** (about two minutes): an expandable step-by-step guide that edits the Claude Desktop config file, with copyable snippets and a **<mark>Troubleshooting</mark>** section.",
+   "type": "text",
+   "url": "/settings#ai-connections-mcp"
+  }
+ ],
+ "MCP Integrations": [
+  {
+   "id": "/settings",
+   "type": "page",
+   "content": "Settings",
+   "breadcrumbs": [
+    "Docs",
+    "Settings"
+   ],
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-2",
+   "content": "<mark>Integrations</mark>",
+   "type": "heading",
+   "url": "/settings#integrations"
+  },
+  {
+   "id": "/settings-3",
+   "content": "API <mark>Integrations</mark>",
+   "type": "heading",
+   "url": "/settings#api-integrations"
+  },
+  {
+   "id": "/settings-4",
+   "content": "AI Connections (<mark>MCP</mark>)",
+   "type": "heading",
+   "url": "/settings#ai-connections-mcp"
+  },
+  {
+   "id": "/settings-39",
+   "content": "See <mark>MCP</mark> for what a connected client can do.",
+   "type": "text",
+   "url": "/settings#ai-connections-mcp"
+  },
+  {
+   "id": "/settings-13",
+   "content": "**Team**, **Defaults**, and **Data** show controls, but the buttons on them have no action behind them in the current app. Clicking **Add Member**, **Edit**, **Save Settings**, **Export CSV**, **Import Data**, or **Delete All Data** does nothing. The sections below describe only what is on screen. The Google connections and <mark>MCP</mark> card on **<mark>Integrations</mark>**, and the **Reports**, **Notifications**, and **Memory** tabs, do work.",
+   "type": "text",
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-12",
+   "content": "Settings is where you configure your workspace. It has seven tabs across the top: **Team**, **<mark>Integrations</mark>**, **Defaults**, **Reports**, **Notifications**, **Memory**, and **Data**. Open it from **Settings** at the bottom of the sidebar.",
+   "type": "text",
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-40",
+   "content": "<mark>MCP</mark> is rolled out behind a server flag. When it is off for your deployment, the card shows the pill **Disabled** or the red \"<mark>MCP</mark> feature is not enabled on the server.\" notice.",
+   "type": "text",
+   "url": "/settings#ai-connections-mcp"
+  },
+  {
+   "id": "/settings-35",
+   "content": "The **Claude \u00b7 AI Agents (<mark>MCP</mark>)** card shows the <mark>MCP</mark> endpoint URL for your deployment and a status pill: **Online** with the response time in milliseconds, **Checking\u2026**, **Offline**, **Disabled**, or **Unknown**. **Re-check** runs the health check again. If the server cannot be reached, or <mark>MCP</mark> is not enabled on it, a red notice says so, with **Retry**.",
+   "type": "text",
+   "url": "/settings#ai-connections-mcp"
+  },
+  {
+   "id": "/guides/faq",
+   "type": "page",
+   "content": "FAQ",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/faq"
+  },
+  {
+   "id": "/guides/faq-12",
+   "content": "<mark>MCP</mark>",
+   "type": "heading",
+   "url": "/guides/faq#mcp"
+  },
+  {
+   "id": "/guides/faq-13",
+   "content": "Can an <mark>MCP</mark> client delete my data by accident?",
+   "type": "heading",
+   "url": "/guides/faq#can-an-mcp-client-delete-my-data-by-accident"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary",
+   "type": "page",
+   "content": "Core Concepts & Glossary",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/core-concepts-glossary"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-5",
+   "content": "<mark>MCP</mark>",
+   "type": "heading",
+   "url": "/getting-started/core-concepts-glossary#mcp"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-87",
+   "content": "**<mark>MCP</mark>**",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#mcp"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-90",
+   "content": "An <mark>MCP</mark> tool that changes or deletes data. It requires an explicit `confirm: true` before it runs.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#mcp"
+  },
+  {
+   "id": "/integrations/connect-google-search-console",
+   "type": "page",
+   "content": "Connect Google Search Console",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-google-search-console"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-7",
+   "content": "The connection lives under **Settings \u2192 <mark>Integrations</mark> \u2192 API <mark>Integrations</mark>**, on the **Google Search Console** row.",
+   "type": "text",
+   "url": "/integrations/connect-google-search-console#connecting"
+  },
+  {
+   "id": "/integrations/connect-ga4",
+   "type": "page",
+   "content": "Connect GA4",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-ga4"
+  },
+  {
+   "id": "/integrations/connect-ga4-7",
+   "content": "The connection lives under **Settings \u2192 <mark>Integrations</mark> \u2192 API <mark>Integrations</mark>**, on the **Google Analytics 4** row (\"Website traffic and engagement\").",
+   "type": "text",
+   "url": "/integrations/connect-ga4#connecting"
+  },
+  {
+   "id": "/integrations/connect-ga4-16",
+   "content": "The connection screen only reads your GA4 properties and stores which one to report on. Nothing on the <mark>Integrations</mark> tab writes to your GA4 account.",
+   "type": "text",
+   "url": "/integrations/connect-ga4#after-connecting"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit",
+   "type": "page",
+   "content": "Docs Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-51",
+   "content": "Stable URLs (HTTPS redirect, no redirect chains); no broken internal links; an Agent Skills manifest; an <mark>MCP</mark> server available.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#the-nine-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-6",
+   "content": "Docs Audit (\"Documentation quality \u00b7 AI-ready\") is the audit tab built for technical documentation, API guides and code examples: the content coding agents and developer-focused AI tools rely on most. It runs 40 checks in 9 sections, covering things general marketing-page checks do not, such as Markdown access for agents, an `llms.txt` file, quickstarts, code examples and an <mark>MCP</mark> server.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/documentation-updates",
+   "type": "page",
+   "content": "Documentation updates",
+   "breadcrumbs": [
+    "Docs"
+   ],
+   "url": "/documentation-updates"
+  },
+  {
+   "id": "/documentation-updates-17",
+   "content": "Settings was checked tab by tab. It now documents the Google connect flows, the <mark>MCP</mark> card, the Reports tab, and how **Refresh from site** treats Org Memory, and it states which tabs have no working actions.",
+   "type": "text",
+   "url": "/documentation-updates#updated"
+  },
+  {
+   "id": "/content-planning/topics",
+   "type": "page",
+   "content": "Topics",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/topics"
+  },
+  {
+   "id": "/content-planning/topics-54",
+   "content": "**MSV**, **GSC Clicks**, **GSC Impressions**, and **GA4 Sessions** show `0` both when the value really is zero and when nothing has been fetched yet, for example if Search Console or GA4 isn't connected. Check your <mark>integrations</mark> before treating a `0` as final.",
+   "type": "text",
+   "url": "/content-planning/topics#columns"
+  },
+  {
+   "id": "/guides/when-the-docs-dont-have-the-answer",
+   "type": "page",
+   "content": "When the docs don't have the answer",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/when-the-docs-dont-have-the-answer"
+  },
+  {
+   "id": "/guides/when-the-docs-dont-have-the-answer-5",
+   "content": "AI agents that read these docs sometimes get questions the docs do not answer. A guess is worse than no answer: it can invent a setting, a limit or an <mark>MCP</mark> tool that does not exist. This page describes what agents do instead, and what happens after they report a gap.",
+   "type": "text",
+   "url": "/guides/when-the-docs-dont-have-the-answer"
+  }
+ ],
+ "Changelog": [
+  {
+   "id": "/documentation-updates",
+   "type": "page",
+   "content": "Documentation updates",
+   "breadcrumbs": [
+    "Docs"
+   ],
+   "url": "/documentation-updates"
+  },
+  {
+   "id": "/documentation-updates-5",
+   "content": "This page lists changes to these docs. For product releases, see the <mark>changelog</mark>.",
+   "type": "text",
+   "url": "/documentation-updates"
+  },
+  {
+   "id": "/documentation-updates-0",
+   "content": "What changed in this documentation, listed by date. For product releases, see the <mark>changelog</mark>.",
+   "type": "text",
+   "url": "/documentation-updates"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit",
+   "type": "page",
+   "content": "Docs Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-16",
+   "content": "**Heuristic probing** of common paths such as `/quickstart`, `/getting-started`, `/api-reference`, `/changelog` and `/faq`.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#how-pages-are-found"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-33",
+   "content": "Use cases, tutorials or examples section; code examples; examples in multiple languages; <mark>changelog</mark> or release notes; FAQ or troubleshooting section; error messages and status codes documented.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#the-nine-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit",
+   "type": "page",
+   "content": "Single Page Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/single-page-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit-48",
+   "content": "Content reviewed or updated at least every 6 months; a visible \"last updated\" date; outdated stats, prices or claims removed (manual); <mark>changelog</mark> or version history for product pages.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/single-page-audit#the-ten-sections"
+  }
+ ],
+ "Core Concepts": [
+  {
+   "id": "/getting-started/core-concepts-glossary",
+   "type": "page",
+   "content": "<mark>Core</mark> <mark>Concepts</mark> & Glossary",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/core-concepts-glossary"
+  },
+  {
+   "id": "/getting-started/quick-start-guide",
+   "type": "page",
+   "content": "Quick Start Guide",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/quick-start-guide"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-18",
+   "content": "**Topic Title & Focused Keyword**: the <mark>core</mark> subject and primary SEO keyword.",
+   "type": "text",
+   "url": "/getting-started/quick-start-guide#adding-a-topic"
+  }
+ ],
+ "Quick Start Guide": [
+  {
+   "id": "/getting-started/quick-start-guide",
+   "type": "page",
+   "content": "<mark>Quick</mark> <mark>Start</mark> <mark>Guide</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/quick-start-guide"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-31",
+   "content": "**Strongest cluster**, **Needs the most work**, and **Biggest content gap**: the cluster with the highest citation rate, the one with the lowest, and the topic where others are cited instead of you. <mark>Start</mark> from the gap.",
+   "type": "text",
+   "url": "/getting-started/quick-start-guide#3-geo-overview"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges",
+   "type": "page",
+   "content": "Filters & Date Ranges",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/filters-and-date-ranges"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-4",
+   "content": "<mark>Quick</mark> ranges",
+   "type": "heading",
+   "url": "/geo-dashboard/filters-and-date-ranges#quick-ranges"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-42",
+   "content": "<mark>Quick</mark> range",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#quick-ranges"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-41",
+   "content": "The left column lists <mark>quick</mark> ranges. Clicking one applies it immediately.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#quick-ranges"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-54",
+   "content": "The footer shows the <mark>start</mark> and end dates and a count such as \"7 days \u00b7 3 with scans\".",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#custom-range"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-35",
+   "content": "Filters belong to the page you are on. When you open another GEO page it <mark>start</mark>s again from **All clusters**, **Last 7 days** and all engines. Set the filters again after you navigate.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#pages-that-use-the-filter-bar"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-53",
+   "content": "Click a <mark>start</mark> day, then an end day. While you choose the end day, the range highlights under your pointer and the footer says \"Now pick the end day\". If you click the end before the <mark>start</mark>, the two are swapped.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#custom-range"
+  },
+  {
+   "id": "/content-planning/sprints",
+   "type": "page",
+   "content": "Sprints",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints"
+  },
+  {
+   "id": "/content-planning/sprints-25",
+   "content": "If you're new to Content Hub, read the <mark>Quick</mark> <mark>Start</mark> <mark>Guide</mark> first.",
+   "type": "text",
+   "url": "/content-planning/sprints"
+  },
+  {
+   "id": "/content-planning/sprints-62",
+   "content": "The sprint hasn't <mark>start</mark>ed yet.",
+   "type": "text",
+   "url": "/content-planning/sprints#sprint-status"
+  },
+  {
+   "id": "/content-planning/sprints-88",
+   "content": "**<mark>Start</mark> Date** and **End Date**",
+   "type": "text",
+   "url": "/content-planning/sprints#creating-a-sprint"
+  },
+  {
+   "id": "/content-planning/sprints-60",
+   "content": "Today falls between the sprint's <mark>start</mark> and end dates.",
+   "type": "text",
+   "url": "/content-planning/sprints#sprint-status"
+  },
+  {
+   "id": "/content-planning/sprints-73",
+   "content": "The dialog says so and offers **Connect Slack**, which <mark>start</mark>s the Slack authorization.",
+   "type": "text",
+   "url": "/content-planning/sprints#slack-alerts-channel"
+  },
+  {
+   "id": "/content-planning/sprints-207",
+   "content": "**<mark>Quick</mark> Actions**: **Update dates** and **Assign author**, both of which open the edit panel.",
+   "type": "text",
+   "url": "/content-planning/sprints#editing-a-topic"
+  },
+  {
+   "id": "/content-planning/sprints-29",
+   "content": "<mark>Quick</mark> links to external planning docs (content calendars, SEO reports, project trackers) pinned above the sprint cards. Click **Add Link** to open **Add External Link**:",
+   "type": "text",
+   "url": "/content-planning/sprints#trackers-row"
+  },
+  {
+   "id": "/content-planning/sprints-89",
+   "content": "Required. **End Date** must be after **<mark>Start</mark> Date**, otherwise the form shows \"End date must be after <mark>start</mark> date\". They decide the sprint's status pill, and the sprint's dates drive the Dashboard's current-sprint choice.",
+   "type": "text",
+   "url": "/content-planning/sprints#creating-a-sprint"
+  },
+  {
+   "id": "/getting-started/onboarding",
+   "type": "page",
+   "content": "Onboarding",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/onboarding"
+  },
+  {
+   "id": "/getting-started/onboarding-38",
+   "content": "**<mark>Start</mark> scan**",
+   "type": "text",
+   "url": "/getting-started/onboarding#resume-and-progress-widgets"
+  },
+  {
+   "id": "/getting-started/onboarding-27",
+   "content": "Only a <mark>quick</mark> sample is evaluated inside the wizard. The full run across all engines continues in the background, so the cluster page can look sparse for a short while after you finish. See Clusters and the GEO Overview.",
+   "type": "text",
+   "url": "/getting-started/onboarding#the-nine-steps"
+  },
+  {
+   "id": "/getting-started/onboarding-29",
+   "content": "The server records your step when you complete steps 1 to 4, so a reopened session resumes at the **Analyzing Website**, **Select Themes**, **Generating Clusters**, or **Cluster Dashboard** step. Steps 6 to 8 are a <mark>guide</mark>d walk-through of the results and are not saved separately: if you leave during one of them, you come back to **Cluster Dashboard**. Finishing step 9 marks the session complete.",
+   "type": "text",
+   "url": "/getting-started/onboarding#progress-is-saved-and-resumable"
+  },
+  {
+   "id": "/getting-started/onboarding-32",
+   "content": "**Dashboard checklist**: Content Hub pages show **Getting <mark>Start</mark>ed with AI Visibility** above the page content, with a progress bar and `N of 5 completed`. It lists five items, each expandable with a short description and an action button that opens `/onboarding`:",
+   "type": "text",
+   "url": "/getting-started/onboarding#resume-and-progress-widgets"
+  },
+  {
+   "id": "/getting-started/onboarding-31",
+   "content": "**Sidebar widget**: a **Getting <mark>Start</mark>ed** card with `N of 9` and a green progress bar sits under the sidebar header. Click it to reopen `/onboarding`. The small close button on the card hides it until you reload. It is not shown when the sidebar is collapsed, and when you are viewing a different company's workspace.",
+   "type": "text",
+   "url": "/getting-started/onboarding#resume-and-progress-widgets"
+  },
+  {
+   "id": "/getting-started/onboarding-25",
+   "content": "**All prompts overview** shows a citation rate, a cited count, and a not-cited count for the evaluated prompts, with a table of **Prompt**, **Cluster**, and **Cited** (a check mark or a cross). The <mark>quick</mark> evaluation covers the first cluster only, and a note says the full results across every AI engine are generated in the background. Click **Finish Setup**.",
+   "type": "text",
+   "url": "/getting-started/onboarding#the-nine-steps"
+  },
+  {
+   "id": "/getting-started/onboarding-21",
+   "content": "The wizard creates one cluster per selected theme, generates search prompts for each, sets up tracking, and activates monitoring. It shows four stages: **Creating cluster configurations**, **Generating search prompts with AI**, **Setting up tracking targets**, **Activating monitoring**. When it finishes, it also <mark>start</mark>s a full evaluation across the GEO engines in the background. **\u2190 Back to themes** returns to step 3.",
+   "type": "text",
+   "url": "/getting-started/onboarding#the-nine-steps"
+  },
+  {
+   "id": "/getting-started/onboarding-22",
+   "content": "**Your first results are in.** The wizard runs a <mark>quick</mark> evaluation on the prompts of the first cluster and shows `prompts`, `cited`, and `not cited` counts. Each prompt gets a card with a **Cited** or **Not cited** tag, an answer snippet, the domains cited in that answer, and the model that answered. The loading text says this takes about 30 seconds. If the <mark>quick</mark> evaluation fails, an error is shown with \"Full results will still appear on the dashboard.\" Click **Next: Add Competitors** when it finishes.",
+   "type": "text",
+   "url": "/getting-started/onboarding#the-nine-steps"
+  },
+  {
+   "id": "/documentation-updates",
+   "type": "page",
+   "content": "Documentation updates",
+   "breadcrumbs": [
+    "Docs"
+   ],
+   "url": "/documentation-updates"
+  },
+  {
+   "id": "/documentation-updates-16",
+   "content": "<mark>Quick</mark> <mark>Start</mark> <mark>Guide</mark>, the <mark>guide</mark>s, and the glossary now use the current labels, such as **Biggest content gap** and **Top Referrers**, and the three freshness bands.",
+   "type": "text",
+   "url": "/documentation-updates#updated"
+  },
+  {
+   "id": "/documentation-updates-8",
+   "content": "Onboarding: the nine-step setup wizard, how progress is saved, and the Getting <mark>Start</mark>ed widgets.",
+   "type": "text",
+   "url": "/documentation-updates#new-pages"
+  },
+  {
+   "id": "/documentation-updates-19",
+   "content": "The integration <mark>guide</mark>s now follow the real connect flows, including blog source auto-detection and the extra access that Checklist actions need on Search Console.",
+   "type": "text",
+   "url": "/documentation-updates#updated"
+  },
+  {
+   "id": "/content-planning/dashboard",
+   "type": "page",
+   "content": "Dashboard",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/dashboard"
+  },
+  {
+   "id": "/content-planning/dashboard-12",
+   "content": "If there are no <mark>start</mark>ed sprints, the sprint with the latest <mark>start</mark> date.",
+   "type": "text",
+   "url": "/content-planning/dashboard#which-sprint-the-dashboard-uses"
+  },
+  {
+   "id": "/content-planning/dashboard-38",
+   "content": "The sprint name and <mark>start</mark> month.",
+   "type": "text",
+   "url": "/content-planning/dashboard#current-sprint"
+  },
+  {
+   "id": "/content-planning/dashboard-10",
+   "content": "The sprint whose <mark>start</mark> and end dates include today.",
+   "type": "text",
+   "url": "/content-planning/dashboard#which-sprint-the-dashboard-uses"
+  },
+  {
+   "id": "/content-planning/dashboard-11",
+   "content": "If there isn't one, the most recent sprint that has already <mark>start</mark>ed.",
+   "type": "text",
+   "url": "/content-planning/dashboard#which-sprint-the-dashboard-uses"
+  },
+  {
+   "id": "/content-planning/dashboard-25",
+   "content": "Google Search Console clicks, summed across the published topics of the sprint that **<mark>start</mark>ed last calendar month**. Subtitle: \"GSC clicks from `<sprint name>`\", or \"No sprint found for last month\".",
+   "type": "text",
+   "url": "/content-planning/dashboard#kpi-cards"
+  },
+  {
+   "id": "/content-planning/scope",
+   "type": "page",
+   "content": "Scope",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/scope"
+  },
+  {
+   "id": "/content-planning/scope-19",
+   "content": "A **Delivered / In pipeline / Not <mark>start</mark>ed** breakdown.",
+   "type": "text",
+   "url": "/content-planning/scope#scope-lines"
+  },
+  {
+   "id": "/content-planning/scope-40",
+   "content": "**Effective from**: the date the quota <mark>start</mark>s applying.",
+   "type": "text",
+   "url": "/content-planning/scope#editing-scope"
+  },
+  {
+   "id": "/content-planning/scope-12",
+   "content": "**In pipeline**: work that's <mark>start</mark>ed but not yet delivered, split into *in review* and *in progress*.",
+   "type": "text",
+   "url": "/content-planning/scope#summary-cards"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor",
+   "type": "page",
+   "content": "Auto-Monitor",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/auto-monitor"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-7",
+   "content": "**Turn Auto-monitor on** to <mark>start</mark> scanning.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#turn-auto-monitor-on-or-off"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-5",
+   "content": "A new cluster <mark>start</mark>s with Auto-monitor off.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-20",
+   "content": "Turning Auto-monitor on only switches the setting; it does not <mark>start</mark> a scan. New numbers appear after the next scheduled scan, and until then a cluster with no earlier answers shows none. The Overview shows the date of the last scan, and flags **No recent scan** if it was more than 5 days ago.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#limits-and-prerequisites"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit",
+   "type": "page",
+   "content": "Docs Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-30",
+   "content": "Introduction or overview page with real content; <mark>Quick</mark><mark>start</mark> or Getting <mark>Start</mark>ed page with actionable steps; API Reference section; sidebar or navigation menu; breadcrumb navigation; search.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#the-nine-sections"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-16",
+   "content": "**Heuristic probing** of common paths such as `/quickstart`, `/getting-started`, `/api-reference`, `/changelog` and `/faq`.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#how-pages-are-found"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-6",
+   "content": "Docs Audit (\"Documentation quality \u00b7 AI-ready\") is the audit tab built for technical documentation, API <mark>guide</mark>s and code examples: the content coding agents and developer-focused AI tools rely on most. It runs 40 checks in 9 sections, covering things general marketing-page checks do not, such as Markdown access for agents, an `llms.txt` file, <mark>quick</mark><mark>start</mark>s, code examples and an MCP server.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-36",
+   "content": "The intro explains what the product is and who it is for; the <mark>quick</mark><mark>start</mark> gets a user to a working state; sampled docs have enough depth (not stubs).",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#the-nine-sections"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view",
+   "type": "page",
+   "content": "Cluster Detail View",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/cluster-detail-view"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-35",
+   "content": "<mark>Start</mark>s or stops scanning the cluster. See Auto-Monitor.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#actions-menu"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-85",
+   "content": "**Missing**: \"N prompts never cite you\". <mark>Start</mark> with the one with the most prompts checked.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#next-for-this-cluster"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-88",
+   "content": "With no answers at all, the page shows a **Not tracked yet** panel listing the prompts, each with a **Not scanned yet** or **Tracking off** chip. If the cluster has prompts and tracking is off, a **Turn tracking on** button <mark>start</mark>s scanning. If it has no prompts, the panel says there is nothing to scan; add prompts first.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#clusters-that-are-not-tracked"
+  },
+  {
+   "id": "/geo-dashboard/overview",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/overview"
+  },
+  {
+   "id": "/geo-dashboard/overview-135",
+   "content": "A content suggestion, for example a pricing <mark>guide</mark>, ROI framework, how-to or buyer <mark>guide</mark>",
+   "type": "text",
+   "url": "/geo-dashboard/overview#do-these-next"
+  },
+  {
+   "id": "/geo-dashboard/overview-42",
+   "content": "**Last 7 days**: the date range. Choose a <mark>quick</mark> range or a custom one.",
+   "type": "text",
+   "url": "/geo-dashboard/overview#filter-bar"
+  },
+  {
+   "id": "/geo-dashboard/distribution",
+   "type": "page",
+   "content": "Distribution",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Competition"
+   ],
+   "url": "/geo-dashboard/distribution"
+  },
+  {
+   "id": "/geo-dashboard/distribution-19",
+   "content": "Choose from the **Sprint** dropdown. It <mark>start</mark>s on your most recent sprint.",
+   "type": "text",
+   "url": "/geo-dashboard/distribution#scan-a-topic"
+  },
+  {
+   "id": "/integrations/connect-blog-cms",
+   "type": "page",
+   "content": "Connect Your Blog / CMS Source",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-blog-cms"
+  },
+  {
+   "id": "/integrations/connect-blog-cms-13",
+   "content": "Sync only when you <mark>start</mark> it yourself. This is the default.",
+   "type": "text",
+   "url": "/integrations/connect-blog-cms#connecting"
+  },
+  {
+   "id": "/guides/faq",
+   "type": "page",
+   "content": "FAQ",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/faq"
+  },
+  {
+   "id": "/guides/faq-0",
+   "content": "Short answers to the questions teams ask most when they <mark>start</mark> using Content Hub.",
+   "type": "text",
+   "url": "/guides/faq"
+  },
+  {
+   "id": "/getting-started",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started"
+  },
+  {
+   "id": "/getting-started-0",
+   "content": "<mark>Start</mark> here: sign up, set up your workspace, and learn the vocabulary behind Content Hub.",
+   "type": "text",
+   "url": "/getting-started"
+  },
+  {
+   "id": "/getting-started-1",
+   "content": "New to Content Hub? Sign up, run Onboarding to create your workspace and first clusters, then take the <mark>quick</mark><mark>start</mark> for a ten-minute tour of the four features you will use most. Use the glossary whenever a term is unfamiliar.",
+   "type": "text",
+   "url": "/getting-started"
+  },
+  {
+   "id": "/guides",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides"
+  },
+  {
+   "id": "/guides-1",
+   "content": "Each <mark>guide</mark> chains several features into one workflow, so you can follow it from the first click to the result.",
+   "type": "text",
+   "url": "/guides"
+  },
+  {
+   "id": "/integrations",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations"
+  },
+  {
+   "id": "/integrations-1",
+   "content": "Dashboards fill with real numbers once your accounts are linked. Each <mark>guide</mark> below walks through one connection step by step.",
+   "type": "text",
+   "url": "/integrations"
+  },
+  {
+   "id": "/geo-dashboard/clusters",
+   "type": "page",
+   "content": "Clusters",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters-33",
+   "content": "A new cluster <mark>start</mark>s with no prompts and Auto-monitor off. Add prompts and turn Auto-monitor on before expecting any numbers.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters#where-clusters-come-from"
+  },
+  {
+   "id": "/integrations/connect-ga4",
+   "type": "page",
+   "content": "Connect GA4",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-ga4"
+  },
+  {
+   "id": "/integrations/connect-ga4-8",
+   "content": "The row shows **Not Connected** until you link an account. Click **Connect** to <mark>start</mark> Google OAuth.",
+   "type": "text",
+   "url": "/integrations/connect-ga4#connecting"
+  },
+  {
+   "id": "/integrations/connect-google-search-console",
+   "type": "page",
+   "content": "Connect Google Search Console",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations/connect-google-search-console"
+  },
+  {
+   "id": "/integrations/connect-google-search-console-8",
+   "content": "The row shows **Not Connected** until you link an account. Click **Connect** to <mark>start</mark> Google OAuth.",
+   "type": "text",
+   "url": "/integrations/connect-google-search-console#connecting"
+  },
+  {
+   "id": "/guides/close-a-content-gap",
+   "type": "page",
+   "content": "Close a content gap",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/close-a-content-gap"
+  },
+  {
+   "id": "/guides/close-a-content-gap-1",
+   "content": "A content gap is a topic where AI models rarely or never cite you. This <mark>guide</mark> follows one gap from discovery to verification.",
+   "type": "text",
+   "url": "/guides/close-a-content-gap"
+  },
+  {
+   "id": "/guides/close-a-content-gap-6",
+   "content": "From a prompt's page, **Add to sprint** or **Create brief** <mark>start</mark>s the work. Otherwise create the topic with **Add Topic**. Set the focused keyword, priority, and write-up timeline, and attach the brief and outline links. See Sprints.",
+   "type": "text",
+   "url": "/guides/close-a-content-gap"
+  },
+  {
+   "id": "/guides/close-a-content-gap-2",
+   "content": "<mark>Start</mark> from the **Biggest content gap** card on the Overview, or open a cluster's detail view directly. On the cluster page, the **Prompt health** bar shows how many prompts are **Never cited** or **Dropped**.",
+   "type": "text",
+   "url": "/guides/close-a-content-gap"
+  },
+  {
+   "id": "/settings",
+   "type": "page",
+   "content": "Settings",
+   "breadcrumbs": [
+    "Docs",
+    "Settings"
+   ],
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-37",
+   "content": "**Connect Claude Desktop** (about two minutes): an expandable step-by-step <mark>guide</mark> that edits the Claude Desktop config file, with copyable snippets and a **Troubleshooting** section.",
+   "type": "text",
+   "url": "/settings#ai-connections-mcp"
+  },
+  {
+   "id": "/settings-65",
+   "content": "**Custom Page Groups** are extra rows that appear in the report's \"Product Traffic\" section. Each has a group name and its paths. **Add custom page group** adds a row, and the trash icon removes one. Rows without a name are dropped on save. Click **Save Configuration**; a green **\u2713 Saved** confirms it. The prefilled values are the <mark>start</mark>ing values shown in each field.",
+   "type": "text",
+   "url": "/settings#marketing-mis-configuration"
+  },
+  {
+   "id": "/settings-34",
+   "content": "Once connected, either row shows **Reconnect** instead of **Connect**. **Reconnect** clears the locally stored tokens and <mark>start</mark>s the Google flow again, so use it when access has expired or you want to link a different account. For the full walkthroughs, see Connect Google Search Console and Connect GA4.",
+   "type": "text",
+   "url": "/settings#api-integrations"
+  },
+  {
+   "id": "/",
+   "type": "page",
+   "content": "Infrasity Content Hub",
+   "breadcrumbs": [
+    "Docs"
+   ],
+   "url": "/"
+  },
+  {
+   "id": "/-8",
+   "content": "Create your first sprint and add your initial topics, or connect your blog to <mark>start</mark> tracking what you already published.",
+   "type": "text",
+   "url": "/#who-its-for"
+  },
+  {
+   "id": "/dev-intelligence/citation-check",
+   "type": "page",
+   "content": "Citation Check",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/citation-check"
+  },
+  {
+   "id": "/dev-intelligence/citation-check-7",
+   "content": "Wait while the tab shows \"Running 5 prompts through Perplexity Sonar\u2026\" with the five prompt intents: Discovery, Integration, Getting <mark>Start</mark>ed, Troubleshooting, and Comparison.",
+   "type": "text",
+   "url": "/dev-intelligence/citation-check#run-a-check"
+  },
+  {
+   "id": "/performance-reporting/reports",
+   "type": "page",
+   "content": "Reports",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/reports"
+  },
+  {
+   "id": "/performance-reporting/reports-4",
+   "content": "Reports is a template gallery. The page is headed \"Choose a report template to get <mark>start</mark>ed\". Three templates are live and open a report. The rest are labelled **Coming Soon**.",
+   "type": "text",
+   "url": "/performance-reporting/reports"
+  },
+  {
+   "id": "/dev-intelligence/agent-citations",
+   "type": "page",
+   "content": "Agent Citations",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/agent-citations"
+  },
+  {
+   "id": "/dev-intelligence/agent-citations-13",
+   "content": "Click **Run Agent Citation Check**. The tab shows \"Asking Claude & GPT 5 prompts each (no docs context)\u2026\". It runs five prompts, one per intent: **Discovery**, **Recommendation**, **Comparison**, **Implementation**, and **<mark>Quick</mark> <mark>Start</mark>**, each phrased around your use case. Two agents answer them: a **General Coding Agent** (Claude) and a **Developer-Focused Agent** (GPT).",
+   "type": "text",
+   "url": "/dev-intelligence/agent-citations#run-a-check"
+  },
+  {
+   "id": "/content-planning/chat",
+   "type": "page",
+   "content": "Chat",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/chat"
+  },
+  {
+   "id": "/content-planning/chat-11",
+   "content": "Each visit to the page <mark>start</mark>s a new conversation. Messages are kept only while the page is open, so reloading or leaving the page clears them.",
+   "type": "text",
+   "url": "/content-planning/chat#asking-a-question"
+  },
+  {
+   "id": "/performance-reporting/marketing-mis-report",
+   "type": "page",
+   "content": "Marketing MIS",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/marketing-mis-report"
+  },
+  {
+   "id": "/performance-reporting/marketing-mis-report-32",
+   "content": "**Add a row**: click **Add row** under the table. It <mark>start</mark>s as a **Custom** row named \"New metric\" with source **Not set**, and the Configure Source panel opens.",
+   "type": "text",
+   "url": "/performance-reporting/marketing-mis-report#edit-the-table"
+  },
+  {
+   "id": "/performance-reporting/marketing-mis-report-37",
+   "content": "*Business email sign-ups*, *Demo forms*, and *In-app demo form* <mark>start</mark> as **Not set** and show dashes until you choose a source or enter manual values. Traffic rows need Google Analytics connected, see Connect GA4.",
+   "type": "text",
+   "url": "/performance-reporting/marketing-mis-report#edit-the-table"
+  },
+  {
+   "id": "/guides/set-up-your-workspace",
+   "type": "page",
+   "content": "Set up your workspace",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/set-up-your-workspace"
+  },
+  {
+   "id": "/guides/set-up-your-workspace-1",
+   "content": "Most dashboards in Content Hub are empty until a data source is connected. This <mark>guide</mark> walks the shortest path from a new workspace to dashboards with real numbers.",
+   "type": "text",
+   "url": "/guides/set-up-your-workspace"
+  },
+  {
+   "id": "/guides/set-up-your-workspace-9",
+   "content": "Create a sprint with a date range. It shows as **Upcoming** until the cycle <mark>start</mark>s. Then add topics with **Add Topic**, or pull in existing posts with **Import from Blog**.",
+   "type": "text",
+   "url": "/guides/set-up-your-workspace"
+  },
+  {
+   "id": "/guides/set-up-your-workspace-2",
+   "content": "Sign in with a work email, then complete Onboarding. It takes your company name and website, proposes up to three themes to track, and creates your first clusters with prompts. If you have not created an account yet, <mark>start</mark> at Sign up and sign in.",
+   "type": "text",
+   "url": "/guides/set-up-your-workspace"
+  },
+  {
+   "id": "/performance-reporting/referrals",
+   "type": "page",
+   "content": "Referrals",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/referrals"
+  },
+  {
+   "id": "/performance-reporting/referrals-20",
+   "content": "**Last 7 days**, **Last 28 days** (default), **Last 1 month**, **Last 3 months**, **Last 6 months**, **Last 12 months**, **Last 24 months**, or **Custom range**. Choosing **Custom range** shows <mark>start</mark> and end date inputs",
+   "type": "text",
+   "url": "/performance-reporting/referrals#filters"
+  },
+  {
+   "id": "/performance-reporting/referrals-22",
+   "content": "On by default. Compares the window against the immediately preceding window of the same length, ending the day before your window <mark>start</mark>s. Turning it off removes every change indicator",
+   "type": "text",
+   "url": "/performance-reporting/referrals#filters"
+  },
+  {
+   "id": "/geo-dashboard/listicles",
+   "type": "page",
+   "content": "Listicles",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities"
+   ],
+   "url": "/geo-dashboard/listicles"
+  },
+  {
+   "id": "/geo-dashboard/listicles-48",
+   "content": "Pick one chip: **Add us to the list**, **Offer an update** or **Offer data or a quote**. The dialog <mark>start</mark>s on **Offer an update** for **Lists you** rows and **Add us to the list** for **Missing** rows.",
+   "type": "text",
+   "url": "/geo-dashboard/listicles#pitch-dialog"
+  },
+  {
+   "id": "/geo-dashboard/listicles-37",
+   "content": "Listicles are grouped by the prompt that surfaced them. A group header shows the prompt, its cluster, how many listicles it has and a **N skip you** chip. Click a header to expand it; the first group <mark>start</mark>s open. Groups and the rows inside them are paged 20 at a time.",
+   "type": "text",
+   "url": "/geo-dashboard/listicles#prompt-groups-and-rows"
+  },
+  {
+   "id": "/dev-intelligence/install-keys",
+   "type": "page",
+   "content": "Install & Keys",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/install-keys"
+  },
+  {
+   "id": "/dev-intelligence/install-keys-10",
+   "content": "Keys <mark>start</mark> with `infra_live_` and are shown masked, for example `infra_live_\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022abcd`. This page never shows a full key except when you've just generated it.",
+   "type": "text",
+   "url": "/dev-intelligence/install-keys#api-keys"
+  },
+  {
+   "id": "/dev-intelligence/install-keys-8",
+   "content": "With no key yet, the tab says \"No API key yet. Give your docs site a name then generate a key to <mark>start</mark> tracking agent traffic.\" Enter a **Site name** (placeholder `e.g. Acme Docs`) and click **Generate API key**. This creates the key and a tracking site with that name.",
+   "type": "text",
+   "url": "/dev-intelligence/install-keys#api-keys"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary",
+   "type": "page",
+   "content": "Core Concepts & Glossary",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/core-concepts-glossary"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-10",
+   "content": "A time-bound work cycle, for example one month. It groups planned topics and tracks progress, counts per stage, and status. Upcoming sprints show as **Upcoming** until their cycle <mark>start</mark>s. See Sprints.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#planning"
+  },
+  {
+   "id": "/content-planning/sprint-insights",
+   "type": "page",
+   "content": "Sprint Insights",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/sprint-insights"
+  },
+  {
+   "id": "/content-planning/sprint-insights-12",
+   "content": "**Date Range**: a two-month calendar for choosing a <mark>start</mark> and end date. Dates in the future are disabled. Until you pick a range, the page shows the six most recent sprints.",
+   "type": "text",
+   "url": "/content-planning/sprint-insights#header-and-filters"
+  },
+  {
+   "id": "/geo-dashboard/content-map",
+   "type": "page",
+   "content": "Content Map",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities"
+   ],
+   "url": "/geo-dashboard/content-map"
+  },
+  {
+   "id": "/geo-dashboard/content-map-21",
+   "content": "While discovery runs, the button shows its stage: **<mark>Start</mark>ing\u2026**, **Finding clusters from your content\u2026** or **Naming clusters\u2026**, and both buttons are disabled. If it fails, the error appears in a red box. With no clusters the page says `No clusters yet \u2014 click \"Find Clusters\" to group your scanned content.`",
+   "type": "text",
+   "url": "/geo-dashboard/content-map#find-clusters"
+  },
+  {
+   "id": "/content-planning/freshness",
+   "type": "page",
+   "content": "Freshness",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/freshness"
+  },
+  {
+   "id": "/content-planning/freshness-55",
+   "content": "Refreshing typically means updating anything time-sensitive (statistics, screenshots, product details) and republishing under the same URL rather than creating a new topic. This page doesn't enforce or recommend a refresh cadence; evergreen <mark>guide</mark>s and timely pieces usually deserve different schedules.",
+   "type": "text",
+   "url": "/content-planning/freshness#why-freshness-matters"
+  },
+  {
+   "id": "/content-planning/freshness-53",
+   "content": "A topic lives in one sprint at a time. Adding it to a new sprint takes it out of its original sprint, keeps its status, and marks it with a **Moved from** badge in the new sprint. Change the status there when you <mark>start</mark> the refresh. The Sprints Overview tab also offers **+ Next Sprint** on stale and aging topics, which moves a topic to the next upcoming sprint and resets its status to Draft.",
+   "type": "text",
+   "url": "/content-planning/freshness#add-to-sprint"
+  },
+  {
+   "id": "/geo-dashboard/all-prompts",
+   "type": "page",
+   "content": "All Prompts",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Prompt tracking"
+   ],
+   "url": "/geo-dashboard/all-prompts"
+  },
+  {
+   "id": "/geo-dashboard/all-prompts-20",
+   "content": "The tab row <mark>start</mark>s with **All clusters** and then lists each cluster that has prompts, each with its prompt count. Selecting a tab limits the status cards and the table to that cluster. The cluster menu in the filter bar changes the same selection.",
+   "type": "text",
+   "url": "/geo-dashboard/all-prompts#cluster-tabs"
+  },
+  {
+   "id": "/geo-dashboard/clusters/managing-prompts",
+   "type": "page",
+   "content": "Managing Prompts",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/managing-prompts"
+  },
+  {
+   "id": "/geo-dashboard/clusters/managing-prompts-34",
+   "content": "Replaces the prompt's wording. The dialog says \"The new wording <mark>start</mark>s a fresh history.\" Results are stored against the prompt's text, so earlier results stay with the old wording and the new one <mark>start</mark>s without any. If the new text matches another prompt in the cluster, you see \"This prompt already exists in the cluster.\"",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/managing-prompts#edit-or-delete-a-prompt"
+  },
+  {
+   "id": "/content-planning/sprints/analytics",
+   "type": "page",
+   "content": "Analytics",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints/analytics"
+  },
+  {
+   "id": "/content-planning/sprints/analytics-6",
+   "content": "Opening the tab <mark>start</mark>s a background refresh of the sprint's Search Console metrics. If the numbers aren't ready, a grey banner explains why (for example \"No comparison metrics available yet. Refresh triggered in background.\") with a **Refresh Now** button. Content Hub also retries by itself after about 12 seconds.",
+   "type": "text",
+   "url": "/content-planning/sprints/analytics#loading-and-refreshing"
+  }
+ ],
+ "Calendar": [
+  {
+   "id": "/content-planning/calendar",
+   "type": "page",
+   "content": "<mark>Calendar</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/calendar"
+  },
+  {
+   "id": "/content-planning/calendar-4",
+   "content": "The **Content <mark>Calendar</mark>** (\"Schedule and track your content timeline\") lays your topics out on a month grid so you can see what's due and what's going live, and when.",
+   "type": "text",
+   "url": "/content-planning/calendar"
+  },
+  {
+   "id": "/content-planning/calendar-5",
+   "content": "There's no <mark>Calendar</mark> item in the sidebar and no link to it from other pages. The page exists at `/content-hub/<company>/calendar` (replace `<company>` with your company's name as it appears in other Content Hub URLs), so you open it by entering that address in your browser. The sprint detail page also has a **<mark>Calendar</mark>** tab, but that tab only shows a \"coming soon\" message.",
+   "type": "text",
+   "url": "/content-planning/calendar"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges",
+   "type": "page",
+   "content": "Filters & Date Ranges",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/filters-and-date-ranges"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-6",
+   "content": "Reading the <mark>calendar</mark>",
+   "type": "heading",
+   "url": "/geo-dashboard/filters-and-date-ranges#reading-the-calendar"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-49",
+   "content": "The whole previous <mark>calendar</mark> month.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#quick-ranges"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-56",
+   "content": "Use the arrows at the top of the <mark>calendar</mark> to move between months. **Jump to today** moves the <mark>calendar</mark> to the current month.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#custom-range"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-52",
+   "content": "Click the date button. The <mark>calendar</mark> opens showing two months side by side. On a narrow screen it shows one.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#custom-range"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-40",
+   "content": "The <mark>calendar</mark> button shows the current range, for example **Last 7 days**, `Nov 21 \u2013 Nov 25, 2026`, or a single day such as `Nov 25, 2026`.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#date-range"
+  },
+  {
+   "id": "/content-planning/sprints",
+   "type": "page",
+   "content": "Sprints",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints"
+  },
+  {
+   "id": "/content-planning/sprints-106",
+   "content": "**Topics**, **<mark>Calendar</mark>**, **Insights**, **Recommendations**",
+   "type": "text",
+   "url": "/content-planning/sprints#opening-a-sprint"
+  },
+  {
+   "id": "/content-planning/sprints-29",
+   "content": "Quick links to external planning docs (content <mark>calendar</mark>s, SEO reports, project trackers) pinned above the sprint cards. Click **Add Link** to open **Add External Link**:",
+   "type": "text",
+   "url": "/content-planning/sprints#trackers-row"
+  },
+  {
+   "id": "/geo-dashboard/overview",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/overview"
+  },
+  {
+   "id": "/geo-dashboard/overview-98",
+   "content": "If no scan falls in the range, the panel asks you to pick a range with scans. The <mark>calendar</mark> marks scan days.",
+   "type": "text",
+   "url": "/geo-dashboard/overview#citation-timeline"
+  },
+  {
+   "id": "/content-planning/dashboard",
+   "type": "page",
+   "content": "Dashboard",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/dashboard"
+  },
+  {
+   "id": "/content-planning/dashboard-25",
+   "content": "Google Search Console clicks, summed across the published topics of the sprint that **started last <mark>calendar</mark> month**. Subtitle: \"GSC clicks from `<sprint name>`\", or \"No sprint found for last month\".",
+   "type": "text",
+   "url": "/content-planning/dashboard#kpi-cards"
+  },
+  {
+   "id": "/content-planning/sprint-insights",
+   "type": "page",
+   "content": "Sprint Insights",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/sprint-insights"
+  },
+  {
+   "id": "/content-planning/sprint-insights-12",
+   "content": "**Date Range**: a two-month <mark>calendar</mark> for choosing a start and end date. Dates in the future are disabled. Until you pick a range, the page shows the six most recent sprints.",
+   "type": "text",
+   "url": "/content-planning/sprint-insights#header-and-filters"
+  },
+  {
+   "id": "/performance-reporting/marketing-mis-report",
+   "type": "page",
+   "content": "Marketing MIS",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/marketing-mis-report"
+  },
+  {
+   "id": "/performance-reporting/marketing-mis-report-12",
+   "content": "The last six <mark>calendar</mark> months, oldest first (for example `JUN 2026` to `NOV 2026`). Values over 1,000 are shown as `1.8K`, over a million as `1.0M`, and a dash means no value",
+   "type": "text",
+   "url": "/performance-reporting/marketing-mis-report#how-the-table-is-laid-out"
+  },
+  {
+   "id": "/content-planning",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning"
+  },
+  {
+   "id": "/content-planning-2",
+   "content": "A few pages are alpha features or aren't open to every account: Chat, Scope, Cluster Mapping, and Checklist are marked **Alpha** in the sidebar, and Chat and Scope are currently limited to Infrasity staff accounts. <mark>Calendar</mark> and Sprint Insights have no sidebar link; their pages explain how to reach them and what they show today.",
+   "type": "text",
+   "url": "/content-planning"
+  }
+ ],
+ "Marketing MIS": [
+  {
+   "id": "/performance-reporting/marketing-mis-report",
+   "type": "page",
+   "content": "<mark>Marketing</mark> <mark>MIS</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/marketing-mis-report"
+  },
+  {
+   "id": "/performance-reporting/marketing-mis-report-4",
+   "content": "The <mark>Marketing</mark> <mark>MIS</mark> Report is a month-by-month table of traffic, sign-ups, and attribution, built for a growth manager's monthly review. The page subtitle reads \"Monthly traffic & attribution \u2014 last 6 months\". Open it from Reports.",
+   "type": "text",
+   "url": "/performance-reporting/marketing-mis-report"
+  },
+  {
+   "id": "/performance-reporting/marketing-mis-report-18",
+   "content": "The header has **Refresh**, which reloads the six months from GA4, and **Export CSV**, which downloads the table (section, metric, six months, MoM, 3M Avg) as `marketing-mis-<date>.csv`.",
+   "type": "text",
+   "url": "/performance-reporting/marketing-mis-report#how-the-table-is-laid-out"
+  },
+  {
+   "id": "/performance-reporting/reports",
+   "type": "page",
+   "content": "Reports",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/reports"
+  },
+  {
+   "id": "/performance-reporting/reports-17",
+   "content": "<mark>Marketing</mark> <mark>MIS</mark> Report",
+   "type": "text",
+   "url": "/performance-reporting/reports#available-reports"
+  },
+  {
+   "id": "/performance-reporting/reports-0",
+   "content": "Open ready-made reports for freshness, sprint delivery, and <mark>marketing</mark> performance.",
+   "type": "text",
+   "url": "/performance-reporting/reports"
+  },
+  {
+   "id": "/settings",
+   "type": "page",
+   "content": "Settings",
+   "breadcrumbs": [
+    "Docs",
+    "Settings"
+   ],
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-7",
+   "content": "<mark>Marketing</mark> <mark>MIS</mark> Configuration",
+   "type": "heading",
+   "url": "/settings#marketing-mis-configuration"
+  },
+  {
+   "id": "/settings-52",
+   "content": "Sets which page paths count toward each row of the <mark>Marketing</mark> <mark>MIS</mark> Report. Enter comma-separated path prefixes, for example `/blog, /insights`.",
+   "type": "text",
+   "url": "/settings#marketing-mis-configuration"
+  },
+  {
+   "id": "/geo-dashboard/listicles",
+   "type": "page",
+   "content": "Listicles",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities"
+   ],
+   "url": "/geo-dashboard/listicles"
+  },
+  {
+   "id": "/geo-dashboard/listicles-31",
+   "content": "**<mark>Mis</mark>sing**",
+   "type": "text",
+   "url": "/geo-dashboard/listicles#cluster-tabs-and-listing-status"
+  },
+  {
+   "id": "/geo-dashboard/listicles-40",
+   "content": "A **<mark>Mis</mark>sing** or **Lists you** chip.",
+   "type": "text",
+   "url": "/geo-dashboard/listicles#prompt-groups-and-rows"
+  },
+  {
+   "id": "/geo-dashboard/listicles-42",
+   "content": "A button: **Pitch listing** on **<mark>Mis</mark>sing** rows, **Keep fresh** on **Lists you** rows. Both open the pitch dialog.",
+   "type": "text",
+   "url": "/geo-dashboard/listicles#prompt-groups-and-rows"
+  },
+  {
+   "id": "/geo-dashboard/listicles-25",
+   "content": "Tabs under the pipeline switch between **All clusters** and each cluster. A number beside each name is how many listicles in that cluster are <mark>mis</mark>sing you.",
+   "type": "text",
+   "url": "/geo-dashboard/listicles#cluster-tabs-and-listing-status"
+  },
+  {
+   "id": "/geo-dashboard/listicles-48",
+   "content": "Pick one chip: **Add us to the list**, **Offer an update** or **Offer data or a quote**. The dialog starts on **Offer an update** for **Lists you** rows and **Add us to the list** for **<mark>Mis</mark>sing** rows.",
+   "type": "text",
+   "url": "/geo-dashboard/listicles#pitch-dialog"
+  },
+  {
+   "id": "/geo-dashboard/listicles-43",
+   "content": "The dialog header shows the domain, the guessed page title, the **<mark>Mis</mark>sing** or **Lists you** chip, the engines that cite it and a **Visit site** link. A shaded strategy sentence explains why the page matters for that prompt and what to ask for.",
+   "type": "text",
+   "url": "/geo-dashboard/listicles#pitch-dialog"
+  },
+  {
+   "id": "/geo-dashboard/prompt-detail",
+   "type": "page",
+   "content": "Prompt Detail",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Prompt tracking"
+   ],
+   "url": "/geo-dashboard/prompt-detail"
+  },
+  {
+   "id": "/geo-dashboard/prompt-detail-37",
+   "content": "**<mark>Mis</mark>sing**",
+   "type": "text",
+   "url": "/geo-dashboard/prompt-detail#status-chip"
+  },
+  {
+   "id": "/content-planning/dashboard",
+   "type": "page",
+   "content": "Dashboard",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/dashboard"
+  },
+  {
+   "id": "/content-planning/dashboard-49",
+   "content": "`Writeup missed (Nov 3)`",
+   "type": "text",
+   "url": "/content-planning/dashboard#deadlines"
+  },
+  {
+   "id": "/content-planning/dashboard-51",
+   "content": "`Publish missed (Nov 3, 5d late)`",
+   "type": "text",
+   "url": "/content-planning/dashboard#deadlines"
+  },
+  {
+   "id": "/content-planning/dashboard-57",
+   "content": "Empty sections read \"No <mark>mis</mark>sed deadlines. You're on track.\", \"Nothing due today\", and \"Nothing due in the selected window\".",
+   "type": "text",
+   "url": "/content-planning/dashboard#deadlines"
+  },
+  {
+   "id": "/content-planning/dashboard-8",
+   "content": "The Dashboard is the first item in the **Analytics** section of the sidebar. It summarizes the sprint you're working in, how fresh your published content is, and which deadlines are coming up or already <mark>mis</mark>sed. Everything on it is read from your sprints and topics; there's nothing to configure on the page itself.",
+   "type": "text",
+   "url": "/content-planning/dashboard"
+  },
+  {
+   "id": "/",
+   "type": "page",
+   "content": "Infrasity Content Hub",
+   "breadcrumbs": [
+    "Docs"
+   ],
+   "url": "/"
+  },
+  {
+   "id": "/-6",
+   "content": "**<mark>Marketing</mark> leaders** benchmarking AI visibility against competitors.",
+   "type": "text",
+   "url": "/#who-its-for"
+  },
+  {
+   "id": "/-7",
+   "content": "**Developer <mark>marketing</mark> and docs teams** optimizing for AI crawlers and coding agents.",
+   "type": "text",
+   "url": "/#who-its-for"
+  },
+  {
+   "id": "/geo-dashboard/overview",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/overview"
+  },
+  {
+   "id": "/geo-dashboard/overview-142",
+   "content": "Lists what could make the numbers <mark>mis</mark>leading. Each item has a tag:",
+   "type": "text",
+   "url": "/geo-dashboard/overview#needs-attention"
+  },
+  {
+   "id": "/content-planning/checklist",
+   "type": "page",
+   "content": "Checklist",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/checklist"
+  },
+  {
+   "id": "/content-planning/checklist-37",
+   "content": "Published pages that are <mark>mis</mark>sing from your sitemap.",
+   "type": "text",
+   "url": "/content-planning/checklist#sitemap"
+  },
+  {
+   "id": "/content-planning/checklist-33",
+   "content": "Google documents the Indexing API for job-posting and livestream pages only. Using it for ordinary pages isn't guaranteed to work, consumes a small daily quota (200 per day per project), and <mark>mis</mark>use can get the quota restricted.",
+   "type": "text",
+   "url": "/content-planning/checklist#indexing"
+  },
+  {
+   "id": "/content-planning/sprints/meta-checks",
+   "type": "page",
+   "content": "Meta Checks",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints/meta-checks"
+  },
+  {
+   "id": "/content-planning/sprints/meta-checks-19",
+   "content": "A green check if the URL contains the focused keyword, otherwise **Keyword <mark>mis</mark>sing from URL**.",
+   "type": "text",
+   "url": "/content-planning/sprints/meta-checks#columns"
+  },
+  {
+   "id": "/content-planning/sprints/meta-checks-21",
+   "content": "A green check if the title length passes, otherwise a message such as **Title 42 chars (needs 50-65)** or **<mark>Mis</mark>sing meta title**.",
+   "type": "text",
+   "url": "/content-planning/sprints/meta-checks#columns"
+  },
+  {
+   "id": "/content-planning/sprints/meta-checks-23",
+   "content": "A green check if the description length passes, otherwise a message such as **Description 128 chars (needs 140-160)** or **<mark>Mis</mark>sing meta description**.",
+   "type": "text",
+   "url": "/content-planning/sprints/meta-checks#columns"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view",
+   "type": "page",
+   "content": "Cluster Detail View",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/cluster-detail-view"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-85",
+   "content": "**<mark>Mis</mark>sing**: \"N prompts never cite you\". Start with the one with the most prompts checked.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#next-for-this-cluster"
+  },
+  {
+   "id": "/guides/weekly-ai-visibility-review",
+   "type": "page",
+   "content": "Weekly AI visibility review",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/weekly-ai-visibility-review"
+  },
+  {
+   "id": "/guides/weekly-ai-visibility-review-4",
+   "content": "The **Scan health** pill in the filter bar counts scan issues. If it shows issues, resolve them first, since numbers from a broken scan can <mark>mis</mark>lead the rest of the review.",
+   "type": "text",
+   "url": "/guides/weekly-ai-visibility-review"
+  },
+  {
+   "id": "/performance-reporting/sources",
+   "type": "page",
+   "content": "Sources",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/sources"
+  },
+  {
+   "id": "/performance-reporting/sources-59",
+   "content": "Data-quality check on what was extracted: a green shield for verified, a red shield for a <mark>mis</mark>match, and an amber warning for low confidence. Hover the icon to see the warnings",
+   "type": "text",
+   "url": "/performance-reporting/sources#posts-in-a-source"
+  },
+  {
+   "id": "/performance-reporting/sources-60",
+   "content": "The validation status comes from these checks. A title or date <mark>mis</mark>match gives **<mark>mis</mark>match**. A low-confidence date or an author that couldn't be found gives **low confidence**. No warnings gives **verified**.",
+   "type": "text",
+   "url": "/performance-reporting/sources#posts-in-a-source"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit",
+   "type": "page",
+   "content": "Single Page Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/single-page-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/single-page-audit-56",
+   "content": "If the URL is a developer docs page rather than a <mark>marketing</mark> or content page, Docs Audit runs checks tailored to documentation instead.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/single-page-audit#pagespeed-insights"
+  },
+  {
+   "id": "/content-planning/calendar",
+   "type": "page",
+   "content": "Calendar",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/calendar"
+  },
+  {
+   "id": "/content-planning/calendar-20",
+   "content": "If a topic is <mark>mis</mark>sing, open it and check that it has a **Write-up Timeline** or **Published Date**. See Adding & Editing Topics.",
+   "type": "text",
+   "url": "/content-planning/calendar#upcoming-content"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary",
+   "type": "page",
+   "content": "Core Concepts & Glossary",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/core-concepts-glossary"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-38",
+   "content": "A group of related prompts under one theme, for example \"Developer <mark>Marketing</mark>\". Most GEO pages can be scoped to a cluster. See Clusters.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#ai-visibility-geo"
+  },
+  {
+   "id": "/guides/when-the-docs-dont-have-the-answer",
+   "type": "page",
+   "content": "When the docs don't have the answer",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/when-the-docs-dont-have-the-answer"
+  },
+  {
+   "id": "/guides/when-the-docs-dont-have-the-answer-54",
+   "content": "**Closing the loop:** writing the <mark>mis</mark>sing page or section and closing the issue is the fix. If agents ask again after it is closed, a new issue opens.",
+   "type": "text",
+   "url": "/guides/when-the-docs-dont-have-the-answer#what-happens-after-a-report"
+  },
+  {
+   "id": "/geo-dashboard/distribution",
+   "type": "page",
+   "content": "Distribution",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Competition"
+   ],
+   "url": "/geo-dashboard/distribution"
+  },
+  {
+   "id": "/geo-dashboard/distribution-20",
+   "content": "Click **Run platform scan** to scan the sprint's keywords. Or type a keyword in **Or scan one keyword** (for example `best devtool marketing agency`) and click **Scan** or press Enter.",
+   "type": "text",
+   "url": "/geo-dashboard/distribution#scan-a-topic"
+  },
+  {
+   "id": "/getting-started/quick-start-guide",
+   "type": "page",
+   "content": "Quick Start Guide",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/quick-start-guide"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-36",
+   "content": "A Cluster page is a deep-dive into a single theme (e.g. \"Developer <mark>Marketing</mark>\"). It shows citation rate over time, a **Prompt health** bar, and per-engine coverage, and lets you manage the cluster's prompts and competitors.",
+   "type": "text",
+   "url": "/getting-started/quick-start-guide#4-cluster-page"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit",
+   "type": "page",
+   "content": "AEO Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit-20",
+   "content": "A natural workflow is to run the Domain-Wide Audit first to find your weakest areas, then the Single Page Audit on specific URLs to fix them. Use the Docs Audit when the URL is developer documentation rather than <mark>marketing</mark> content.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit#the-three-tabs"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit-4",
+   "content": "The **GEO Audit** page (documented here as AEO Audit) evaluates how ready your content is to be crawled, understood and cited by generative AI engines. Where the rest of the GEO Dashboard tells you *whether* you're being cited, the audit tells you *why*: it surfaces the technical and structural issues, such as <mark>mis</mark>sing structured data, blocked AI crawlers or unclear page structure, that keep good content from being picked up.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit",
+   "type": "page",
+   "content": "Docs Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-6",
+   "content": "Docs Audit (\"Documentation quality \u00b7 AI-ready\") is the audit tab built for technical documentation, API guides and code examples: the content coding agents and developer-focused AI tools rely on most. It runs 40 checks in 9 sections, covering things general <mark>marketing</mark>-page checks do not, such as Markdown access for agents, an `llms.txt` file, quickstarts, code examples and an MCP server.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/dev-intelligence/citation-check",
+   "type": "page",
+   "content": "Citation Check",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/citation-check"
+  },
+  {
+   "id": "/dev-intelligence/citation-check-24",
+   "content": "A prompt only counts when Sonar cites a page on your docs domain. If it answers from other sources, such as your <mark>marketing</mark> site, GitHub, or third-party tutorials, the prompt counts as not cited. Check the **Sources** list on each prompt to see which sources it used instead.",
+   "type": "text",
+   "url": "/dev-intelligence/citation-check#recent-runs"
+  },
+  {
+   "id": "/content-planning/cluster-mapping",
+   "type": "page",
+   "content": "Cluster Mapping",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/cluster-mapping"
+  },
+  {
+   "id": "/content-planning/cluster-mapping-8",
+   "content": "Cluster Mapping groups your sprint topics into **clusters** (themes like \"Developer <mark>Marketing</mark> Strategy\" or \"GitHub Repository Growth\") so you can see which themes you've covered heavily and which topics haven't been assigned to anything yet. A topic can belong to more than one cluster.",
+   "type": "text",
+   "url": "/content-planning/cluster-mapping"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker",
+   "type": "page",
+   "content": "Publication Tracker",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/publication-tracker"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-67",
+   "content": "Referral visits from Medium and dev.to, read from Google Analytics 4. It shows **Sessions**, **Users** and **Conversions** with a per-platform breakdown, then **Traffic by Article** cards (up to 20, each with sessions, users and a bar). If the referrer URL is <mark>mis</mark>sing, a card says `Referrer URL not available`.",
+   "type": "text",
+   "url": "/geo-dashboard/publication-tracker#referral-traffic"
+  },
+  {
+   "id": "/settings/notifications",
+   "type": "page",
+   "content": "Notifications & Alerts",
+   "breadcrumbs": [
+    "Docs",
+    "Settings"
+   ],
+   "url": "/settings/notifications"
+  },
+  {
+   "id": "/settings/notifications-38",
+   "content": "The **bell** in the top bar groups in-app notifications by type: scope pace, published pages not indexed, meta tag issues, linking issues, pages <mark>mis</mark>sing from the sitemap, and AEO score changes. A red badge shows the count. Only types that have items are listed.",
+   "type": "text",
+   "url": "/settings/notifications#other-notifications"
+  },
+  {
+   "id": "/geo-dashboard/content-map",
+   "type": "page",
+   "content": "Content Map",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities"
+   ],
+   "url": "/geo-dashboard/content-map"
+  },
+  {
+   "id": "/geo-dashboard/content-map-62",
+   "content": "**What rivals have**: tabs for **All rivals** and one per competitor domain, each with its page count. **All rivals** lists the rival pages you have no matching page for (the gaps), as `domain: title` links. Choosing a single competitor lists its pages, with a **gap** tag on those you do not match. If you match or beat every rival page it says `Nothing missing \u2014 you match or beat every tracked rival page found for this cluster.`",
+   "type": "text",
+   "url": "/geo-dashboard/content-map#cluster-detail-panel"
+  },
+  {
+   "id": "/geo-dashboard/clusters",
+   "type": "page",
+   "content": "Clusters",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters-6",
+   "content": "A cluster is a topic you want to be cited for, such as \"Developer <mark>Marketing</mark>\" or \"GitHub <mark>Marketing</mark>\". It holds the prompts you ask AI engines about that topic, the domains that count as you, and the competitors to watch. Content Hub measures citation rate, share of voice and rank per cluster, so you can see performance by topic and not just one prompt at a time.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters"
+  },
+  {
+   "id": "/content-planning/sprints/clusters",
+   "type": "page",
+   "content": "Clusters",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints/clusters"
+  },
+  {
+   "id": "/content-planning/sprints/clusters-5",
+   "content": "Clusters is a tab within a specific sprint's detail view, reached from Sprints, that groups that sprint's topics by search intent. On a sprint with a large topic list, it's the view to reach for when you want to see which content areas a cycle is actually weighted toward, developer <mark>marketing</mark> versus product documentation versus case studies, for example, rather than scanning one flat list of topic titles.",
+   "type": "text",
+   "url": "/content-planning/sprints/clusters"
+  }
+ ],
+ "Auto-Monitor": [
+  {
+   "id": "/getting-started/core-concepts-glossary",
+   "type": "page",
+   "content": "Core Concepts & Glossary",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/core-concepts-glossary"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-73",
+   "content": "**<mark>Auto-Monitor</mark>**",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#ai-visibility-geo"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-74",
+   "content": "A per-cluster toggle that keeps a cluster's data current without manual refreshes. See <mark>Auto-Monitor</mark>.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#ai-visibility-geo"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor",
+   "type": "page",
+   "content": "<mark>Auto-Monitor</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/auto-monitor"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-1",
+   "content": "Turn <mark>Auto-monitor</mark> on or off",
+   "type": "heading",
+   "url": "/geo-dashboard/clusters/auto-monitor#turn-auto-monitor-on-or-off"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-8",
+   "content": "**Turn <mark>Auto-monitor</mark> off** to stop.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#turn-auto-monitor-on-or-off"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-7",
+   "content": "**Turn <mark>Auto-monitor</mark> on** to start scanning.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#turn-auto-monitor-on-or-off"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-5",
+   "content": "A new cluster starts with <mark>Auto-monitor</mark> off.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-17",
+   "content": "**Turn tracking on** does the same as **Turn <mark>Auto-monitor</mark> on** in the menu.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#what-happens-when-it-is-off"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-21",
+   "content": "<mark>Auto-monitor</mark> off is the way to stop scanning a cluster without losing its history. Deleting removes the history too.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#limits-and-prerequisites"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-18",
+   "content": "A cluster needs at least one prompt to count as tracked. Turning <mark>Auto-monitor</mark> on for a cluster with no prompts does not add anything to your numbers until you add prompts. See Managing Prompts.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#limits-and-prerequisites"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view",
+   "type": "page",
+   "content": "Cluster Detail View",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/cluster-detail-view"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-34",
+   "content": "**Turn <mark>Auto-monitor</mark> on** / **Turn <mark>Auto-monitor</mark> off**",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#actions-menu"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-35",
+   "content": "Starts or stops scanning the cluster. See <mark>Auto-Monitor</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#actions-menu"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-87",
+   "content": "A cluster with <mark>Auto-monitor</mark> off, or with no answers yet, looks different:",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#clusters-that-are-not-tracked"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-89",
+   "content": "With answers from earlier scans, an amber banner reads \"Tracking is off for this cluster, so no new scans are running.\" The numbers come from the earlier scans. Use the cluster menu to turn <mark>Auto-monitor</mark> on.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#clusters-that-are-not-tracked"
+  },
+  {
+   "id": "/geo-dashboard/overview",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/overview"
+  },
+  {
+   "id": "/geo-dashboard/overview-133",
+   "content": "Clusters have no prompts or have <mark>Auto-monitor</mark> off.",
+   "type": "text",
+   "url": "/geo-dashboard/overview#do-these-next"
+  },
+  {
+   "id": "/geo-dashboard/overview-118",
+   "content": "The footer tells you how many more clusters have prompts but tracking is off. Click **Set them up** to list them, with either \"No prompts yet\" or \"Tracking is off\". A cluster counts as tracked only when <mark>Auto-monitor</mark> is on and it has at least one prompt.",
+   "type": "text",
+   "url": "/geo-dashboard/overview#clusters-at-a-glance"
+  },
+  {
+   "id": "/getting-started/quick-start-guide",
+   "type": "page",
+   "content": "Quick Start Guide",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/quick-start-guide"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-39",
+   "content": "**<mark>Auto-monitor</mark>** is in the **...** menu next to the buttons.",
+   "type": "text",
+   "url": "/getting-started/quick-start-guide#4-cluster-page"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges",
+   "type": "page",
+   "content": "Filters & Date Ranges",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/filters-and-date-ranges"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-37",
+   "content": "**Active clusters \u00b7 N**: clusters with <mark>Auto-monitor</mark> on and at least one prompt.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#cluster-filter"
+  },
+  {
+   "id": "/guides/weekly-ai-visibility-review",
+   "type": "page",
+   "content": "Weekly AI visibility review",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/weekly-ai-visibility-review"
+  },
+  {
+   "id": "/guides/weekly-ai-visibility-review-10",
+   "content": "With <mark>Auto-Monitor</mark> on, a cluster's numbers stay current without someone triggering a scan before each review.",
+   "type": "text",
+   "url": "/guides/weekly-ai-visibility-review"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters",
+   "type": "page",
+   "content": "Creating & Deleting Clusters",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters-8",
+   "content": "A new cluster is created with no prompts and <mark>Auto-monitor</mark> off. Add prompts with Managing Prompts, then turn on <mark>Auto-monitor</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters#add-a-cluster"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters-32",
+   "content": "If you only want to stop scanning a cluster but keep its history, turn off <mark>Auto-monitor</mark> instead.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters#delete-a-cluster"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters-26",
+   "content": "The cluster's actions menu has options for its prompts, competitors, target domains and <mark>Auto-monitor</mark>. See Managing Prompts. It has no option to rename a cluster or change its ID or description.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters#change-a-cluster"
+  },
+  {
+   "id": "/geo-dashboard/all-prompts",
+   "type": "page",
+   "content": "All Prompts",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Prompt tracking"
+   ],
+   "url": "/geo-dashboard/all-prompts"
+  },
+  {
+   "id": "/geo-dashboard/all-prompts-35",
+   "content": "The prompt has no answers yet: it was added since the last scan, or its cluster has <mark>Auto-monitor</mark> off.",
+   "type": "text",
+   "url": "/geo-dashboard/all-prompts#status-cards"
+  },
+  {
+   "id": "/geo-dashboard/all-prompts-67",
+   "content": "Prompts in a cluster with <mark>Auto-monitor</mark> off appear with a **Tracking off** chip. The row says \"Not scanned yet\" and links to **Turn on tracking**, which opens the cluster. These prompts count toward **Not scanned yet** and are not clickable.",
+   "type": "text",
+   "url": "/geo-dashboard/all-prompts#tracking-off"
+  },
+  {
+   "id": "/geo-dashboard/clusters",
+   "type": "page",
+   "content": "Clusters",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters-33",
+   "content": "A new cluster starts with no prompts and <mark>Auto-monitor</mark> off. Add prompts and turn <mark>Auto-monitor</mark> on before expecting any numbers.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters#where-clusters-come-from"
+  },
+  {
+   "id": "/geo-dashboard/clusters-12",
+   "content": "A cluster is **active** when <mark>Auto-monitor</mark> is on and it has at least one prompt. Only active clusters are scanned and counted in the Overview totals. Everything else is **inactive**: either it has prompts but tracking is off, or it has no prompts yet.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters#active-and-inactive-clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters/managing-prompts",
+   "type": "page",
+   "content": "Managing Prompts",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/managing-prompts"
+  },
+  {
+   "id": "/geo-dashboard/clusters/managing-prompts-7",
+   "content": "Prompts you add show as **Not scanned yet** until a scan collects answers for them. Scans only run for clusters with <mark>Auto-monitor</mark> on.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/managing-prompts"
+  },
+  {
+   "id": "/guides/close-a-content-gap",
+   "type": "page",
+   "content": "Close a content gap",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/close-a-content-gap"
+  },
+  {
+   "id": "/guides/close-a-content-gap-8",
+   "content": "Let <mark>Auto-Monitor</mark> pick the page up, or wait for the next scan. Compare the cluster's **Citation rate over time** across the next several runs, and check whether the prompt moved to **Owned** or **Cited, not first**.",
+   "type": "text",
+   "url": "/guides/close-a-content-gap"
+  }
+ ],
+ "Confidence Validation": [
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation",
+   "type": "page",
+   "content": "<mark>Confidence</mark> <mark>Validation</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/confidence-validation"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-6",
+   "content": "<mark>Confidence</mark> labels",
+   "type": "heading",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#confidence-labels"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-43",
+   "content": "**<mark>Confidence</mark> bar**",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#per-check-rows"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-24",
+   "content": "The **avg <mark>confidence</mark>** percentage across all validated checks.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#header"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-23",
+   "content": "`N checks validated` and the time the <mark>validation</mark> ran (UTC).",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#header"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-12",
+   "content": "The panel is titled **<mark>Confidence</mark> <mark>Validation</mark>** and reads `Validate audit results across 3 server locations and 3 user-agents to measure reliability`. Click **Run <mark>Validation</mark>**. While it works it says `Validating across 3 locations \u00d7 3 user-agents\u2026`.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#run-it"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-13",
+   "content": "When it finishes, the panel lists a row per check with a <mark>confidence</mark> bar. Click **Re-run** in the header to run it again. If it fails, the panel shows `Validation failed:` with the reason and a **Retry** button.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#run-it"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/confidence-validation-14",
+   "content": "A <mark>validation</mark> covers at most the first 10 checks in the audit's list, not all of them. The header says how many (`10 checks validated`).",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/confidence-validation#run-it"
+  },
+  {
+   "id": "/documentation-updates",
+   "type": "page",
+   "content": "Documentation updates",
+   "breadcrumbs": [
+    "Docs"
+   ],
+   "url": "/documentation-updates"
+  },
+  {
+   "id": "/documentation-updates-11",
+   "content": "<mark>Confidence</mark> <mark>validation</mark>: the AEO Audit <mark>confidence</mark> panel.",
+   "type": "text",
+   "url": "/documentation-updates#new-pages"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit",
+   "type": "page",
+   "content": "Domain-Wide Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit-53",
+   "content": "The **<mark>Confidence</mark> <mark>Validation</mark>** panel sits below Pages Reviewed. See <mark>Confidence</mark> <mark>Validation</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit#left-categories-top-issues-pages-reviewed"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/domain-wide-audit-78",
+   "content": "**Download PDF** exports the comparison. The Top Issues, <mark>Confidence</mark> <mark>Validation</mark> and history panels are not shown in compare mode.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/domain-wide-audit#compare-mode"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit",
+   "type": "page",
+   "content": "AEO Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit-21",
+   "content": "Every tab has a **Download PDF** button once a result is showing. The Domain-Wide tab also has a <mark>Confidence</mark> <mark>Validation</mark> panel that checks how reliable a result is.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit#the-three-tabs"
+  },
+  {
+   "id": "/geo-dashboard/overview",
+   "type": "page",
+   "content": "Overview",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/overview"
+  },
+  {
+   "id": "/geo-dashboard/overview-83",
+   "content": "The difference is larger than sampling noise, tested at 95% <mark>confidence</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/overview#margin-of-error-real-change-and-within-noise"
+  },
+  {
+   "id": "/performance-reporting/sources",
+   "type": "page",
+   "content": "Sources",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/sources"
+  },
+  {
+   "id": "/performance-reporting/sources-60",
+   "content": "The <mark>validation</mark> status comes from these checks. A title or date mismatch gives **mismatch**. A low-<mark>confidence</mark> date or an author that couldn't be found gives **low <mark>confidence</mark>**. No warnings gives **verified**.",
+   "type": "text",
+   "url": "/performance-reporting/sources#posts-in-a-source"
+  },
+  {
+   "id": "/performance-reporting/sources-59",
+   "content": "Data-quality check on what was extracted: a green shield for verified, a red shield for a mismatch, and an amber warning for low <mark>confidence</mark>. Hover the icon to see the warnings",
+   "type": "text",
+   "url": "/performance-reporting/sources#posts-in-a-source"
+  },
+  {
+   "id": "/content-planning/sprints",
+   "type": "page",
+   "content": "Sprints",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints"
+  },
+  {
+   "id": "/content-planning/sprints-127",
+   "content": "**Show item classifications** lists every topic with its content type, a one-line reason, and a <mark>confidence</mark> percentage.",
+   "type": "text",
+   "url": "/content-planning/sprints#sprint-intelligence"
+  },
+  {
+   "id": "/content-planning/sprints-129",
+   "content": "The content types are Ranked List, Topic Guide, How-to Guide, Comparison, Alternatives Guide, Review, Case Study, Tutorial, Documentation, and Thought Leadership. The <mark>confidence</mark> percentage is the model's own certainty for that one topic.",
+   "type": "text",
+   "url": "/content-planning/sprints#sprint-intelligence"
+  }
+ ],
+ "Overview": [
+  {
+   "id": "/geo-dashboard/publication-tracker",
+   "type": "page",
+   "content": "Publication Tracker",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/publication-tracker"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-7",
+   "content": "AI <mark>Overview</mark>s",
+   "type": "heading",
+   "url": "/geo-dashboard/publication-tracker#ai-overviews"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-34",
+   "content": "**AI <mark>Overview</mark>s**",
+   "type": "text",
+   "url": "/geo-dashboard/publication-tracker#tabs"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-35",
+   "content": "A checker for whether your articles appear in Google AI <mark>Overview</mark>s.",
+   "type": "text",
+   "url": "/geo-dashboard/publication-tracker#tabs"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-71",
+   "content": "Click **Check AI <mark>Overview</mark>s**. The button reads **Checking...** while it runs.",
+   "type": "text",
+   "url": "/geo-dashboard/publication-tracker#ai-overviews"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-69",
+   "content": "Check whether your Medium or dev.to articles appear in Google AI <mark>Overview</mark>s.",
+   "type": "text",
+   "url": "/geo-dashboard/publication-tracker#ai-overviews"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-0",
+   "content": "Track where a cluster's content is cited: publications, Reddit, referral traffic, and AI <mark>Overview</mark>s.",
+   "type": "text",
+   "url": "/geo-dashboard/publication-tracker"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-8",
+   "content": "The Publication Tracker is a per-cluster page that shows where your content is getting cited outside your own site: on **Medium** and **dev.to**, on Reddit, through referral traffic from those platforms, and in Google AI <mark>Overview</mark>s.",
+   "type": "text",
+   "url": "/geo-dashboard/publication-tracker"
+  },
+  {
+   "id": "/geo-dashboard/publication-tracker-72",
+   "content": "Each URL gets a card. Result chips read **CITED** (the article appears in an AI <mark>Overview</mark>), **NOT CITED** (an AI <mark>Overview</mark> exists but does not cite it) or **NO AIO** (the search shows no AI <mark>Overview</mark>). Use the remove icon to drop a URL.",
+   "type": "text",
+   "url": "/geo-dashboard/publication-tracker#ai-overviews"
+  },
+  {
+   "id": "/content-planning",
+   "type": "page",
+   "content": "<mark>Overview</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning"
+  },
+  {
+   "id": "/dev-intelligence/overview",
+   "type": "page",
+   "content": "<mark>Overview</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Dev Intelligence"
+   ],
+   "url": "/dev-intelligence/overview"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges",
+   "type": "page",
+   "content": "Filters & Date Ranges",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/filters-and-date-ranges"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-15",
+   "content": "<mark>Overview</mark>",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#pages-that-use-the-filter-bar"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-19",
+   "content": "Choosing another cluster opens that cluster's page. **All clusters** returns to the <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#pages-that-use-the-filter-bar"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-62",
+   "content": "Pick days that have scans. If the range has none, the <mark>Overview</mark> timeline tells you \"No scans fall inside these dates\".",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#reading-the-calendar"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-70",
+   "content": "The pill on the right of the bar reads **Scan health \u00b7 all clear** or **Scan health \u00b7 N issues**. Click it to jump to **Needs attention** on the <mark>Overview</mark>. See <mark>Overview</mark> for what each state means.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#scan-health"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-65",
+   "content": "The list shows the engines your company has. Four by default (ChatGPT, Claude, Gemini, Perplexity). Google AI <mark>Overview</mark>, Copilot and Grok appear only for companies that have them switched on.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#engines-filter"
+  },
+  {
+   "id": "/geo-dashboard/filters-and-date-ranges-68",
+   "content": "On the citation timeline, click a dot to set the date range to that single day. This works on the <mark>Overview</mark>, on a cluster's page and on a prompt's page. The page reloads for that day, and the date button shows the day, for example `Nov 25, 2026`. Open the date picker and choose another range to go back.",
+   "type": "text",
+   "url": "/geo-dashboard/filters-and-date-ranges#narrow-to-one-day"
+  },
+  {
+   "id": "/geo-dashboard/overview",
+   "type": "page",
+   "content": "<mark>Overview</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard"
+   ],
+   "url": "/geo-dashboard/overview"
+  },
+  {
+   "id": "/geo-dashboard/overview-151",
+   "content": "Citations of your pages carry `www`, `?utm_` or `#hash` variants. The <mark>overview</mark> merges them, but exact-URL matching elsewhere may not.",
+   "type": "text",
+   "url": "/geo-dashboard/overview#needs-attention"
+  },
+  {
+   "id": "/geo-dashboard/overview-19",
+   "content": "The **AI visibility <mark>overview</mark>** is the first page of the GEO Dashboard. It answers four questions across all your clusters at once: how often AI engines cite you, where you are strongest, where you are losing, and what to do about it.",
+   "type": "text",
+   "url": "/geo-dashboard/overview"
+  },
+  {
+   "id": "/geo-dashboard/overview-47",
+   "content": "By default Content Hub tracks four engines: ChatGPT, Claude, Gemini and Perplexity. Google AI <mark>Overview</mark>, Copilot and Grok exist as additional engines, but they are switched on per company. If your company has them enabled, they appear in the engine filter, in columns and in cards. If not, the page shows four.",
+   "type": "text",
+   "url": "/geo-dashboard/overview#engines"
+  },
+  {
+   "id": "/guides",
+   "type": "page",
+   "content": "<mark>Overview</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides"
+  },
+  {
+   "id": "/getting-started",
+   "type": "page",
+   "content": "<mark>Overview</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started"
+  },
+  {
+   "id": "/integrations",
+   "type": "page",
+   "content": "<mark>Overview</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Integrations"
+   ],
+   "url": "/integrations"
+  },
+  {
+   "id": "/performance-reporting",
+   "type": "page",
+   "content": "<mark>Overview</mark>",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting"
+  },
+  {
+   "id": "/content-planning/sprints",
+   "type": "page",
+   "content": "Sprints",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints"
+  },
+  {
+   "id": "/content-planning/sprints-96",
+   "content": "**<mark>Overview</mark>**",
+   "type": "text",
+   "url": "/content-planning/sprints#opening-a-sprint"
+  },
+  {
+   "id": "/content-planning/sprints-10",
+   "content": "The <mark>Overview</mark> tab",
+   "type": "heading",
+   "url": "/content-planning/sprints#the-overview-tab"
+  },
+  {
+   "id": "/content-planning/sprints-200",
+   "content": "Click a row in the <mark>Overview</mark> table to open the same form, titled **Edit Topic Details** and marked **Editing**, with the button reading **Update Topic**.",
+   "type": "text",
+   "url": "/content-planning/sprints#editing-a-topic"
+  },
+  {
+   "id": "/geo-dashboard/distribution",
+   "type": "page",
+   "content": "Distribution",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Competition"
+   ],
+   "url": "/geo-dashboard/distribution"
+  },
+  {
+   "id": "/geo-dashboard/distribution-48",
+   "content": "**AI <mark>Overview</mark>**",
+   "type": "text",
+   "url": "/geo-dashboard/distribution#platforms-engines-cite"
+  },
+  {
+   "id": "/geo-dashboard/distribution-99",
+   "content": "**Cited**, **Cited (AI <mark>Overview</mark>)** or **Not yet verified**.",
+   "type": "text",
+   "url": "/geo-dashboard/distribution#published-pieces"
+  },
+  {
+   "id": "/geo-dashboard/distribution-49",
+   "content": "Percent of prompts where an AI <mark>Overview</mark> cites it.",
+   "type": "text",
+   "url": "/geo-dashboard/distribution#platforms-engines-cite"
+  },
+  {
+   "id": "/geo-dashboard/distribution-63",
+   "content": "A page ranks, but no AI <mark>Overview</mark> or LLM check cites it yet.",
+   "type": "text",
+   "url": "/geo-dashboard/distribution#platforms-engines-cite"
+  },
+  {
+   "id": "/geo-dashboard/distribution-66",
+   "content": "A page ranks and is cited by an AI <mark>Overview</mark> or LLM check.",
+   "type": "text",
+   "url": "/geo-dashboard/distribution#platforms-engines-cite"
+  },
+  {
+   "id": "/geo-dashboard/distribution-47",
+   "content": "Percent of prompts where the platform is cited by an AI <mark>Overview</mark> or an LLM check.",
+   "type": "text",
+   "url": "/geo-dashboard/distribution#platforms-engines-cite"
+  },
+  {
+   "id": "/geo-dashboard/distribution-17",
+   "content": "**Export** in the page bar downloads the platform table as a CSV (platform, citations, prompts, coverage, AI <mark>Overview</mark>, LLM check, your articles cited, status, next step).",
+   "type": "text",
+   "url": "/geo-dashboard/distribution#top-bar"
+  },
+  {
+   "id": "/content-planning/checklist",
+   "type": "page",
+   "content": "Checklist",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/checklist"
+  },
+  {
+   "id": "/content-planning/checklist-2",
+   "content": "<mark>Overview</mark> and categories",
+   "type": "heading",
+   "url": "/content-planning/checklist#overview-and-categories"
+  },
+  {
+   "id": "/content-planning/checklist-12",
+   "content": "The **<mark>Overview</mark>** tab shows the total issue count and a card per category. Click a card, or use the tabs, to see the full list for that category.",
+   "type": "text",
+   "url": "/content-planning/checklist#overview-and-categories"
+  },
+  {
+   "id": "/getting-started/quick-start-guide",
+   "type": "page",
+   "content": "Quick Start Guide",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/quick-start-guide"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-5",
+   "content": "3. GEO <mark>Overview</mark>",
+   "type": "heading",
+   "url": "/getting-started/quick-start-guide#3-geo-overview"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-34",
+   "content": "**Do these next** on the <mark>overview</mark> ranks recommended actions by the number of prompts they affect.",
+   "type": "text",
+   "url": "/getting-started/quick-start-guide#3-geo-overview"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-14",
+   "content": "Opening a sprint takes you to its <mark>Overview</mark>, where you plan and track the work. To plan work, add a topic to the sprint:",
+   "type": "text",
+   "url": "/getting-started/quick-start-guide#adding-a-topic"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-35",
+   "content": "Prompts are triaged on the Prompts page as **Owned**, **Cited, not first**, **Dropped**, **Never cited**, or **Not scanned yet**. See GEO Dashboard <mark>Overview</mark> for the full page breakdown.",
+   "type": "text",
+   "url": "/getting-started/quick-start-guide#3-geo-overview"
+  },
+  {
+   "id": "/getting-started/quick-start-guide-29",
+   "content": "The GEO Dashboard tracks how often AI models cite your site. The **AI visibility <mark>overview</mark>** opens with a filter bar, a one-paragraph **SUMMARY**, three highlight cards, a row of five KPIs, and a **Citation timeline**.",
+   "type": "text",
+   "url": "/getting-started/quick-start-guide#3-geo-overview"
+  },
+  {
+   "id": "/performance-reporting/reports",
+   "type": "page",
+   "content": "Reports",
+   "breadcrumbs": [
+    "Docs",
+    "Performance & Reporting"
+   ],
+   "url": "/performance-reporting/reports"
+  },
+  {
+   "id": "/performance-reporting/reports-41",
+   "content": "High-level <mark>overview</mark>: topics, clicks, and velocity",
+   "type": "text",
+   "url": "/performance-reporting/reports#coming-soon"
+  },
+  {
+   "id": "/settings",
+   "type": "page",
+   "content": "Settings",
+   "breadcrumbs": [
+    "Docs",
+    "Settings"
+   ],
+   "url": "/settings"
+  },
+  {
+   "id": "/settings-73",
+   "content": "**<mark>Overview</mark>**, **Positioning**, **Target audience**, and **Tone / voice notes**",
+   "type": "text",
+   "url": "/settings#memory"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters",
+   "type": "page",
+   "content": "Creating & Deleting Clusters",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters-30",
+   "content": "Click **Delete cluster**. You return to the <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters#delete-a-cluster"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters-5",
+   "content": "On the <mark>Overview</mark>, click **Add cluster** in the page title row. The **Add a cluster** dialog opens.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters#add-a-cluster"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters-25",
+   "content": "**Generate prompts** on the <mark>Overview</mark> reads your sitemap and creates theme clusters, each with prompts. Everything it creates can be edited or deleted.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters#other-ways-to-create-clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters-31",
+   "content": "Deleting a cluster permanently removes the cluster, all of its prompts, and every scan and answer recorded for it. It cannot be undone. Your citation history for the cluster is gone, and the <mark>Overview</mark> totals change.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters#delete-a-cluster"
+  },
+  {
+   "id": "/geo-dashboard/clusters/creating-deleting-clusters-24",
+   "content": "The target domain decides what counts as a citation of you. If it does not match the domain AI engines actually cite, the cluster reports a citation rate close to 0% even though your pages are being cited. The <mark>Overview</mark> flags this under **Needs attention** and in **Do these next**. You can change it later with **Edit target domains**. See Managing Prompts.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/creating-deleting-clusters#add-a-cluster"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary",
+   "type": "page",
+   "content": "Core Concepts & Glossary",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/core-concepts-glossary"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-66",
+   "content": "The ranked list of recommended actions on the <mark>Overview</mark>, ordered by the number of prompts affected.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#ai-visibility-geo"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-80",
+   "content": "Measures how AI engines and coding agents use your developer docs. See the <mark>overview</mark>.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#developer-intelligence"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-64",
+   "content": "The topic with the most prompts where others are cited instead of you, shown on the <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#ai-visibility-geo"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-42",
+   "content": "The share of checked AI answers that cite your site. The <mark>Overview</mark> shows it with a margin of error.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#ai-visibility-geo"
+  },
+  {
+   "id": "/getting-started/core-concepts-glossary-50",
+   "content": "The pill in the GEO filter bar that counts scan issues, or reads \"all clear\". It links to the issues list on the <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/getting-started/core-concepts-glossary#ai-visibility-geo"
+  },
+  {
+   "id": "/guides/weekly-ai-visibility-review",
+   "type": "page",
+   "content": "Weekly AI visibility review",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/weekly-ai-visibility-review"
+  },
+  {
+   "id": "/guides/weekly-ai-visibility-review-0",
+   "content": "A 20-minute routine that turns the GEO <mark>Overview</mark>, Referrals, and Freshness into a short list of actions.",
+   "type": "text",
+   "url": "/guides/weekly-ai-visibility-review"
+  },
+  {
+   "id": "/guides/weekly-ai-visibility-review-2",
+   "content": "Open the GEO <mark>Overview</mark> and set the date range with the filter bar. Read the **SUMMARY**, then the **Citation rate** KPI. Next to the rate, a chip tells you whether the change since the previous period is a **Real change** or **Within noise**. Only act on a movement that is not within noise.",
+   "type": "text",
+   "url": "/guides/weekly-ai-visibility-review"
+  },
+  {
+   "id": "/geo-dashboard/clusters",
+   "type": "page",
+   "content": "Clusters",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters-9",
+   "content": "**Clusters at a glance** on the <mark>Overview</mark> lists every tracked cluster. Click a row to open it.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters#where-to-find-your-clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters-13",
+   "content": "The cluster filter groups clusters this way, and the <mark>Overview</mark> reminds you how many clusters still need setup.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters#active-and-inactive-clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters-32",
+   "content": "On the <mark>Overview</mark>, reads your sitemap and creates theme clusters with prompts for each. You can edit or delete everything it creates.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters#where-clusters-come-from"
+  },
+  {
+   "id": "/geo-dashboard/clusters-7",
+   "content": "Clusters are the unit behind most of the GEO Dashboard. All Prompts, Sources and the <mark>Overview</mark> can all be scoped to one cluster with the cluster filter.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters-8",
+   "content": "**Clusters** in the Geo Dashboard group of the sidebar opens your best-performing tracked cluster: the one with the highest citation rate among clusters that have answers. If no cluster has data yet, it opens the first tracked one, and otherwise the cluster table on the <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters#where-to-find-your-clusters"
+  },
+  {
+   "id": "/geo-dashboard/clusters-12",
+   "content": "A cluster is **active** when Auto-monitor is on and it has at least one prompt. Only active clusters are scanned and counted in the <mark>Overview</mark> totals. Everything else is **inactive**: either it has prompts but tracking is off, or it has no prompts yet.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters#active-and-inactive-clusters"
+  },
+  {
+   "id": "/geo-dashboard/engines",
+   "type": "page",
+   "content": "Engines",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Competition"
+   ],
+   "url": "/geo-dashboard/engines"
+  },
+  {
+   "id": "/geo-dashboard/engines-59",
+   "content": "No recent scan for this engine. For Google AI <mark>Overview</mark> it can also mean no <mark>overview</mark> was shown for that prompt.",
+   "type": "text",
+   "url": "/geo-dashboard/engines#prompt-by-engine"
+  },
+  {
+   "id": "/geo-dashboard/engines-17",
+   "content": "Every company tracks ChatGPT, Claude, Gemini and Perplexity. Google AI <mark>Overview</mark>, Copilot and Grok are switched on per company by Infrasity. When they are on for yours, they appear as extra chips, cards, columns and filter options everywhere on this page; when they are off, they do not appear at all.",
+   "type": "text",
+   "url": "/geo-dashboard/engines#engine-coverage"
+  },
+  {
+   "id": "/geo-dashboard/engines-8",
+   "content": "The cluster, date range and engine filters work as described in Filters and date ranges. **Export** in the top bar downloads a CSV with one row per prompt and one column per engine (`no data`, `not cited`, a position such as `#2`, or `cited`). **Scan health \u2192** jumps to the **Needs attention** panel on the <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/engines"
+  },
+  {
+   "id": "/geo-dashboard/engines-42",
+   "content": "Older versions showed a **Fix target** cell here. The page no longer does. The same problem is now reported as an action titled `Fix target domain on N clusters` in **Do these next** on the <mark>Overview</mark>. It appears when your domain is being cited but the cluster's target domain does not match it, so the cluster's numbers log near 0%. Click **Fix** to open the cluster, then use its **...** menu and **Edit target domains**.",
+   "type": "text",
+   "url": "/geo-dashboard/engines#clusters-by-engine"
+  },
+  {
+   "id": "/geo-dashboard/all-prompts",
+   "type": "page",
+   "content": "All Prompts",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Prompt tracking"
+   ],
+   "url": "/geo-dashboard/all-prompts"
+  },
+  {
+   "id": "/geo-dashboard/all-prompts-66",
+   "content": "A `?` on **Google AI <mark>Overview</mark>** can simply mean Google showed no AI <mark>Overview</mark> for that prompt. It is not necessarily a failed scan.",
+   "type": "text",
+   "url": "/geo-dashboard/all-prompts#table-columns"
+  },
+  {
+   "id": "/geo-dashboard/all-prompts-54",
+   "content": "The share of checked answers that cite you, with its margin of error (for example `\u00b115.6`) and a small bar. See <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/all-prompts#table-columns"
+  },
+  {
+   "id": "/geo-dashboard/all-prompts-12",
+   "content": "**Prompts** lists every question Content Hub asks AI engines on your behalf, across all clusters. For each prompt you see whether you are cited, how often, at what position, on which engine, and which domain is cited most. It is the prompt-level view behind the citation rate on the <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/all-prompts"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit",
+   "type": "page",
+   "content": "Docs Audit",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Opportunities",
+    "AEO Audit"
+   ],
+   "url": "/geo-dashboard/aeo-audit/docs-audit"
+  },
+  {
+   "id": "/geo-dashboard/aeo-audit/docs-audit-30",
+   "content": "Introduction or <mark>overview</mark> page with real content; Quickstart or Getting Started page with actionable steps; API Reference section; sidebar or navigation menu; breadcrumb navigation; search.",
+   "type": "text",
+   "url": "/geo-dashboard/aeo-audit/docs-audit#the-nine-sections"
+  },
+  {
+   "id": "/documentation-updates",
+   "type": "page",
+   "content": "Documentation updates",
+   "breadcrumbs": [
+    "Docs"
+   ],
+   "url": "/documentation-updates"
+  },
+  {
+   "id": "/documentation-updates-14",
+   "content": "The **Recommendations** section. The app has no separate Recommendations page. Recommended actions appear as **Do these next** on the GEO <mark>Overview</mark>, and in Checklist and Freshness.",
+   "type": "text",
+   "url": "/documentation-updates#removed"
+  },
+  {
+   "id": "/documentation-updates-15",
+   "content": "**GEO dashboard pages** were rewritten for the redesigned default UI: the <mark>overview</mark>, prompt statuses (**Owned**, **Cited, not first**, **Dropped**, **Never cited**), the margin of error and **Within noise** chip, and the **Sources** page (page URL `/geo-dashboard/citation-domains`).",
+   "type": "text",
+   "url": "/documentation-updates#updated"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view",
+   "type": "page",
+   "content": "Cluster Detail View",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/cluster-detail-view"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-90",
+   "content": "The cluster page needs a valid cluster address. If the cluster was deleted or renamed, the page says \"We couldn't find this cluster\" and links back to the <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#clusters-that-are-not-tracked"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-41",
+   "content": "Share of checked answers in this cluster that cite you, with the margin of error, the change in points, and the **Real change** or **Within noise** chip. See <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#kpis"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-12",
+   "content": "A cluster's page shows how one topic performs and what to do about it. Open it from **Clusters** in the sidebar, from a row in **Clusters at a glance** on the <mark>Overview</mark>, or from a cluster link in the prompt list.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-14",
+   "content": "Under the breadcrumb (**<mark>Overview</mark>** / Cluster) you see the cluster name and a line such as \"76 prompts \u00b7 800 prompts checked \u00b7 status: growing\". The status words are explained in Clusters. A row of chips under it switches between your tracked clusters.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#header"
+  },
+  {
+   "id": "/geo-dashboard/clusters/cluster-detail-view-63",
+   "content": "One row per engine with a bar and a count such as `37/76`: how many of the cluster's prompts that engine answered, and for how many of those it cited you. An engine with too little data shows a **Low data** chip instead of a bar. See <mark>Overview</mark> for the rule.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/cluster-detail-view#engines-in-this-cluster"
+  },
+  {
+   "id": "/guides/close-a-content-gap",
+   "type": "page",
+   "content": "Close a content gap",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/close-a-content-gap"
+  },
+  {
+   "id": "/guides/close-a-content-gap-9",
+   "content": "Models re-index at different speeds, so judge the trend over multiple runs rather than the first one. A change flagged **Within noise** on the <mark>Overview</mark> is not evidence either way.",
+   "type": "text",
+   "url": "/guides/close-a-content-gap"
+  },
+  {
+   "id": "/guides/close-a-content-gap-2",
+   "content": "Start from the **Biggest content gap** card on the <mark>Overview</mark>, or open a cluster's detail view directly. On the cluster page, the **Prompt health** bar shows how many prompts are **Never cited** or **Dropped**.",
+   "type": "text",
+   "url": "/guides/close-a-content-gap"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor",
+   "type": "page",
+   "content": "Auto-Monitor",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/auto-monitor"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-13",
+   "content": "The <mark>Overview</mark> counts it as untracked: its footer says \"N more clusters have prompts but tracking is off\", **Needs attention** lists it, and **Do these next** suggests **Set up clusters**.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#what-happens-when-it-is-off"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-4",
+   "content": "Auto-monitor decides whether Content Hub scans a cluster's prompts on its regular schedule. A cluster with Auto-monitor on and at least one prompt is **tracked**: its answers are collected, and it counts in the <mark>Overview</mark> totals, in Clusters at a glance and in the **Active clusters** group of the cluster filter.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor"
+  },
+  {
+   "id": "/geo-dashboard/clusters/auto-monitor-20",
+   "content": "Turning Auto-monitor on only switches the setting; it does not start a scan. New numbers appear after the next scheduled scan, and until then a cluster with no earlier answers shows none. The <mark>Overview</mark> shows the date of the last scan, and flags **No recent scan** if it was more than 5 days ago.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/auto-monitor#limits-and-prerequisites"
+  },
+  {
+   "id": "/geo-dashboard/citation-domains",
+   "type": "page",
+   "content": "Sources",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Competition"
+   ],
+   "url": "/geo-dashboard/citation-domains"
+  },
+  {
+   "id": "/geo-dashboard/citation-domains-93",
+   "content": "When some of your URLs carry `www`, `?utm_` or `#hash` variants, a note below the panel says how many citations are affected. The <mark>overview</mark> merges them; exact-URL views elsewhere may not.",
+   "type": "text",
+   "url": "/geo-dashboard/citation-domains#your-pages-tab"
+  },
+  {
+   "id": "/guides/set-up-your-workspace",
+   "type": "page",
+   "content": "Set up your workspace",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/set-up-your-workspace"
+  },
+  {
+   "id": "/guides/set-up-your-workspace-11",
+   "content": "Onboarding already created your first clusters, and the full evaluation runs in the background. Open the GEO <mark>Overview</mark> to read the results. To track more, click **Add cluster**, or add questions to an existing cluster with **Add prompts**. See Managing prompts.",
+   "type": "text",
+   "url": "/guides/set-up-your-workspace"
+  },
+  {
+   "id": "/content-planning/sprints/meta-checks",
+   "type": "page",
+   "content": "Meta Checks",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning",
+    "Sprints"
+   ],
+   "url": "/content-planning/sprints/meta-checks"
+  },
+  {
+   "id": "/content-planning/sprints/meta-checks-37",
+   "content": "**Recheck** runs the indexing check and the content checks (slug, meta title, meta description) together for every published topic in the sprint. While it runs, the button reads **Checking\u2026**. It's the same action as **Recheck** on the sprint's <mark>Overview</mark> tab.",
+   "type": "text",
+   "url": "/content-planning/sprints/meta-checks#recheck"
+  },
+  {
+   "id": "/getting-started/onboarding",
+   "type": "page",
+   "content": "Onboarding",
+   "breadcrumbs": [
+    "Docs",
+    "Getting Started"
+   ],
+   "url": "/getting-started/onboarding"
+  },
+  {
+   "id": "/getting-started/onboarding-27",
+   "content": "Only a quick sample is evaluated inside the wizard. The full run across all engines continues in the background, so the cluster page can look sparse for a short while after you finish. See Clusters and the GEO <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/getting-started/onboarding#the-nine-steps"
+  },
+  {
+   "id": "/getting-started/onboarding-25",
+   "content": "**All prompts <mark>overview</mark>** shows a citation rate, a cited count, and a not-cited count for the evaluated prompts, with a table of **Prompt**, **Cluster**, and **Cited** (a check mark or a cross). The quick evaluation covers the first cluster only, and a note says the full results across every AI engine are generated in the background. Click **Finish Setup**.",
+   "type": "text",
+   "url": "/getting-started/onboarding#the-nine-steps"
+  },
+  {
+   "id": "/guides/faq",
+   "type": "page",
+   "content": "FAQ",
+   "breadcrumbs": [
+    "Docs",
+    "Guides"
+   ],
+   "url": "/guides/faq"
+  },
+  {
+   "id": "/guides/faq-17",
+   "content": "The share of checked AI answers that cite your site, across the engines Content Hub evaluates. The <mark>Overview</mark> shows it with a margin of error (for example `\u00b12.2`) and a **Within noise** or **Real change** chip on the change since the previous period. See the <mark>Overview</mark>.",
+   "type": "text",
+   "url": "/guides/faq#what-does-citation-rate-measure"
+  },
+  {
+   "id": "/content-planning/topics",
+   "type": "page",
+   "content": "Topics",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/topics"
+  },
+  {
+   "id": "/content-planning/topics-16",
+   "content": "Topics use the longer status list described in Sprints (for example **Outline Stage** or **In Review By `<Company>`**), but this filter offers only the six values above. Use **Published** here to find live content; for the other stages, filter inside a sprint's <mark>Overview</mark> tab.",
+   "type": "text",
+   "url": "/content-planning/topics#search-and-filters"
+  },
+  {
+   "id": "/content-planning/topics-5",
+   "content": "Unlike a sprint's <mark>Overview</mark> tab, which scopes topics to one sprint at a time, **Content Topics** lists every topic across every sprint in one table. It's the view to reach for when you want to search or filter across your whole content pipeline instead of digging through sprints one by one. The subtitle shows how many topics match, for example \"212 topics found\".",
+   "type": "text",
+   "url": "/content-planning/topics"
+  },
+  {
+   "id": "/geo-dashboard/clusters/managing-prompts",
+   "type": "page",
+   "content": "Managing Prompts",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Clusters",
+    "Clusters"
+   ],
+   "url": "/geo-dashboard/clusters/managing-prompts"
+  },
+  {
+   "id": "/geo-dashboard/clusters/managing-prompts-47",
+   "content": "Content Hub does not guess these domains after you create the cluster. If the target does not match the domain engines actually cite, the cluster shows a citation rate close to 0% even when your pages are being cited. The <mark>Overview</mark> flags this as **Target domain looks wrong on N clusters**.",
+   "type": "text",
+   "url": "/geo-dashboard/clusters/managing-prompts#edit-target-domains"
+  },
+  {
+   "id": "/content-planning/freshness",
+   "type": "page",
+   "content": "Freshness",
+   "breadcrumbs": [
+    "Docs",
+    "Content Planning"
+   ],
+   "url": "/content-planning/freshness"
+  },
+  {
+   "id": "/content-planning/freshness-53",
+   "content": "A topic lives in one sprint at a time. Adding it to a new sprint takes it out of its original sprint, keeps its status, and marks it with a **Moved from** badge in the new sprint. Change the status there when you start the refresh. The Sprints <mark>Overview</mark> tab also offers **+ Next Sprint** on stale and aging topics, which moves a topic to the next upcoming sprint and resets its status to Draft.",
+   "type": "text",
+   "url": "/content-planning/freshness#add-to-sprint"
+  },
+  {
+   "id": "/geo-dashboard/prompt-detail",
+   "type": "page",
+   "content": "Prompt Detail",
+   "breadcrumbs": [
+    "Docs",
+    "GEO Dashboard",
+    "Prompt tracking"
+   ],
+   "url": "/geo-dashboard/prompt-detail"
+  },
+  {
+   "id": "/geo-dashboard/prompt-detail-50",
+   "content": "The same panel as on the <mark>Overview</mark>, built from every engine's answer to this prompt, day by day. A tag at the top right gives a verdict: **Improving**, **Declining**, **Steady**, **Cited throughout**, **Not cited** or **No scans**. A **Recent stretches** list shows your latest runs of consecutive cited and not-cited days, with their dates.",
+   "type": "text",
+   "url": "/geo-dashboard/prompt-detail#citation-timeline"
+  }
+ ]
+}

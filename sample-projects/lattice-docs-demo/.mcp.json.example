@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "posthog": { "type": "http", "url": "https://mcp.posthog.com/mcp" },
+    "intercom": { "type": "http", "url": "https://mcp.intercom.com/mcp" },
+    "algolia": { "type": "http", "url": "https://mcp.algolia.com/mcp" },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp",
+      "headers": { "Authorization": "Bearer ${GITHUB_PAT}" }
+    },
+    "analytics-mcp": {
+      "command": "pipx",
+      "args": ["run", "analytics-mcp"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "${GOOGLE_APPLICATION_CREDENTIALS}",
+        "GOOGLE_CLOUD_PROJECT": "${GOOGLE_CLOUD_PROJECT}"
+      }
+    }
+  }
+}
